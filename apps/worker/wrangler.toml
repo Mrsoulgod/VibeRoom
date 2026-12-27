@@ -1,0 +1,25 @@
+name = "viberoom-edge-gateway"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ALLOWED_ORIGINS = "http://localhost:5173,https://viberoom.dev"
+COOKIE_DOMAIN = "localhost"
+ENVIRONMENT = "development"
+
+[[durable_objects.bindings]]
+name = "WHITEBOARD_ROOM"
+class_name = "WhiteboardRoomDO"
+
+[[durable_objects.bindings]]
+name = "SESSION_PRESENCE"
+class_name = "SessionPresenceDO"
+
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiterDO"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["WhiteboardRoomDO", "SessionPresenceDO", "RateLimiterDO"]

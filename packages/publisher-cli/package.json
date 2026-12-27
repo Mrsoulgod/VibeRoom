@@ -1,0 +1,18 @@
+{
+  "name": "@viberoom/publisher-cli",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "viberoom": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@viberoom/shared": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4"
+  }
+}

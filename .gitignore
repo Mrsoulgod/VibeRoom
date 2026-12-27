@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.wrangler/
+.env
+.env.local
+.env.*.local
+*.log
+*.tsbuildinfo
+*.db
+*.db-wal
+*.db-shm
+apps/sync-server/data/
+coverage/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+{
+  "name": "viberoom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VibeRoom: Collaboration layer for vibe coders",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace=@viberoom/web run dev",
+    "dev:worker": "npm --workspace=@viberoom/worker run dev",
+    "dev:sync": "npm --workspace=@viberoom/sync-server run dev",
+    "build": "npm --workspace=@viberoom/shared run build && npm --workspace=@viberoom/web run build && npm --workspace=@viberoom/publisher-cli run build && npm --workspace=@viberoom/sync-server run build",
+    "typecheck": "npm --workspace=@viberoom/shared run typecheck && npm --workspace=@viberoom/web run typecheck && npm --workspace=@viberoom/worker run typecheck && npm --workspace=@viberoom/publisher-cli run typecheck && npm --workspace=@viberoom/sync-server run typecheck",
+    "test": "vitest run",
+    "test:security": "vitest run tests/security"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

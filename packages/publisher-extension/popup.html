@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VibeRoom Publisher</title>
+    <style>
+      body { width: 340px; margin: 0; padding: 14px; font-family: system-ui, sans-serif; background: #09090b; color: #f4f4f5; }
+      h1 { font-size: 14px; margin: 0 0 10px; }
+      label { display: block; font-size: 11px; color: #a1a1aa; margin-top: 8px; }
+      input, textarea { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 7px; border-radius: 8px; border: 1px solid #27272a; background: #18181b; color: #f4f4f5; font-size: 12px; }
+      button { margin-top: 10px; width: 100%; padding: 8px; border: 0; border-radius: 8px; background: #7c3aed; color: #fff; font-weight: 600; cursor: pointer; font-size: 12px; }
+      button.secondary { background: #27272a; }
+      pre { max-height: 110px; overflow: auto; background: #18181b; padding: 8px; border-radius: 8px; font-size: 10px; color: #d4d4d8; }
+      .status { font-size: 11px; margin-top: 8px; color: #34d399; }
+    </style>
+  </head>
+  <body>
+    <h1>VibeRoom Snapshot Publisher</h1>
+    <label>API URL <input id="apiUrl" value="http://localhost:8787" /></label>
+    <label>Session ID <input id="sessionId" placeholder="UUID" /></label>
+    <label>Scoped Token <input id="token" type="password" placeholder="vbr_..." /></label>
+    <label>Note <input id="note" placeholder="What changed?" /></label>
+    <button id="captureDomBtn" class="secondary">Capture &amp; Scrub DOM Preview</button>
+    <button id="captureImgBtn">Publish Visible Tab Screenshot</button>
+    <div id="previewBox" style="display:none;">
+      <p style="font-size:11px;color:#fbbf24;">Redaction Preview (<span id="findingCount">0</span> secrets scrubbed):</p>
+      <pre id="previewText"></pre>
+      <button id="confirmDomBtn">Confirm &amp; Publish DOM Snapshot</button>
+    </div>
+    <div id="status" class="status"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

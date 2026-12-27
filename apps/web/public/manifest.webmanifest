@@ -1,0 +1,10 @@
+{
+  "name": "VibeRoom Companion",
+  "short_name": "VibeRoom",
+  "description": "See who is building now, swap 1-on-1 feedback, save ideas on the go, and play the Daily Drop.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d0a",
+  "theme_color": "#8ce619",
+  "icons": []
+}

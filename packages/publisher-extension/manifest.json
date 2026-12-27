@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "VibeRoom Publisher",
+  "version": "1.0.0",
+  "description": "Push scrubbed DOM or screenshot snapshots from your active vibe-coding preview tab to VibeRoom.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Publish to VibeRoom"
+  }
+}
