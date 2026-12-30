@@ -3,45 +3,85 @@ import {
   ArrowDown,
   ArrowRight,
   Clock,
+  ExternalLink,
   Flame,
-  Gamepad2,
+  Layers,
   Lock,
   Radio,
   ShieldCheck,
+  Smartphone,
   Trophy,
   Users,
   Video,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext.js';
 import { ClayVibeStage } from '../components/ClayVibeStage.js';
-import { BuilderMemeWall } from '../components/BuilderMemes.js';
 import { Footer } from '../components/Footer.js';
 import { KineticWords } from '../components/KineticText.js';
 import { getVibeBarSchedule } from '../lib/vibeBarTime.js';
 
+const WORKFLOW_PILLARS = [
+  {
+    step: '01 · LIVE APP WINDOW',
+    badge: 'ALL APP TYPES',
+    title: 'Never launch to an empty room.',
+    summary:
+      'Builders submit SaaS products, AI workflows, developer utilities, fintech tools, consumer apps, and games into one live Vibe Bar window.',
+    detail: 'Every card displays a visual thumbnail, live deployed link, core features, and exact target audience.',
+    accent: 'bg-[#8ce619] text-[#141711]',
+  },
+  {
+    step: '02 · PRE-SHARE SECURITY',
+    badge: 'AUTO-SCRUBBED',
+    title: 'Built-in API key & secret guard.',
+    summary:
+      'Prompts, chat lines, and DOM snapshots pass through regex and entropy scrubbing before reaching other builders.',
+    detail: 'Every live table starts with an explicit .env & secret check before screen sharing turns on.',
+    accent: 'bg-[#facc15] text-[#141711]',
+  },
+  {
+    step: '03 · GIVE BEFORE YOU GET',
+    badge: '2 REVIEWS = 1 SPOTLIGHT',
+    title: 'Guaranteed eyes on your product.',
+    summary:
+      'Try and critique two live apps in the feed to boost your own visibility on the Spotlight Dashboard.',
+    detail: 'Reputation-weighted feedback rewards helpful builders instead of noisy self-promotion.',
+    accent: 'bg-[#f3eedc] text-[#141711]',
+  },
+  {
+    step: '04 · DAILY VIBE BAR',
+    badge: '1 HOUR · GLOBAL CLOCK',
+    title: 'One synchronized daily hour worldwide.',
+    summary:
+      '1:00 PM – 2:00 PM US Eastern is converted automatically to your country timezone so every builder shows up together.',
+    detail: 'O(1) sharded pairing matches critics, helpers, and co-founders into 1-on-1 screen-share tables.',
+    accent: 'bg-[#ff6242] text-white',
+  },
+];
+
 const ROADMAP_STAGES = [
   {
     stage: '1. Test',
-    what: 'Four weekly Vibe Hours with 30 builders, pairs matched carefully with a human host.',
-    gate: 'Move on when ~40% show up in week four without needing reminders.',
+    what: 'Daily Vibe Bar sessions where builders inspect live apps by thumbnail, deployed link, features, and target user.',
+    gate: 'Move on when builders return unprompted and swap actionable feedback.',
     badge: 'ACTIVE NOW',
   },
   {
     stage: '2. Build',
-    what: 'Instagram-grade profiles, Built-With posts, Roast My App comments, accepted friends, report & block.',
-    gate: 'Move on when new posts reliably get real feedback within 24 hours.',
-    badge: 'NEXT UP',
+    what: 'Builder profiles, Built-With posts, structured Roast My App critiques, accepted friends, report & block.',
+    gate: 'Move on when new launches reliably receive real human feedback within 24 hours.',
+    badge: 'STAGE 2',
   },
   {
-    stage: '3. Play',
-    what: 'VibeRoom Arcade with 10 instant browser games, friend challenges, Daily Drop & maker credit remixes.',
-    gate: 'Move on when players return daily and builders publish original games.',
+    stage: '3. Try & Iterate',
+    what: 'Instant browser app sandboxes, Vibe Bar live feedback loops, remix credit, and spotlight leaderboards.',
+    gate: 'Move on when members try apps daily and ship iterative improvements.',
     badge: 'STAGE 3',
   },
   {
     stage: '4. Grow',
-    what: 'Live 1-on-1 rooms, automatic stack matching, Squads of 5, weekly hackathons, and shareable scorecards.',
-    gate: 'Move on when weekly vibe hours and hackathon entries stay full.',
+    what: 'Sharded 1-on-1 live tables, automatic stack matching, Squads of 5, and weekly free hackathons.',
+    gate: 'Move on when Vibe Bar tables and hackathon cohorts stay consistently full.',
     badge: 'STAGE 4',
   },
 ];
@@ -52,8 +92,8 @@ export function LandingPage() {
   const [heroProgress, setHeroProgress] = useState(0);
   const barSchedule = getVibeBarSchedule();
 
-  // Interactive 30-second "Try an App" taste right on the landing page
-  const [quickTapCount, setQuickTapCount] = useState(0);
+  // Interactive 30-second multi-app preview card
+  const [previewTab, setPreviewTab] = useState<'features' | 'audience' | 'critique'>('features');
   const [quickReaction, setQuickReaction] = useState<string | null>(null);
 
   useEffect(() => {
@@ -98,8 +138,8 @@ export function LandingPage() {
           </div>
 
           <nav className="hidden items-center gap-6 text-xs font-semibold text-[#9da694] md:flex">
-            <a href="#memes" className="transition hover:text-[#8ce619]">
-              Why VibeRoom
+            <a href="#how-it-works" className="transition hover:text-[#8ce619]">
+              How It Works
             </a>
             <a href="#vibe-bar" className="transition hover:text-[#8ce619]">
               The Vibe Bar
@@ -131,8 +171,8 @@ export function LandingPage() {
         </div>
       </header>
 
-      {/* PANORAMIC ZINE HERO + INTERACTIVE CLAY/VIBE STAGE */}
-      <section ref={heroTrackRef} className="vibe-kraft-board relative border-b border-white/10 lg:min-h-[190vh]">
+      {/* PANORAMIC PRODUCT CHOREOGRAPHY HERO */}
+      <section ref={heroTrackRef} className="vibe-kraft-board relative border-b border-white/10 lg:min-h-[185vh]">
         <div className="lg:sticky lg:top-14">
           <div className="mx-auto flex max-w-7xl flex-col justify-center px-4 py-8 sm:px-6 lg:min-h-[calc(100vh-3.5rem)]">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
@@ -144,24 +184,24 @@ export function LandingPage() {
               </div>
 
               <h1 className="font-display text-4xl font-black tracking-tight text-[#f3efe4] sm:text-5xl lg:text-6xl">
-                Ship in a weekend.{' '}
+                Ship any AI app.{' '}
                 <span className="inline-block -rotate-1 bg-[#facc15] px-2.5 py-0.5 text-[#141711] vibe-stamp-lime">
-                  Actually get people to try it.
+                  Get real users &amp; feedback daily.
                 </span>
               </h1>
 
               <div className="mx-auto max-w-2xl text-sm leading-relaxed text-[#c6cebf] sm:text-base">
                 {heroProgress < 0.06 ? (
                   <p>
-                    Building with AI is easy now — getting anyone to care is hard. Post your app and aim for real human feedback within 24 hours, meet in a weekly Vibe Hour, find a project partner, and play each other&apos;s games.
+                    Building with AI is easy now — getting real people to try and critique your app is the hard part. Share SaaS tools, AI workflows, developer utilities, fintech products, or consumer apps in The Daily Vibe Bar, meet live on screen share, and collaborate with builders.
                   </p>
                 ) : (
                   <KineticWords
-                    text="One weekly Vibe Hour so rooms feel alive, Give-Before-You-Get reviews so posts never die in silence, and sandboxed browser games you can remix with credit."
+                    text="Browse live apps by thumbnail, deployed link, core features, and target users — then jump into a 1-on-1 Vibe Bar table to critique, unblock, or ship together."
                     progress={heroProgress}
                     start={0.06}
                     end={0.78}
-                    highlightWords={['Vibe', 'Hour', 'alive,', 'never', 'silence,', 'remix']}
+                    highlightWords={['live', 'apps', 'deployed', 'features,', 'target', 'critique,']}
                     className="justify-center"
                   />
                 )}
@@ -186,16 +226,16 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* Interactive Scroll Canvas */}
+            {/* Interactive Scroll Choreography Stage */}
             <div className="vibe-rolling-frame mt-7 w-full shadow-2xl">
               <div className="rounded-[calc(1.5rem-2px)] bg-[#10130e]">
                 <div className="flex items-center justify-between border-b border-white/10 px-5 py-2.5 font-mono text-[10px]">
                   <span className="text-[#8ce619]">
-                    LIVE CLUB WORKBENCH · {Math.round(heroProgress * 100)}%
+                    INTERACTIVE VIBE BAR PREVIEW · {Math.round(heroProgress * 100)}%
                   </span>
                   <div className="flex items-center gap-3">
                     <span className="hidden text-[#facc15] sm:inline">
-                      Target: Real feedback inside 24h (being proven weekly)
+                      Scroll to preview app selection → live 1v1 critique table
                     </span>
                     <div className="h-1.5 w-24 overflow-hidden rounded-full bg-white/10">
                       <div
@@ -212,24 +252,41 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* SECTION 1: MEME BULLETIN BOARD (WHY WE BUILT THIS) */}
-      <section id="memes" className="vibe-cork-surface border-b border-white/10 py-20">
+      {/* SECTION 1: PRODUCTION WORKFLOW PILLARS (WHY VIBEROOM WORKS) */}
+      <section id="how-it-works" className="vibe-cork-surface border-b border-white/10 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="inline-block rounded bg-[#facc15] px-2 py-0.5 font-mono text-[11px] font-black text-[#141711]">
-                THE PROBLEM (IN FOUR MEMES)
+                HOW VIBEROOM WORKS
               </span>
               <h2 className="mt-2 font-display text-3xl font-black text-[#f3efe4] sm:text-4xl">
-                Everyone can build now. Nobody deserves an empty launch.
+                Built for every kind of AI-made application.
               </h2>
             </div>
             <p className="max-w-md text-xs leading-relaxed text-[#b2bbab]">
-              Casual builders churn fast when launch posts get zero replies. VibeRoom replaces lonely 24/7 empty queues with a real weekly builder hour, blunt helpful roasts, and a 2-review Give-Before-You-Get contract.
+              Whether you shipped a B2B SaaS, a developer CLI, a fintech tracker, an AI study tool, or an indie game, VibeRoom turns lonely launches into live human feedback loops.
             </p>
           </div>
 
-          <BuilderMemeWall />
+          <div className="grid gap-5 md:grid-cols-2">
+            {WORKFLOW_PILLARS.map((item) => (
+              <article
+                key={item.step}
+                className="vibe-paper-note rounded-2xl p-6 space-y-3 transition duration-200 hover:-translate-y-0.5"
+              >
+                <div className="flex items-center justify-between gap-2 font-mono text-[10px] font-black">
+                  <span className="text-neutral-700">{item.step}</span>
+                  <span className={`rounded px-2 py-0.5 ${item.accent}`}>{item.badge}</span>
+                </div>
+                <h3 className="font-display text-xl font-black text-[#141711]">{item.title}</h3>
+                <p className="text-xs leading-relaxed text-neutral-800">{item.summary}</p>
+                <div className="border-t border-[#141711]/15 pt-2.5 font-mono text-[11px] font-semibold text-neutral-700">
+                  {item.detail}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -242,18 +299,18 @@ export function LandingPage() {
               THE VIBE BAR · DAILY {barSchedule.usWindowFormatted} ({barSchedule.localStartFormatted} – {barSchedule.localEndFormatted} FOR YOU)
             </span>
             <h2 className="font-display text-3xl font-black text-[#f3efe4] sm:text-4xl">
-              One packed daily Vibe Bar hour where every builder shows up.
+              One packed daily Vibe Bar window with live app cards.
             </h2>
             <p className="text-sm text-[#b7c0b0]">
-              Instead of an empty 24/7 lobby, The Vibe Bar opens once every day from <strong>{barSchedule.usWindowFormatted}</strong> (US Eastern) — automatically adjusted to your local clock (<strong>{barSchedule.localStartFormatted} – {barSchedule.localEndFormatted}</strong>). Live video &amp; screen sharing happen right inside The Vibe Bar.
+              Open once daily from <strong>{barSchedule.usWindowFormatted}</strong> (US Eastern) — auto-converted to your clock (<strong>{barSchedule.localStartFormatted} – {barSchedule.localEndFormatted}</strong>). Browse checked-in apps by category, open their deployed links, and hop straight into a 1-on-1 critique or co-build table.
             </p>
 
             <div className="grid gap-3 sm:grid-cols-2">
               {[
-                { min: '5 MIN', title: 'Check In', desc: 'Drop what you are building & where you need eyes.', bg: 'bg-[#facc15] text-[#141711]' },
-                { min: '20 MIN', title: 'Pair Up', desc: 'Matched by project type. Screen share Claude Code or Antigravity.', bg: 'bg-[#8ce619] text-[#141711]' },
-                { min: '20 MIN', title: 'Rotate', desc: 'Meet a second builder and swap fresh honest feedback.', bg: 'bg-[#f3eedc] text-[#141711]' },
-                { min: '15 MIN', title: 'Wrap Up', desc: 'Post your progress update & add each other as friends.', bg: 'bg-[#ff6242] text-white' },
+                { min: '5 MIN', title: 'List Your App', desc: 'Add thumbnail, deployed link, core features & who it is for.', bg: 'bg-[#facc15] text-[#141711]' },
+                { min: '20 MIN', title: 'Critique & Pair', desc: 'Inspect a builder’s app live and screen share fixes together.', bg: 'bg-[#8ce619] text-[#141711]' },
+                { min: '20 MIN', title: 'Rotate Seats', desc: 'Meet a second maker from another category or stack.', bg: 'bg-[#f3eedc] text-[#141711]' },
+                { min: '15 MIN', title: 'Wrap & Connect', desc: 'Ship your fix update & add helpful reviewers as friends.', bg: 'bg-[#ff6242] text-white' },
               ].map((slot) => (
                 <div
                   key={slot.title}
@@ -269,36 +326,72 @@ export function LandingPage() {
             </div>
           </div>
 
-          {/* Interactive 30-Second App Try Card */}
+          {/* Interactive Sample Vibe Bar App Card */}
           <div className="lg:col-span-5 vibe-paper-note vibe-tape-strip rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase text-neutral-700">
-              <span>TRY AN APP IN 30 SECONDS</span>
-              <span className="rounded bg-[#141711] px-2 py-0.5 text-[#8ce619]">LIVE TOY</span>
+              <span>SAMPLE VIBE BAR APP CARD</span>
+              <span className="rounded bg-[#141711] px-2 py-0.5 text-[#8ce619]">FINTECH · SAAS</span>
             </div>
-            <h3 className="text-lg font-black text-[#141711]">
-              Mini VibeCheck: Tap 5 bugs before lunch!
-            </h3>
-            <p className="text-xs text-neutral-700">
-              Right from the feed, members play mini-apps or sandboxes for 30 seconds and react in one tap.
-            </p>
-            <div className="rounded-xl border-2 border-[#141711] bg-[#141711] p-4 text-center text-[#f3efe4]">
-              <div className="font-mono text-xs text-[#facc15]">SQUASHED: {quickTapCount}</div>
-              <button
-                type="button"
-                onClick={() => setQuickTapCount((c) => c + 1)}
-                className="mt-3 rounded-xl border-2 border-[#8ce619] bg-[#8ce619]/15 px-5 py-2.5 font-mono text-sm font-black text-[#8ce619] transition active:scale-95 hover:bg-[#8ce619] hover:text-[#141711]"
-              >
-                🐛 TAP TO FIX BUG
-              </button>
-              <div className="mt-3 flex justify-center gap-2">
-                {['🔥 Ship It', '💀 Roast UX', '🧠 Smart'].map((label) => (
+
+            <div className="overflow-hidden rounded-xl border-2 border-[#141711] bg-[#10140f] p-3.5 text-[#f3efe4] space-y-3">
+              {/* Thumbnail */}
+              <div className="flex h-24 flex-col justify-between rounded-lg border border-[#8ce619]/30 bg-[#070a06] p-2.5">
+                <div className="flex items-center justify-between font-mono text-[9px]">
+                  <span className="rounded bg-[#8ce619] px-1.5 py-0.5 font-black text-[#141711]">
+                    THUMBNAIL PREVIEW
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[#facc15]">
+                    ledgerpulse.app <ExternalLink className="h-2.5 w-2.5" />
+                  </span>
+                </div>
+                <div className="font-display text-base font-black text-white">LedgerPulse</div>
+                <div className="font-mono text-[9px] text-[#9da694]">
+                  For: Freelancers &amp; boutique design agencies
+                </div>
+              </div>
+
+              {/* Interactive Card Inspector */}
+              <div className="flex gap-1.5 font-mono text-[10px]">
+                {(
+                  [
+                    { id: 'features', label: 'Core Features' },
+                    { id: 'audience', label: 'Who It’s For' },
+                    { id: 'critique', label: 'Help Wanted' },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setPreviewTab(tab.id)}
+                    className={`flex-1 rounded-lg px-2 py-1 font-bold transition ${
+                      previewTab === tab.id
+                        ? 'bg-[#facc15] text-[#141711]'
+                        : 'border border-white/10 bg-white/5 text-[#c6cebf]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="min-h-[54px] rounded-lg border border-white/10 bg-[#080a07] p-2.5 text-xs text-[#c6cebf]">
+                {previewTab === 'features' &&
+                  '• AI Receipt OCR · • Cashflow Runway · • 1-Click WhatsApp Client Reminders'}
+                {previewTab === 'audience' &&
+                  'Built for solo consultants and 2–10 person studios tracking client invoices without bloated ERP tools.'}
+                {previewTab === 'critique' &&
+                  'Looking for honest UX critique on the 30-second mobile onboarding flow & pricing copy.'}
+              </div>
+
+              <div className="flex justify-center gap-2 pt-0.5">
+                {['🔥 Clear Value', '🎯 Needs UX Fix', '🤝 Can Help'].map((label) => (
                   <button
                     key={label}
                     type="button"
                     onClick={() => setQuickReaction(label)}
                     className={`rounded-lg border px-2 py-1 text-[11px] font-bold transition ${
                       quickReaction === label
-                        ? 'border-[#facc15] bg-[#facc15] text-[#141711]'
+                        ? 'border-[#8ce619] bg-[#8ce619] text-[#141711]'
                         : 'border-white/15 bg-white/5 text-[#f3efe4]'
                     }`}
                   >
@@ -319,41 +412,41 @@ export function LandingPage() {
               EVERYTHING INSIDE THE CLUB
             </span>
             <h2 className="font-display text-3xl font-black text-[#f3efe4] sm:text-4xl">
-              Not another cold directory. Built to stay social.
+              Not another cold directory. Built for real builders.
             </h2>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {[
               {
+                icon: Layers,
+                title: 'Multi-App Vibe Bar Window',
+                desc: 'Browse SaaS, AI tools, DevTools, fintech, productivity, and indie apps with thumbnails, deployed links, core features & target users.',
+              },
+              {
                 icon: Video,
-                title: 'Live Rooms (Google-Meet Simple)',
-                desc: 'Screen share Claude Code or Antigravity, toggle mic/cam, chat live, and use Skip, Block & Report from day one.',
+                title: 'Live 1-on-1 Screen Share Tables',
+                desc: 'Hop directly into any maker’s table to critique UX, debug live, toggle mic/cam, chat securely, or skip/report safely.',
               },
               {
                 icon: Flame,
-                title: 'Feed with Built-With & Roast Badges',
-                desc: 'Embed YouTube prototype demos, drop GitHub links, hit "Stuck" to ping builders on your tool, or invite a blunt UX roast.',
-              },
-              {
-                icon: Gamepad2,
-                title: 'VibeRoom Arcade (10 Games + Remix)',
-                desc: 'Play 10 hand-picked browser games in a sandbox, challenge friends, play the Daily Drop, or remix with maker credit.',
+                title: 'Homepage Feed & Spotlight',
+                desc: 'Drop product demos, GitHub links, and "Roast My App" tags. Earning Karma boosts your app to the top Spotlight Dashboard.',
               },
               {
                 icon: Users,
                 title: 'Squads of 5 & Accepted Friends',
-                desc: 'Only accepted friends can DM. Team up in 5-person squads with a shared streak, squad chat, and one weekly ship goal.',
+                desc: 'Only accepted friends can DM. Team up in 5-person squads with a shared streak, squad chat, and weekly ship goals.',
               },
               {
                 icon: Trophy,
                 title: 'Free Weekly Hackathon',
-                desc: 'One theme every week. Judged on Usefulness, Execution, and Originality — builders always keep 100% ownership.',
+                desc: 'One theme every week. Judged on Usefulness, Execution, and Originality — makers always keep 100% ownership.',
               },
               {
-                icon: ShieldCheck,
-                title: 'Pocket Companion & Zero Noise',
-                desc: 'Install as a mobile companion app to jot new ideas and get notified only by real human actions.',
+                icon: Smartphone,
+                title: 'App Sandboxes & Pocket Companion',
+                desc: 'Test instant sandboxed interactive apps, save product ideas on mobile, and receive notifications only from real human actions.',
               },
             ].map((item) => {
               const Icon = item.icon;
@@ -385,7 +478,7 @@ export function LandingPage() {
               Each stage earns the next.
             </h2>
             <p className="mt-1.5 text-xs text-[#b7c0b0]">
-              Instead of launching bloated hype, every milestone is gated on real human behavior.
+              Instead of bloated hype, every milestone is gated on real builder engagement.
             </p>
           </div>
 
@@ -417,15 +510,15 @@ export function LandingPage() {
                   Free for Builders
                 </h3>
                 <p className="mt-1.5 text-neutral-800">
-                  VibeRoom is free to join and enter weekly hackathons. Future revenue experiments (sponsored tool challenges or optional power extras) never lock out solo builders.
+                  VibeRoom is free to join and enter weekly hackathons. Future revenue experiments never lock out solo builders from getting real feedback.
                 </p>
               </div>
               <div>
                 <h3 className="font-mono text-xs font-black uppercase text-[#141711]">
-                  Coins &amp; Sandboxed Games
+                  Sandboxed Previews &amp; Scrubbing
                 </h3>
                 <p className="mt-1.5 text-neutral-800">
-                  Coins and streaks unlock frames and spotlight only — zero purchases, zero cash-out, zero entry fees. Uploaded arcade games run isolated in sandboxes.
+                  Coins unlock profile spotlight only — zero purchases, zero cash-out, zero entry fees. Uploaded sandboxed apps run safely isolated, and secrets are auto-scrubbed.
                 </p>
               </div>
               <div>
@@ -433,7 +526,7 @@ export function LandingPage() {
                   Adults 18+ &amp; Ownership
                 </h3>
                 <p className="mt-1.5 text-neutral-800">
-                  Planned for adults 18+ with strict block/report/moderation controls. Builders keep 100% ownership of every project, prompt, and game.
+                  Built for adults 18+ with strict block/report/moderation controls. Builders keep 100% ownership of every product, prompt, and codebase.
                 </p>
               </div>
             </div>
@@ -446,7 +539,7 @@ export function LandingPage() {
               GIVE 2 REVIEWS · GET REAL FEEDBACK TODAY
             </div>
             <h2 className="mt-2 font-display text-3xl font-black text-white">
-              Ready to show what you built this weekend?
+              Ready to put your app in today&apos;s Vibe Bar window?
             </h2>
             <div className="mt-5 flex justify-center">
               <button

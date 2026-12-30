@@ -1,10 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Check,
   Clock,
+  ExternalLink,
   Globe,
+  ImagePlus,
   Layers,
+  MessageCircle,
+  Search,
   ShieldCheck,
   Shuffle,
   UserPlus,
@@ -12,7 +16,7 @@ import {
   Video,
   Zap,
 } from 'lucide-react';
-import { sanitizePlainText, scrubSecrets } from '@viberoom/shared';
+import { sanitizePlainText, scrubSecrets, validatePreviewUrl } from '@viberoom/shared';
 import { useAuth } from '../contexts/AuthContext.js';
 import { WHITEBOARD_WS_URL } from '../lib/api.js';
 import {
@@ -58,6 +62,43 @@ interface BarEngineStats {
   targetCapacity: number;
 }
 
+const APP_CATEGORY_OPTIONS: VibeHourCheckin['project_type'][] = [
+  'SaaS',
+  'AI Tool',
+  'DevTool / CLI',
+  'Productivity',
+  'Fintech',
+  'E-Commerce',
+  'EdTech & Health',
+  'Creator / Media',
+  'Game',
+];
+
+async function resizeThumbnailToDataUrl(file: File): Promise<string> {
+  const rawUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = reject;
+      el.src = rawUrl;
+    });
+    const canvas = document.createElement('canvas');
+    canvas.width = 640;
+    canvas.height = 360;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      const scale = Math.max(640 / img.width, 360 / img.height);
+      const dw = img.width * scale;
+      const dh = img.height * scale;
+      ctx.drawImage(img, (640 - dw) / 2, (360 - dh) / 2, dw, dh);
+    }
+    return canvas.toDataURL('image/jpeg', 0.82);
+  } finally {
+    URL.revokeObjectURL(rawUrl);
+  }
+}
+
 export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
   const [searchParams] = useSearchParams();
   const invitedRoom = searchParams.get('room');
@@ -80,12 +121,23 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
     targetCapacity: 1_000_000,
   });
 
-  // Check-in & instant match form state
+  // Check-in & Live App Window submission state
+  const [appName, setAppName] = useState('');
   const [projectType, setProjectType] = useState<VibeHourCheckin['project_type']>('SaaS');
   const [builtWith, setBuiltWith] = useState(profile?.primary_tools?.[0] ?? 'Claude Code');
+  const [thumbnailUrl, setThumbnailUrl] = useState('');
+  const [deployedUrl, setDeployedUrl] = useState('');
+  const [whatsappUrl, setWhatsappUrl] = useState('');
+  const [coreFeaturesText, setCoreFeaturesText] = useState('');
+  const [targetAudience, setTargetAudience] = useState('');
   const [buildingSummary, setBuildingSummary] = useState('');
   const [helpNeeded, setHelpNeeded] = useState('');
+  const [formError, setFormError] = useState<string | null>(null);
   const [friendAdded, setFriendAdded] = useState<string[]>([]);
+
+  // Live App Window filters
+  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Sharded queue state ('lobby' | 'searching' | 'matched')
   const [matchPhase, setMatchPhase] = useState<'lobby' | 'searching' | 'matched'>(
@@ -335,16 +387,68 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
     });
   };
 
+  const handleThumbnailUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+      setFormError('Thumbnail must be PNG, JPEG, or WebP.');
+      return;
+    }
+    try {
+      const dataUrl = await resizeThumbnailToDataUrl(file);
+      setThumbnailUrl(dataUrl);
+      setFormError(null);
+    } catch {
+      setFormError('Could not process thumbnail image.');
+    }
+  };
+
   const handleCheckIn = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!buildingSummary.trim() || !helpNeeded.trim()) return;
+    setFormError(null);
+    const cleanName = sanitizePlainText(appName).trim();
+    if (!cleanName || !targetAudience.trim() || !coreFeaturesText.trim() || !helpNeeded.trim()) {
+      setFormError('Add App Name, Core Features, Who It’s For, and what help/critique you want.');
+      return;
+    }
+
+    const deployedCheck = deployedUrl.trim() ? validatePreviewUrl(deployedUrl) : { valid: true };
+    if (!deployedCheck.valid) {
+      setFormError(deployedCheck.reason ?? 'Enter a valid https:// deployed link.');
+      return;
+    }
+    const waCheck = whatsappUrl.trim() ? validatePreviewUrl(whatsappUrl) : { valid: true };
+    if (!waCheck.valid) {
+      setFormError(waCheck.reason ?? 'Enter a valid https:// WhatsApp / chat link.');
+      return;
+    }
+    const thumbTrim = thumbnailUrl.trim();
+    const safeThumb =
+      thumbTrim.startsWith('data:image/')
+        ? thumbTrim
+        : thumbTrim
+          ? validatePreviewUrl(thumbTrim).normalizedUrl ?? null
+          : null;
+
+    const features = coreFeaturesText
+      .split(/[\n,]/)
+      .map((s) => sanitizePlainText(s).trim())
+      .filter(Boolean)
+      .slice(0, 6);
+
     const entry: VibeHourCheckin = {
       id: crypto.randomUUID(),
       username: myHandle,
       display_name: myDisplayName,
+      app_name: cleanName,
       project_type: projectType,
       built_with: builtWith,
-      building_summary: sanitizePlainText(buildingSummary),
+      thumbnail_url: safeThumb,
+      deployed_url: deployedCheck.normalizedUrl ?? null,
+      whatsapp_url: waCheck.normalizedUrl ?? null,
+      core_features: features,
+      target_audience: sanitizePlainText(targetAudience),
+      building_summary: sanitizePlainText(buildingSummary.trim() || `${cleanName} — built for ${targetAudience.trim()}`),
       help_needed: sanitizePlainText(helpNeeded),
       created_at: new Date().toISOString(),
     };
@@ -358,9 +462,34 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
     }));
     awardCommunityKarma(myHandle, 40, undefined, 25);
     onAwardXp(20);
+    setAppName('');
+    setThumbnailUrl('');
+    setDeployedUrl('');
+    setWhatsappUrl('');
+    setCoreFeaturesText('');
+    setTargetAudience('');
     setBuildingSummary('');
     setHelpNeeded('');
   };
+
+  const filteredCheckins = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return net.vibeHour.checkins.filter((c) => {
+      if (selectedCategory !== 'ALL' && c.project_type !== selectedCategory) return false;
+      if (!q) return true;
+      const haystack = [
+        c.app_name ?? '',
+        c.building_summary,
+        c.target_audience ?? '',
+        c.help_needed,
+        c.built_with,
+        ...(c.core_features ?? []),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [net.vibeHour.checkins, selectedCategory, searchQuery]);
 
   const handleSendMessage = (body: string, kind: 'chat' | 'prompt_swap') => {
     const clean = sanitizePlainText(scrubSecrets(body).redactedText);
@@ -660,32 +789,41 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
           </div>
         </section>
 
-        {/* CHECK-IN SLIP & CHECKED-IN TABLES */}
+        {/* CHECK-IN SLIP & LIVE MULTI-APP WINDOW */}
         <div className="grid gap-8 lg:grid-cols-12">
           <section className="lg:col-span-5 rounded-2xl border-2 border-white/15 bg-[#121610] p-6 space-y-4 vibe-stamp-shadow">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-black text-white">5-Min Bar Check-In</h2>
+              <h2 className="font-display text-lg font-black text-white">Put Your App in The Window</h2>
               <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#8ce619]">
                 <Clock className="h-3 w-3" /> +40 Karma
               </span>
             </div>
             <p className="text-xs text-[#9da694]">
-              Post what you are building so builders in your project shard can hop straight to your table.
+              List any kind of app (SaaS, AI workflow, utility, fintech, consumer app, or game) with thumbnail, deployed link, core features &amp; who it is for.
             </p>
 
             <form onSubmit={handleCheckIn} className="space-y-3">
+              <input
+                required
+                value={appName}
+                onChange={(e) => setAppName(e.target.value)}
+                placeholder="App Name (e.g. LedgerPulse, ReceiptRadar)"
+                className="w-full rounded-xl border border-white/15 bg-[#0b0d0a] px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:border-[#8ce619] focus:outline-none"
+              />
+
               <div className="grid grid-cols-2 gap-2.5">
                 <label className="text-[10px] font-mono uppercase text-[#9da694]">
-                  Project Type
+                  App Category
                   <select
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value as VibeHourCheckin['project_type'])}
                     className="mt-1 w-full rounded-lg border border-white/15 bg-[#0b0d0a] px-2.5 py-2 text-xs text-white"
                   >
-                    <option value="SaaS">SaaS</option>
-                    <option value="Game">Game</option>
-                    <option value="CLI / Tool">CLI / Tool</option>
-                    <option value="AI Agent">AI Agent</option>
+                    {APP_CATEGORY_OPTIONS.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
                   </select>
                 </label>
 
@@ -703,11 +841,76 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
                 </label>
               </div>
 
+              {/* Thumbnail Upload OR Image URL */}
+              <div className="space-y-1.5 rounded-xl border border-white/10 bg-[#0b0d0a] p-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase text-[#9da694]">App Thumbnail</span>
+                  <label className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#8ce619]/40 bg-[#8ce619]/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#8ce619] hover:bg-[#8ce619]/20">
+                    <ImagePlus className="h-3 w-3" />
+                    Upload Image
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      onChange={handleThumbnailUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+                {thumbnailUrl && thumbnailUrl.startsWith('data:image/') ? (
+                  <div className="relative overflow-hidden rounded-lg border border-white/15">
+                    <img src={thumbnailUrl} alt="Thumbnail preview" className="h-24 w-full object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => setThumbnailUrl('')}
+                      className="absolute right-1.5 top-1.5 rounded bg-black/80 px-1.5 py-0.5 font-mono text-[9px] text-white"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                ) : (
+                  <input
+                    value={thumbnailUrl}
+                    onChange={(e) => setThumbnailUrl(e.target.value)}
+                    placeholder="Or paste https:// thumbnail image URL (optional)"
+                    className="w-full rounded-lg border border-white/10 bg-[#121610] px-2.5 py-1.5 text-[11px] text-white placeholder:text-zinc-500 focus:border-[#8ce619] focus:outline-none"
+                  />
+                )}
+              </div>
+
+              <input
+                value={deployedUrl}
+                onChange={(e) => setDeployedUrl(e.target.value)}
+                placeholder="Live Deployed App Link (https://your-app.vercel.app)"
+                className="w-full rounded-xl border border-white/15 bg-[#0b0d0a] px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:border-[#8ce619] focus:outline-none"
+              />
+
+              <input
+                value={whatsappUrl}
+                onChange={(e) => setWhatsappUrl(e.target.value)}
+                placeholder="WhatsApp / Tester Chat Link (https://wa.me/... optional)"
+                className="w-full rounded-xl border border-white/15 bg-[#0b0d0a] px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:border-[#8ce619] focus:outline-none"
+              />
+
               <input
                 required
+                value={coreFeaturesText}
+                onChange={(e) => setCoreFeaturesText(e.target.value)}
+                placeholder="Core Features (comma-separated: e.g. Receipt OCR, PDF Export, Team Links)"
+                className="w-full rounded-xl border border-white/15 bg-[#0b0d0a] px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:border-[#8ce619] focus:outline-none"
+              />
+
+              <input
+                required
+                value={targetAudience}
+                onChange={(e) => setTargetAudience(e.target.value)}
+                placeholder="Who is it for? (e.g. Solo founders, Shopify stores, Med students)"
+                className="w-full rounded-xl border border-white/15 bg-[#0b0d0a] px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:border-[#8ce619] focus:outline-none"
+              />
+
+              <input
                 value={buildingSummary}
                 onChange={(e) => setBuildingSummary(e.target.value)}
-                placeholder="What are you building in 1 line?"
+                placeholder="Short pitch / update (optional)"
                 className="w-full rounded-xl border border-white/15 bg-[#0b0d0a] px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:border-[#8ce619] focus:outline-none"
               />
 
@@ -716,15 +919,21 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
                 rows={2}
                 value={helpNeeded}
                 onChange={(e) => setHelpNeeded(e.target.value)}
-                placeholder="Where do you want honest feedback?"
+                placeholder="Where do you want honest critique or help?"
                 className="w-full rounded-xl border border-white/15 bg-[#0b0d0a] px-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:border-[#8ce619] focus:outline-none"
               />
+
+              {formError && (
+                <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-[11px] text-rose-200">
+                  {formError}
+                </div>
+              )}
 
               <button
                 type="submit"
                 className="vibe-accent-grad w-full rounded-xl border-2 border-[#141711] py-2.5 text-xs font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
               >
-                {hasCheckedIn ? 'Update My Bar Card' : 'Check In (+40 Karma)'}
+                {hasCheckedIn ? 'Update My App in Window' : 'Publish App to Vibe Bar Window (+40 Karma)'}
               </button>
             </form>
 
@@ -735,11 +944,16 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
           </section>
 
           <section className="lg:col-span-7 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 font-display text-lg font-black text-white">
-                <Users className="h-4 w-4 text-[#facc15]" />
-                At The Vibe Bar Right Now ({net.vibeHour.checkins.length})
-              </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="flex items-center gap-2 font-display text-lg font-black text-white">
+                  <Users className="h-4 w-4 text-[#facc15]" />
+                  Live Vibe Bar App Window ({filteredCheckins.length})
+                </h2>
+                <p className="text-[11px] text-[#9da694]">
+                  Pick any app below to try it live, send WhatsApp/direct feedback, critique UX, or help the maker unblock.
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={findShardedMatch}
@@ -749,65 +963,213 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
               </button>
             </div>
 
-            <div className="space-y-3">
-              {net.vibeHour.checkins.length === 0 ? (
-                <div className="rounded-xl border-2 border-dashed border-white/15 bg-[#121610] p-8 text-center space-y-3">
-                  <div className="font-mono text-xs font-bold text-[#facc15]">THE BAR JUST OPENED FOR YOUR GROUP</div>
+            {/* Category Filter & Search */}
+            <div className="space-y-2 rounded-xl border border-white/10 bg-[#121610] p-3">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-zinc-500" />
+                <input
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search apps by name, feature, or who it's for..."
+                  className="w-full rounded-lg border border-white/10 bg-[#0b0d0a] py-1.5 pl-8 pr-3 text-xs text-white placeholder:text-zinc-500 focus:border-[#8ce619] focus:outline-none"
+                />
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('ALL')}
+                  className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-bold transition ${
+                    selectedCategory === 'ALL'
+                      ? 'bg-[#8ce619] text-[#141711]'
+                      : 'border border-white/10 bg-[#0b0d0a] text-zinc-300 hover:border-[#8ce619]/50'
+                  }`}
+                >
+                  All Apps
+                </button>
+                {APP_CATEGORY_OPTIONS.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-bold transition ${
+                      selectedCategory === cat
+                        ? 'bg-[#facc15] text-[#141711]'
+                        : 'border border-white/10 bg-[#0b0d0a] text-zinc-300 hover:border-[#facc15]/50'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {filteredCheckins.length === 0 ? (
+                <div className="sm:col-span-2 rounded-xl border-2 border-dashed border-white/15 bg-[#121610] p-8 text-center space-y-3">
+                  <div className="font-mono text-xs font-bold text-[#facc15]">
+                    {net.vibeHour.checkins.length === 0 ? 'THE BAR WINDOW IS READY FOR APPS' : 'NO MATCHING APPS IN THIS CATEGORY'}
+                  </div>
                   <p className="text-xs text-[#9da694]">
-                    Drop your check-in on the left (+40 Karma), or click &quot;Find My Bar Table&quot; to get paired 1-on-1 immediately!
+                    Submit your app on the left with its thumbnail, deployed link, core features &amp; target user — or click &quot;Find My Bar Table&quot; to pair 1-on-1 immediately!
                   </p>
                 </div>
               ) : (
-                net.vibeHour.checkins.map((c) => {
+                filteredCheckins.map((c) => {
                   const isSelf = c.username === myHandle;
                   const handles = [myHandle, c.username].sort().join('-');
+                  const displayAppName = c.app_name || c.building_summary;
+                  const features = c.core_features?.length ? c.core_features : [];
                   return (
-                    <div
+                    <article
                       key={c.id}
-                      className="rounded-xl border-2 border-white/12 bg-[#121610] p-4 flex flex-wrap items-start justify-between gap-4 vibe-stamp-shadow transition hover:border-[#8ce619]/40"
+                      className="flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-white/15 bg-[#121610] vibe-stamp-shadow transition hover:border-[#8ce619]/60"
                     >
-                      <div className="space-y-1.5 max-w-md">
-                        <div className="flex flex-wrap items-center gap-2 text-xs">
-                          <Link to={`/u/${c.username}`} className="font-black text-white hover:text-[#8ce619]">
-                            {c.display_name} (@{c.username})
-                          </Link>
-                          <span className="rounded bg-[#facc15] px-1.5 py-0.5 font-mono text-[10px] font-black text-[#141711]">
+                      <div>
+                        {/* 1. THUMBNAIL */}
+                        <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-[#070a06]">
+                          {c.thumbnail_url ? (
+                            <img
+                              src={c.thumbnail_url}
+                              alt={displayAppName}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full flex-col justify-between p-3.5 bg-gradient-to-br from-[#141d10] via-[#0b0e0a] to-[#1a180a]">
+                              <div className="flex items-center justify-between">
+                                <span className="rounded bg-[#facc15] px-2 py-0.5 font-mono text-[9px] font-black text-[#141711]">
+                                  {c.project_type}
+                                </span>
+                                <span className="font-mono text-[9px] text-[#8ce619]">
+                                  {c.built_with}
+                                </span>
+                              </div>
+                              <div className="font-display text-lg font-black text-white truncate">
+                                {displayAppName}
+                              </div>
+                              <div className="font-mono text-[9px] text-[#9da694] truncate">
+                                {c.deployed_url || `@${c.username} · Live Vibe Bar Session`}
+                              </div>
+                            </div>
+                          )}
+                          <span className="absolute left-2.5 top-2.5 rounded bg-[#141711]/90 px-2 py-0.5 font-mono text-[9px] font-black text-[#facc15] border border-[#facc15]/40">
                             {c.project_type}
                           </span>
-                          <span className="rounded border border-[#8ce619]/35 bg-[#8ce619]/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#8ce619]">
-                            Built with {c.built_with}
+                          <span className="absolute right-2.5 top-2.5 rounded bg-[#141711]/90 px-2 py-0.5 font-mono text-[9px] font-bold text-[#8ce619] border border-[#8ce619]/40">
+                            {c.built_with}
                           </span>
                         </div>
-                        <p className="text-xs font-semibold text-[#f3efe4]">{c.building_summary}</p>
-                        <p className="text-[11px] text-[#9da694]">Wants feedback on: {c.help_needed}</p>
+
+                        {/* 2. APP NAME + WHO IT'S FOR + CORE FEATURES */}
+                        <div className="p-4 space-y-2.5">
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <h3 className="font-display text-base font-black text-white leading-tight">
+                                {displayAppName}
+                              </h3>
+                              <Link
+                                to={`/u/${c.username}`}
+                                className="font-mono text-[10px] text-[#9da694] hover:text-[#8ce619]"
+                              >
+                                by {c.display_name} (@{c.username})
+                              </Link>
+                            </div>
+                          </div>
+
+                          {c.target_audience && (
+                            <div className="rounded-lg border border-[#facc15]/30 bg-[#facc15]/10 px-2.5 py-1.5 text-[11px] text-[#fde68a]">
+                              <span className="font-mono text-[9px] font-black uppercase text-[#facc15]">
+                                Who it&apos;s for:{' '}
+                              </span>
+                              {c.target_audience}
+                            </div>
+                          )}
+
+                          {features.length > 0 && (
+                            <div className="space-y-1">
+                              <div className="font-mono text-[9px] font-bold uppercase text-[#9da694]">
+                                Core Features
+                              </div>
+                              <div className="flex flex-wrap gap-1.5">
+                                {features.map((feat) => (
+                                  <span
+                                    key={feat}
+                                    className="rounded-md border border-white/10 bg-[#0b0d0a] px-2 py-0.5 text-[10px] font-medium text-[#f3efe4]"
+                                  >
+                                    • {feat}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          <p className="text-[11px] text-[#c6cebf]">
+                            <span className="font-semibold text-[#8ce619]">Needs critique/help: </span>
+                            {c.help_needed}
+                          </p>
+                        </div>
                       </div>
 
-                      {!isSelf && (
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => sendFriendReq(c.username)}
-                            disabled={friendAdded.includes(c.username)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#0b0d0a] px-2.5 py-1.5 text-[11px] font-semibold text-[#f3efe4] hover:border-[#facc15] disabled:opacity-50"
-                          >
-                            {friendAdded.includes(c.username) ? (
-                              <Check className="h-3 w-3 text-[#8ce619]" />
-                            ) : (
-                              <UserPlus className="h-3 w-3 text-[#facc15]" />
-                            )}
-                            {friendAdded.includes(c.username) ? 'Sent' : 'Friend'}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => enterMatchedTable(`vb-${handles}`, c.username, c.display_name, c.building_summary)}
-                            className="vibe-accent-grad inline-flex items-center gap-1 rounded-lg border-2 border-[#141711] px-3 py-1.5 text-[11px] font-black"
-                          >
-                            <Video className="h-3 w-3" />
-                            Join Table
-                          </button>
+                      {/* 3. DEPLOYED LINK / WHATSAPP LINK / CRITIQUE OR HELP ACTIONS */}
+                      <div className="border-t border-white/10 bg-[#0d100b] p-3 space-y-2">
+                        <div className="flex flex-wrap gap-2">
+                          {c.deployed_url && (
+                            <a
+                              href={c.deployed_url}
+                              target="_blank"
+                              rel="noreferrer noopener"
+                              className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-[#8ce619]/40 bg-[#8ce619]/10 px-2.5 py-1.5 font-mono text-[10px] font-bold text-[#8ce619] hover:bg-[#8ce619] hover:text-[#141711]"
+                            >
+                              <ExternalLink className="h-3 w-3" />
+                              Open Live App
+                            </a>
+                          )}
+                          {c.whatsapp_url && (
+                            <a
+                              href={c.whatsapp_url}
+                              target="_blank"
+                              rel="noreferrer noopener"
+                              className="inline-flex items-center justify-center gap-1 rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1.5 font-mono text-[10px] font-bold text-emerald-300 hover:bg-emerald-500/20"
+                            >
+                              <MessageCircle className="h-3 w-3" />
+                              WhatsApp Link
+                            </a>
+                          )}
                         </div>
-                      )}
-                    </div>
+
+                        {!isSelf && (
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => sendFriendReq(c.username)}
+                              disabled={friendAdded.includes(c.username)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#0b0d0a] px-2.5 py-1.5 text-[11px] font-semibold text-[#f3efe4] hover:border-[#facc15] disabled:opacity-50"
+                            >
+                              {friendAdded.includes(c.username) ? (
+                                <Check className="h-3 w-3 text-[#8ce619]" />
+                              ) : (
+                                <UserPlus className="h-3 w-3 text-[#facc15]" />
+                              )}
+                              {friendAdded.includes(c.username) ? 'Sent' : 'Friend'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                enterMatchedTable(
+                                  `vb-${handles}`,
+                                  c.username,
+                                  c.display_name,
+                                  `${displayAppName}: ${c.help_needed}`
+                                )
+                              }
+                              className="vibe-accent-grad flex-1 inline-flex items-center justify-center gap-1 rounded-lg border-2 border-[#141711] px-3 py-1.5 text-[11px] font-black"
+                            >
+                              <Video className="h-3 w-3" />
+                              Critique / Help Live
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </article>
                   );
                 })
               )}

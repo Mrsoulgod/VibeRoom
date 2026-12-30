@@ -501,15 +501,15 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
           </div>
         </section>
 
-        {/* 30-SECOND TRY BAR */}
+        {/* 30-SECOND APP DISCOVERY BAR */}
         <section className="grid grid-cols-3 gap-2.5">
           <Link
-            to="/arcade"
+            to="/vibe-bar"
             className="rounded-xl border-2 border-[#facc15]/40 bg-[#141912] p-3 transition hover:border-[#facc15] vibe-stamp-shadow"
           >
-            <div className="font-mono text-[9px] font-black text-[#facc15]">ARCADE (+20 KARMA)</div>
-            <div className="mt-0.5 truncate text-xs font-black text-white">Play or Post Game</div>
-            <div className="mt-1 font-mono text-[10px] text-[#8ce619]">{net.arcadeGames.length} playable →</div>
+            <div className="font-mono text-[9px] font-black text-[#facc15]">VIBE BAR WINDOW</div>
+            <div className="mt-0.5 truncate text-xs font-black text-white">Submit Your App</div>
+            <div className="mt-1 font-mono text-[10px] text-[#8ce619]">{net.vibeHour.checkins.length} apps live →</div>
           </Link>
           <Link
             to="/dashboard"
@@ -524,12 +524,12 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
             </div>
           </Link>
           <Link
-            to="/hackathon"
+            to="/arcade"
             className="rounded-xl border border-white/15 bg-[#121610] p-3 transition hover:border-[#facc15]"
           >
-            <div className="font-mono text-[9px] font-bold text-[#ff6242]">WEEK 52 HACK</div>
-            <div className="mt-0.5 truncate text-xs font-black text-white">30s Utilities</div>
-            <div className="mt-1 font-mono text-[10px] text-zinc-400">{net.hackathonEntries.length} entries →</div>
+            <div className="font-mono text-[9px] font-bold text-[#ff6242]">APP LAB (+20 KARMA)</div>
+            <div className="mt-0.5 truncate text-xs font-black text-white">Sandboxes &amp; Squads</div>
+            <div className="mt-1 font-mono text-[10px] text-zinc-400">{net.arcadeGames.length} sandboxes →</div>
           </Link>
         </section>
 

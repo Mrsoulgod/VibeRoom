@@ -70,7 +70,7 @@ export function AuthModal() {
             Join VibeRoom
           </h2>
           <p className="mt-1 text-xs text-[#9da694]">
-            Sign in with your email to enter Weekly Vibe Hours, post apps for feedback, play Arcade drops, and find project partners.
+            Sign in with your email to enter The Daily Vibe Bar, showcase your live app, give &amp; receive candid feedback, and find project partners.
           </p>
         </div>
 

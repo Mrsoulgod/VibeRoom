@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Check, Clock, Gamepad2, MessageSquare, Trophy, X } from 'lucide-react';
+import { ArrowRight, Check, Clock, Layers, MessageSquare, Trophy, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext.js';
 
 const TOUR_STEPS = [
@@ -9,21 +9,21 @@ const TOUR_STEPS = [
     icon: MessageSquare,
     accent: 'text-yellow-300',
     title: '1. Homepage & Give Before You Get',
-    desc: 'Review 2 apps first (with Roast My App tags, Built-With badges, YouTube embeds & meme reactions) to unlock dropping your own app — so nobody launches to silence.',
+    desc: 'Review 2 apps first (with Roast My App tags, Built-With badges, YouTube demos & quick reactions) to unlock dropping your own app — so nobody launches to silence.',
   },
   {
     route: '/vibe-bar',
     icon: Clock,
     accent: 'text-[#8ce619]',
     title: '2. The Vibe Bar — Daily 1–2 PM ET (Your Local Time)',
-    desc: 'Our centerpiece live club opens every day for 1 hour (auto-converted to your country timezone): Check in (5m), share screens in Claude Code / Antigravity (20m + 20m), and add friends.',
+    desc: 'Our centerpiece live club opens every day for 1 hour (auto-converted to your country timezone): Check in with your app card (thumbnail, deployed link, features, target users) & pair live.',
   },
   {
     route: '/arcade',
-    icon: Gamepad2,
+    icon: Layers,
     accent: 'text-[#facc15]',
-    title: '3. Arcade, Daily Drop & Squads of 5',
-    desc: 'Play 10 hand-picked browser games in sandboxed isolation, remix games with maker credit, earn zero-cashout Coins & Streaks, and join a 5-builder Squad.',
+    title: '3. App Lab, Live Sandboxes & Squads of 5',
+    desc: 'Test interactive web apps in sandboxed isolation, remix with maker credit, earn zero-cashout Coins & Streaks, and join a 5-builder Squad.',
   },
   {
     route: '/hackathon',

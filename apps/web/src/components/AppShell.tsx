@@ -6,7 +6,6 @@ import {
   Coins,
   Crown,
   Flame,
-  Gamepad2,
   Handshake,
   Layers,
   LogOut,
@@ -58,9 +57,9 @@ const CORE_SECTIONS = [
   },
   {
     to: '/arcade',
-    label: 'Arcade & Games',
-    sub: 'Play, post games & 5x squads',
-    icon: Gamepad2,
+    label: 'App Lab & Squads',
+    sub: 'Live sandboxes, remixes & 5x squads',
+    icon: Layers,
     match: (p: string) => p.startsWith('/arcade'),
   },
   {

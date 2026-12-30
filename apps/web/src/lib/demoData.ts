@@ -795,12 +795,31 @@ Symptom: {{symptom}} in {{target_file}}.
 
 export type VibeHourStage = 'checkin' | 'pair_1' | 'rotate' | 'wrapup';
 
+export type VibeBarAppCategory =
+  | 'SaaS'
+  | 'AI Tool'
+  | 'DevTool / CLI'
+  | 'Productivity'
+  | 'Fintech'
+  | 'E-Commerce'
+  | 'EdTech & Health'
+  | 'Creator / Media'
+  | 'Game'
+  | 'CLI / Tool'
+  | 'AI Agent';
+
 export interface VibeHourCheckin {
   id: string;
   username: string;
   display_name: string;
-  project_type: 'SaaS' | 'Game' | 'CLI / Tool' | 'AI Agent';
+  app_name?: string;
+  project_type: VibeBarAppCategory;
   built_with: string;
+  thumbnail_url?: string | null;
+  deployed_url?: string | null;
+  whatsapp_url?: string | null;
+  core_features?: string[];
+  target_audience?: string;
   building_summary: string;
   help_needed: string;
   created_at: string;

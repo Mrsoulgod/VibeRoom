@@ -255,15 +255,15 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
           <div>
             <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold">
               <span className="rounded bg-[#8ce619] px-2 py-0.5 text-[#141711]">
-                VIBEROOM ARCADE · {communityGames.length} COMMUNITY GAMES + {starterGames.length} STARTERS
+                APP LAB &amp; SANDBOXES · {communityGames.length} COMMUNITY BUILDS + {starterGames.length} STARTERS
               </span>
               <span className="inline-flex items-center gap-1 rounded border border-white/15 bg-[#121610] px-2 py-0.5 text-[#c6cebf]">
                 <ShieldCheck className="h-3 w-3 text-[#8ce619]" />
-                Sandboxed · Play Games to Earn +20 Spotlight Karma
+                Sandboxed · Test Interactive Apps to Earn +20 Spotlight Karma
               </span>
             </div>
             <h1 className="mt-2 font-display text-3xl font-black text-white">
-              Play Community Games, Post Yours &amp; Level Up
+              Test Community Web Apps, Post Sandboxes &amp; Join Squads
             </h1>
           </div>
 
@@ -274,7 +274,7 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
               className="vibe-yellow-grad inline-flex items-center gap-1.5 rounded-xl border-2 border-[#141711] px-4 py-2 text-xs font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
             >
               <Plus className="h-4 w-4" />
-              Post Your Game
+              Post Interactive App
             </button>
             <div className="rounded-xl border-2 border-[#facc15]/40 bg-[#121610] px-3.5 py-2 font-mono text-xs vibe-stamp-shadow">
               <span className="inline-flex items-center gap-1.5 font-black text-[#facc15]">
@@ -294,7 +294,7 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
         <div className="flex flex-wrap gap-2">
           {(
             [
-              { id: 'arcade', label: `All Games (${net.arcadeGames.length})`, icon: Gamepad2 },
+              { id: 'arcade', label: `All Sandboxes (${net.arcadeGames.length})`, icon: Gamepad2 },
               { id: 'daily', label: 'Today’s Daily Drop', icon: Trophy },
               { id: 'squads', label: `Squads of 5 (${net.squads.length})`, icon: Users },
             ] as const

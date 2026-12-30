@@ -169,6 +169,36 @@
   }
 }
 
+@keyframes packetFlow {
+  0% {
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scanSweep {
+  0%, 100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30%, 70% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(180%);
+  }
+}
+
+.animate-packet-flow {
+  animation: packetFlow 3.2s linear infinite;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 4.2s ease-in-out infinite;
+}
+
 .animate-pop-in {
   animation: popInBounce 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

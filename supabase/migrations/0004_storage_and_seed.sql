@@ -15,20 +15,18 @@ ON CONFLICT (id) DO UPDATE SET
   file_size_limit = EXCLUDED.file_size_limit,
   allowed_mime_types = EXCLUDED.allowed_mime_types;
 
--- Only service_role / Edge Worker uploads after magic-byte check + EXIF strip
+-- Only service_role (bypasses RLS) / Edge Worker uploads after magic-byte check + EXIF strip
 -- Viewers access via short-lived or CDN-cached signed URLs
 DROP POLICY IF EXISTS "Snapshots signed or host read" ON storage.objects;
 CREATE POLICY "Snapshots signed or host read"
   ON storage.objects FOR SELECT
+  TO authenticated
   USING (
     bucket_id = 'snapshots'
-    AND (
-      auth.role() = 'service_role'
-      OR EXISTS (
-        SELECT 1 FROM public.snapshots sn
-        WHERE sn.storage_key = name
-          AND sn.deleted_at IS NULL
-          AND public.can_view_session(sn.session_id)
-      )
+    AND EXISTS (
+      SELECT 1 FROM public.snapshots sn
+      WHERE sn.storage_key = name
+        AND sn.deleted_at IS NULL
+        AND public.can_view_session(sn.session_id)
     )
   );

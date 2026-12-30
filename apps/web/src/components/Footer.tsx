@@ -20,7 +20,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="leading-relaxed">
-              By Gaurav Umesh Baghel &amp; builders worldwide. Post your AI-built app, get human feedback within 24 hours, meet in Weekly Vibe Hours, and play each other&apos;s games.
+              By Gaurav Umesh Baghel &amp; builders worldwide. Showcase any AI-built app (SaaS, tools, fintech, consumer apps, or games), get honest human feedback in The Daily Vibe Bar, and grow together.
             </p>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#8ce619]/30 bg-[#141712] px-3 py-1 font-mono text-[10px] text-[#8ce619]">
               <span className="animate-soft-pulse h-2 w-2 rounded-full bg-[#8ce619]" />
@@ -46,7 +46,7 @@ export function Footer() {
               </li>
               <li>
                 <button type="button" onClick={() => setAuthModalOpen(true)} className="hover:text-[#8ce619]">
-                  VibeRoom Arcade &amp; Daily Drop
+                  App Lab Sandboxes &amp; Squads
                 </button>
               </li>
               <li>
@@ -85,7 +85,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/security-policy" className="hover:text-[#8ce619]">
-                  Security, Coins &amp; Arcade Sandboxing
+                  Security, Coins &amp; App Sandboxing
                 </Link>
               </li>
             </ul>
@@ -110,10 +110,10 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[11px] text-[#7c8773]">
-          <span>© 2026 VibeRoom · Idea Whitepaper Implementation (Draft)</span>
+          <span>© 2026 VibeRoom · Live App Collaboration Network</span>
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-[#8ce619]" />
-            Non-Cashout Coins · Sandboxed Games · Accepted-Friends DM Only
+            Non-Cashout Coins · Sandboxed App Previews · Accepted-Friends DM Only
           </span>
         </div>
       </div>
