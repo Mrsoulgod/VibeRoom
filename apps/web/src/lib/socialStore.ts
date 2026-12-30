@@ -164,6 +164,19 @@ function notifyLocalListeners(): void {
   listeners.forEach((fn) => fn());
 }
 
+function normalizeArcadeGames(existing: ArcadeGame[] | undefined): ArcadeGame[] {
+  const safeList = Array.isArray(existing) ? existing : [];
+  const byId = new Map(safeList.map((g) => [g.id, g]));
+  const userGames = safeList.filter((g) => !g.is_house_game && !g.id.startsWith('house-game-'));
+  const curatedRealGames = INITIAL_ARCADE_GAMES.map((fresh) => {
+    const prev = byId.get(fresh.id);
+    return prev
+      ? { ...fresh, plays: prev.plays, high_score: prev.high_score, high_scorer: prev.high_scorer }
+      : fresh;
+  });
+  return [...userGames, ...curatedRealGames];
+}
+
 export function loadNetworkState(): NetworkState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -172,7 +185,11 @@ export function loadNetworkState(): NetworkState {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(init));
       return init;
     }
-    return JSON.parse(raw) as NetworkState;
+    const parsed = JSON.parse(raw) as NetworkState;
+    return {
+      ...parsed,
+      arcadeGames: normalizeArcadeGames(parsed.arcadeGames),
+    };
   } catch {
     return buildInitialState();
   }
@@ -218,12 +235,16 @@ async function hydrateFromSqliteServer(): Promise<void> {
       db?: { users: number; posts: number };
     };
     if (json.initialized && json.state) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(json.state));
+      const normalized = {
+        ...json.state,
+        arcadeGames: normalizeArcadeGames(json.state.arcadeGames),
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
       dbMeta = {
         connected: true,
         version: json.version,
-        usersCount: json.db?.users ?? Object.keys(json.state.users).length,
-        postsCount: json.db?.posts ?? json.state.posts.length,
+        usersCount: json.db?.users ?? Object.keys(normalized.users).length,
+        postsCount: json.db?.posts ?? normalized.posts.length,
       };
       notifyLocalListeners();
     } else {

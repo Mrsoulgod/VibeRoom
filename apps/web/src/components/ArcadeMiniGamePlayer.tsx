@@ -8,6 +8,8 @@ interface ArcadeMiniGamePlayerProps {
   tagline?: string;
   howToPlay?: string;
   embedUrl?: string | null;
+  externalLaunchOnly?: boolean;
+  genreBadge?: string;
   onFinishScore: (score: number) => void;
 }
 
@@ -45,20 +47,29 @@ export function playRetroTone(enabled: boolean, freq: number, duration = 0.07, t
   }
 }
 
-export function ArcadeGamePoster({ engine, title }: { engine: ArcadeEngineKind; title: string }) {
+export function ArcadeGamePoster({
+  engine,
+  title,
+  genreBadge,
+}: {
+  engine: ArcadeEngineKind;
+  title: string;
+  genreBadge?: string;
+}) {
   const palettes: Record<ArcadeEngineKind, { bg: string; a: string; b: string; badge: string }> = {
-    bug_whack: { bg: '#182414', a: '#8ce619', b: '#ff6242', badge: 'ARENA' },
+    bug_whack: { bg: '#221410', a: '#ff6242', b: '#facc15', badge: 'FIGHTER' },
     token_dodge: { bg: '#121c24', a: '#38bdf8', b: '#facc15', badge: 'DODGE' },
-    prompt_pong: { bg: '#191426', a: '#8ce619', b: '#c084fc', badge: 'PONG' },
+    prompt_pong: { bg: '#191426', a: '#8ce619', b: '#c084fc', badge: 'SHOOTER' },
     regex_racer: { bg: '#221712', a: '#facc15', b: '#ff6242', badge: 'BREAKOUT' },
-    memory_stack: { bg: '#112218', a: '#8ce619', b: '#4ade80', badge: 'SNAKE' },
-    timing_snap: { bg: '#171c28', a: '#facc15', b: '#38bdf8', badge: 'FLAPPY' },
-    color_hex: { bg: '#211520', a: '#f472b6', b: '#facc15', badge: 'SNIPER' },
+    memory_stack: { bg: '#112218', a: '#8ce619', b: '#4ade80', badge: 'SANDBOX' },
+    timing_snap: { bg: '#171c28', a: '#facc15', b: '#38bdf8', badge: 'RACER' },
+    color_hex: { bg: '#211520', a: '#f472b6', b: '#facc15', badge: '3D FPS' },
     key_mash: { bg: '#1d1c12', a: '#8ce619', b: '#facc15', badge: 'RUNNER' },
-    orbit_hold: { bg: '#141926', a: '#38bdf8', b: '#8ce619', badge: 'BLASTER' },
-    vibe_trivia: { bg: '#1e1913', a: '#facc15', b: '#ff6242', badge: '2048' },
+    orbit_hold: { bg: '#141926', a: '#38bdf8', b: '#8ce619', badge: '3D FLIGHT' },
+    vibe_trivia: { bg: '#1e1913', a: '#facc15', b: '#ff6242', badge: 'PUZZLE' },
   };
   const pal = palettes[engine];
+  const label = genreBadge || pal.badge;
 
   return (
     <div
@@ -70,12 +81,12 @@ export function ArcadeGamePoster({ engine, title }: { engine: ArcadeEngineKind; 
         <circle cx="268" cy="24" r="38" fill={pal.a} fillOpacity="0.16" />
         <circle cx="52" cy="96" r="30" fill={pal.b} fillOpacity="0.18" />
         <path d="M0 90 Q80 65 160 85 T320 75 L320 112 L0 112 Z" fill={pal.a} fillOpacity="0.15" />
-        <rect x="18" y="18" width="72" height="22" rx="5" fill={pal.a} />
-        <text x="54" y="33" textAnchor="middle" fontSize="10" fontWeight="900" fontFamily="monospace" fill="#141711">
-          {pal.badge}
+        <rect x="18" y="18" width="88" height="22" rx="5" fill={pal.a} />
+        <text x="62" y="33" textAnchor="middle" fontSize="10" fontWeight="900" fontFamily="monospace" fill="#141711">
+          {label.slice(0, 12)}
         </text>
-        <text x="18" y="74" fontSize="16" fontWeight="900" fill="#ffffff" fontFamily="sans-serif">
-          {title.slice(0, 22)}
+        <text x="18" y="74" fontSize="15" fontWeight="900" fill="#ffffff" fontFamily="sans-serif">
+          {title.slice(0, 26)}
         </text>
         <rect x="255" y="42" width="44" height="24" rx="7" fill="#141711" stroke={pal.b} strokeWidth="2" />
         <circle cx="267" cy="54" r="4" fill={pal.a} />
@@ -105,6 +116,7 @@ export function ArcadeMiniGamePlayer({
   tagline,
   howToPlay,
   embedUrl,
+  externalLaunchOnly,
   onFinishScore,
 }: ArcadeMiniGamePlayerProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -725,35 +737,90 @@ export function ArcadeMiniGamePlayer({
           </div>
         </div>
 
-        {/* Sandboxed External User Game Iframe */}
+        {/* Real Live Browser Game (Launch Console OR Direct Sandboxed Iframe) */}
         {embedUrl ? (
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between rounded-lg border border-[#8ce619]/30 bg-[#121810] px-3 py-1.5 font-mono text-[10px] text-[#8ce619]">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                Sandboxed External User Game (no cookies/storage access)
-              </span>
-              <a
-                href={embedUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex items-center gap-1 text-[#facc15] hover:underline"
-              >
-                Open Tab <ExternalLink className="h-3 w-3" />
-              </a>
+          externalLaunchOnly ? (
+            <div className="vibe-paper-note flex min-h-[360px] flex-col justify-between rounded-xl p-6 text-[#141711] space-y-5">
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-black uppercase">
+                  <span className="rounded bg-[#ff6242] px-2.5 py-0.5 text-white">
+                    LIVE MULTIPLAYER WEB GAME
+                  </span>
+                  <span className="rounded bg-[#141711] px-2.5 py-0.5 text-[#8ce619]">
+                    {new URL(embedUrl).hostname}
+                  </span>
+                </div>
+                <h3 className="font-display text-2xl font-black text-[#141711]">{title}</h3>
+                {tagline && <p className="text-xs leading-relaxed text-neutral-800">{tagline}</p>}
+                <div className="rounded-xl border-2 border-[#141711] bg-white p-3.5 text-xs space-y-1">
+                  <div className="font-mono text-[10px] font-black uppercase text-[#ff6242]">
+                    Why this opens in a dedicated tab
+                  </div>
+                  <p className="text-neutral-800">
+                    {howToPlay ?? `${new URL(embedUrl).hostname} enforces same-origin protection so multiplayer WebGL & rooms run best in a full browser tab.`}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={embedUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="vibe-accent-grad inline-flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#141711] px-5 py-3 text-sm font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
+                >
+                  <Play className="h-4 w-4 fill-current" />
+                  Launch {title.split('—')[0]?.trim()} Live
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => onFinishScore(100)}
+                  className="rounded-xl border-2 border-[#141711] bg-[#facc15] px-4 py-3 text-xs font-black text-[#141711] hover:bg-white"
+                >
+                  Log Play (+20 Karma)
+                </button>
+              </div>
             </div>
-            <iframe
-              src={embedUrl}
-              title={title}
-              sandbox="allow-scripts"
-              className="h-[340px] w-full rounded-xl border-2 border-white/15 bg-black"
-            />
-            {howToPlay && (
-              <p className="rounded-lg bg-[#141712] px-3 py-2 text-xs text-[#c6cebf]">
-                <strong>How to Play:</strong> {howToPlay}
-              </p>
-            )}
-          </div>
+          ) : (
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#8ce619]/30 bg-[#121810] px-3 py-1.5 font-mono text-[10px] text-[#8ce619]">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  Live Playable Browser Game ({new URL(embedUrl).hostname})
+                </span>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => onFinishScore(100)}
+                    className="rounded bg-[#8ce619] px-2 py-0.5 font-black text-[#141711] hover:bg-[#facc15]"
+                  >
+                    Log Session (+20 Karma)
+                  </button>
+                  <a
+                    href={embedUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-1 text-[#facc15] hover:underline"
+                  >
+                    Fullscreen <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+              <iframe
+                src={embedUrl}
+                title={title}
+                sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"
+                allow="fullscreen; pointer-lock"
+                className="h-[460px] w-full rounded-xl border-2 border-white/15 bg-black"
+              />
+              {howToPlay && (
+                <p className="rounded-lg bg-[#141712] px-3 py-2 text-xs text-[#c6cebf]">
+                  <strong>Controls &amp; How to Play:</strong> {howToPlay}
+                </p>
+              )}
+            </div>
+          )
         ) : phase === 'briefing' ? (
           /* CLEAR PRE-GAME BRIEFING OVERLAY SO PLAYER UNDERSTANDS HOW TO PLAY */
           <div className="vibe-paper-note flex min-h-[290px] flex-col justify-between rounded-xl p-6 text-[#141711]">

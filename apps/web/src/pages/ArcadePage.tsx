@@ -32,9 +32,9 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
   const [tab, setTab] = useState<'arcade' | 'daily' | 'squads'>('arcade');
   const [activeGame, setActiveGame] = useState<ArcadeGame>(net.arcadeGames[0]!);
 
-  // Post a User Game Drawer
+  // Post a User Game Drawer (defaults to live deployed URL)
   const [postGameOpen, setPostGameOpen] = useState(false);
-  const [newGameMode, setNewGameMode] = useState<'engine' | 'embed'>('engine');
+  const [newGameMode, setNewGameMode] = useState<'engine' | 'embed'>('embed');
   const [newTitle, setNewTitle] = useState('');
   const [newTagline, setNewTagline] = useState('');
   const [newHowToPlay, setNewHowToPlay] = useState('');
@@ -327,18 +327,15 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
                 tagline={displayGame.tagline}
                 howToPlay={displayGame.how_to_play}
                 embedUrl={displayGame.embed_url}
+                externalLaunchOnly={displayGame.external_launch_only}
+                genreBadge={displayGame.genre_badge}
                 onFinishScore={(sc) => handleFinishScore(displayGame.id, sc)}
               />
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9da694]">
                 <span>
                   Maker:{' '}
-                  {displayGame.is_house_game ? (
-                    <strong className="text-white">VibeRoom Starter Cabinet</strong>
-                  ) : (
-                    <Link to={`/u/${displayGame.maker_username}`} className="font-bold text-[#8ce619] hover:underline">
-                      @{displayGame.maker_username}
-                    </Link>
-                  )}
+                  <strong className="text-white">{displayGame.maker_display_name}</strong>{' '}
+                  <span className="text-[#8ce619]">(@{displayGame.maker_username})</span>
                 </span>
                 <button
                   type="button"
@@ -478,7 +475,7 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
 
             <section className="space-y-3">
               <h2 className="font-display text-lg font-black text-[#c6cebf]">
-                Built-In Starter Cabinets ({starterGames.length})
+                Live Real-Time &amp; Vibe-Coded Web Games ({starterGames.length})
               </h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {starterGames.map((g) => (
@@ -488,11 +485,15 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
                       }`}
                   >
                     <div className="space-y-2">
-                      <ArcadeGamePoster engine={g.engine} title={g.title} />
+                      <ArcadeGamePoster engine={g.engine} title={g.title} genreBadge={g.genre_badge} />
                       <div className="flex items-center justify-between font-mono text-[10px]">
                         <span className="rounded bg-white/10 px-1.5 py-0.5 text-[#8ce619]">{g.built_with}</span>
-                        {g.is_daily_drop && (
-                          <span className="rounded bg-[#facc15] px-1.5 py-0.5 font-black text-[#141711]">DAILY DROP</span>
+                        {g.is_daily_drop ? (
+                          <span className="rounded bg-[#facc15] px-1.5 py-0.5 font-black text-[#141711]">VIRAL HIT</span>
+                        ) : (
+                          <span className="rounded border border-[#8ce619]/30 px-1.5 py-0.5 text-[9px] text-[#8ce619]">
+                            {g.external_launch_only ? 'LIVE TAB' : 'PLAY INLINE'}
+                          </span>
                         )}
                       </div>
                       <h3 className="text-base font-black text-white">{g.title}</h3>
