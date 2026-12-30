@@ -472,7 +472,7 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black">
               <span className="rounded bg-[#141711] px-2 py-0.5 text-[#8ce619]">
-                🍸 THE VIBE BAR · DAILY 1 HOUR
+                THE VIBE BAR · DAILY 1 HOUR
               </span>
               <span className="rounded bg-[#facc15] px-2 py-0.5 text-[#141711]">
                 {barSchedule.isOpenNow ? `OPEN NOW · ${barSchedule.countdownText}` : `OPENS IN ${barSchedule.countdownText}`}
@@ -502,7 +502,7 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
         </section>
 
         {/* 30-SECOND APP DISCOVERY BAR */}
-        <section className="grid grid-cols-3 gap-2.5">
+        <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           <Link
             to="/vibe-bar"
             className="rounded-xl border-2 border-[#facc15]/40 bg-[#141912] p-3 transition hover:border-[#facc15] vibe-stamp-shadow"
@@ -527,10 +527,70 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
             to="/arcade"
             className="rounded-xl border border-white/15 bg-[#121610] p-3 transition hover:border-[#facc15]"
           >
-            <div className="font-mono text-[9px] font-bold text-[#ff6242]">APP LAB (+20 KARMA)</div>
-            <div className="mt-0.5 truncate text-xs font-black text-white">Sandboxes &amp; Squads</div>
-            <div className="mt-1 font-mono text-[10px] text-zinc-400">{net.arcadeGames.length} sandboxes →</div>
+            <div className="font-mono text-[9px] font-bold text-[#ff6242]">REAL GAMES LAB</div>
+            <div className="mt-0.5 truncate text-xs font-black text-white">Play Live Browser Games</div>
+            <div className="mt-1 font-mono text-[10px] text-zinc-400">{net.arcadeGames.length} playable →</div>
           </Link>
+          <Link
+            to="/ideas"
+            className="rounded-xl border border-[#8ce619]/35 bg-[#121610] p-3 transition hover:border-[#8ce619]"
+          >
+            <div className="font-mono text-[9px] font-bold text-[#8ce619]">IDEATE &amp; NOMINATE</div>
+            <div className="mt-0.5 truncate text-xs font-black text-white">Propose VibeRoom Idea</div>
+            <div className="mt-1 font-mono text-[10px] text-zinc-400">{net.ideaProposals.length} proposals →</div>
+          </Link>
+        </section>
+
+        {/* POSTED APPLICATIONS DIRECTORY STRIP */}
+        <section className="space-y-2.5">
+          <div className="flex items-center justify-between">
+            <h2 className="font-mono text-[11px] font-black uppercase tracking-wider text-[#facc15]">
+              Posted Applications ({net.vibeHour.checkins.length})
+            </h2>
+            <Link to="/vibe-bar" className="font-mono text-[11px] font-bold text-[#8ce619] hover:underline">
+              Open Full App Window →
+            </Link>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {net.vibeHour.checkins.slice(0, 3).map((app) => (
+              <div
+                key={app.id}
+                className="flex flex-col justify-between rounded-xl border border-white/12 bg-[#121610] p-3.5 space-y-2 transition hover:border-[#8ce619]/50"
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between font-mono text-[9px]">
+                    <span className="rounded bg-[#facc15] px-1.5 py-0.5 font-black text-[#141711]">
+                      {app.project_type}
+                    </span>
+                    <span className="text-[#8ce619]">{app.built_with}</span>
+                  </div>
+                  <div className="truncate text-sm font-black text-white">
+                    {app.app_name || app.building_summary}
+                  </div>
+                  {app.target_audience && (
+                    <div className="truncate text-[10px] text-[#c6cebf]">For: {app.target_audience}</div>
+                  )}
+                </div>
+                <div className="flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[10px]">
+                  {app.deployed_url ? (
+                    <a
+                      href={app.deployed_url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1 font-bold text-[#8ce619] hover:underline"
+                    >
+                      Open Live App <ExternalLink className="h-2.5 w-2.5" />
+                    </a>
+                  ) : (
+                    <span className="text-zinc-500">@{app.username}</span>
+                  )}
+                  <Link to="/vibe-bar" className="text-[#facc15] hover:underline">
+                    Details
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Top Stories Tray (Yellow + Lime Story Rings) */}

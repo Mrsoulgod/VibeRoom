@@ -684,7 +684,7 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
             <div className="space-y-2.5 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase">
                 <span className="rounded bg-[#141711] px-2.5 py-1 text-[#8ce619]">
-                  🍸 THE VIBE BAR · DAILY 1 HOUR ONLY
+                  THE VIBE BAR · DAILY 1 HOUR WINDOW
                 </span>
                 <span
                   className={`rounded px-2.5 py-1 ${
@@ -1136,7 +1136,7 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
                           )}
                         </div>
 
-                        {!isSelf && (
+                        {!isSelf && !c.is_featured_showcase && (
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
@@ -1166,6 +1166,14 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
                               <Video className="h-3 w-3" />
                               Critique / Help Live
                             </button>
+                          </div>
+                        )}
+                        {c.is_featured_showcase && (
+                          <div className="flex items-center justify-between gap-2 pt-0.5 font-mono text-[10px]">
+                            <span className="text-[#9da694]">Featured Live Web App</span>
+                            <Link to="/ideas" className="font-bold text-[#facc15] hover:underline">
+                              Ideate Features →
+                            </Link>
                           </div>
                         )}
                       </div>

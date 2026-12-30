@@ -8,6 +8,7 @@ import {
   Flame,
   Handshake,
   Layers,
+  Lightbulb,
   LogOut,
   Menu,
   MessageSquare,
@@ -58,9 +59,16 @@ const CORE_SECTIONS = [
   {
     to: '/arcade',
     label: 'App Lab & Squads',
-    sub: 'Live sandboxes, remixes & 5x squads',
+    sub: 'Live games, sandboxes & squads',
     icon: Layers,
     match: (p: string) => p.startsWith('/arcade'),
+  },
+  {
+    to: '/ideas',
+    label: 'Ideas & Roadmap',
+    sub: 'Propose & nominate features',
+    icon: Lightbulb,
+    match: (p: string) => p.startsWith('/ideas'),
   },
   {
     to: '/friends',

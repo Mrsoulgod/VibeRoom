@@ -822,6 +822,47 @@ export interface VibeHourCheckin {
   target_audience?: string;
   building_summary: string;
   help_needed: string;
+  is_featured_showcase?: boolean;
+  created_at: string;
+}
+
+export type IdeaProposalCategory =
+  | 'Core Platform'
+  | 'Vibe Bar'
+  | 'App Showcase'
+  | 'Live Rooms & Video'
+  | 'Security & Privacy'
+  | 'UX & Design';
+
+export type IdeaProposalStatus =
+  | 'proposed'
+  | 'nominated'
+  | 'under_consideration'
+  | 'building'
+  | 'shipped';
+
+export interface IdeaRefinement {
+  id: string;
+  author_username: string;
+  author_display_name: string;
+  angle_tag: 'Architecture' | 'UX Twist' | 'Growth Loop' | 'Edge Case';
+  note: string;
+  created_at: string;
+}
+
+export interface VibeRoomIdeaProposal {
+  id: string;
+  title: string;
+  category: IdeaProposalCategory;
+  problem_statement: string;
+  proposed_solution: string;
+  expected_impact: string;
+  author_username: string;
+  author_display_name: string;
+  status: IdeaProposalStatus;
+  upvotes_by: string[];
+  nominated_by: string[];
+  refinements: IdeaRefinement[];
   created_at: string;
 }
 
@@ -918,38 +959,112 @@ export interface CompanionIdea {
   created_at: string;
 }
 
-export const DEMO_VIBE_HOUR_CHECKINS: VibeHourCheckin[] = [
+export const INITIAL_FEATURED_APPS: VibeHourCheckin[] = [
   {
-    id: 'vh-1',
-    username: 'mira_vibes',
-    display_name: 'Mira Chen',
+    id: 'featured-app-tldraw',
+    username: 'tldraw_team',
+    display_name: 'tldraw',
+    app_name: 'tldraw Canvas SDK',
+    project_type: 'Creator / Media',
+    built_with: 'TypeScript + React',
+    thumbnail_url: null,
+    deployed_url: 'https://www.tldraw.com/',
+    whatsapp_url: null,
+    core_features: ['Infinite Multiplayer Canvas', 'CRDT Live Sync', 'SVG & PNG Export'],
+    target_audience: 'Product designers, whiteboard makers & interactive tool teams',
+    building_summary: 'Multiplayer infinite whiteboard & programmable canvas SDK running live in browser',
+    help_needed: 'Critique canvas toolbar ergonomics & mobile touch gestures',
+    is_featured_showcase: true,
+    created_at: new Date(Date.now() - 1000 * 60 * 50).toISOString(),
+  },
+  {
+    id: 'featured-app-hoppscotch',
+    username: 'hoppscotch_io',
+    display_name: 'Hoppscotch',
+    app_name: 'Hoppscotch API Studio',
+    project_type: 'DevTool / CLI',
+    built_with: 'TypeScript + Vite',
+    thumbnail_url: null,
+    deployed_url: 'https://hoppscotch.io/',
+    whatsapp_url: null,
+    core_features: ['REST & GraphQL Client', 'WebSocket Live Tester', 'Shared Team Collections'],
+    target_audience: 'Backend engineers, AI API builders & full-stack teams',
+    building_summary: 'Fast browser-native API development & WebSocket debugging environment',
+    help_needed: 'Feedback on first-run WebSocket auth header workflow',
+    is_featured_showcase: true,
+    created_at: new Date(Date.now() - 1000 * 60 * 44).toISOString(),
+  },
+  {
+    id: 'featured-app-excalidraw',
+    username: 'excalidraw_app',
+    display_name: 'Excalidraw',
+    app_name: 'Excalidraw Architecture Board',
+    project_type: 'Productivity',
+    built_with: 'React + Canvas',
+    thumbnail_url: null,
+    deployed_url: 'https://excalidraw.com/',
+    whatsapp_url: null,
+    core_features: ['E2E Encrypted Rooms', 'Mermaid to Diagram', 'Hand-Drawn Shape Library'],
+    target_audience: 'Engineers, founders & technical educators',
+    building_summary: 'Zero-friction virtual whiteboard for system architecture & live pair sketching',
+    help_needed: 'Ideas on faster keyboard-driven diagramming shortcuts',
+    is_featured_showcase: true,
+    created_at: new Date(Date.now() - 1000 * 60 * 38).toISOString(),
+  },
+  {
+    id: 'featured-app-typebot',
+    username: 'typebot_io',
+    display_name: 'Typebot',
+    app_name: 'Typebot Conversational Builder',
+    project_type: 'AI Tool',
+    built_with: 'Next.js + TypeScript',
+    thumbnail_url: null,
+    deployed_url: 'https://typebot.io/',
+    whatsapp_url: null,
+    core_features: ['Visual Flow Editor', 'WhatsApp & Web Embed', 'OpenAI & Webhook Nodes'],
+    target_audience: 'SaaS founders, growth marketers & customer onboarding teams',
+    building_summary: 'Drag-and-drop conversational AI & WhatsApp/web intake flow builder',
+    help_needed: 'Review conditional branching UX for non-technical makers',
+    is_featured_showcase: true,
+    created_at: new Date(Date.now() - 1000 * 60 * 31).toISOString(),
+  },
+  {
+    id: 'featured-app-plane',
+    username: 'plane_so',
+    display_name: 'Plane',
+    app_name: 'Plane Sprint & Issue Workspace',
     project_type: 'SaaS',
-    built_with: 'Cursor',
-    building_summary: 'ReceiptRadar — snap restaurant receipts & tap to split',
-    help_needed: 'Test iOS upload flow & roast the landing headline',
-    created_at: new Date(Date.now() - 1000 * 60 * 6).toISOString(),
+    built_with: 'React + Postgres',
+    thumbnail_url: null,
+    deployed_url: 'https://plane.so/',
+    whatsapp_url: null,
+    core_features: ['Cycles & Roadmaps', 'GitHub PR Sync', 'Custom Intake Views'],
+    target_audience: 'Engineering squads & fast-moving SaaS startups',
+    building_summary: 'Modern open-source project tracking, cycles, and product roadmap suite',
+    help_needed: 'Critique backlog triage speed & keyboard command palette',
+    is_featured_showcase: true,
+    created_at: new Date(Date.now() - 1000 * 60 * 24).toISOString(),
   },
   {
-    id: 'vh-2',
-    username: 'kai_synth',
-    display_name: 'Kai Patel',
-    project_type: 'Game',
-    built_with: 'Claude Code',
-    building_summary: 'Prompt Pong + WebMIDI groove loop toy',
-    help_needed: 'Playtest 30 seconds and tell me if paddle physics feel tight',
-    created_at: new Date(Date.now() - 1000 * 60 * 4).toISOString(),
-  },
-  {
-    id: 'vh-3',
-    username: 'devon_db',
-    display_name: 'Devon Brooks',
-    project_type: 'CLI / Tool',
-    built_with: 'Antigravity',
-    building_summary: 'ExplainTree — Postgres query flamegraph viewer',
-    help_needed: 'Looking for someone with a messy SQL query to stress-test',
-    created_at: new Date(Date.now() - 1000 * 60 * 2).toISOString(),
+    id: 'featured-app-calcom',
+    username: 'cal_com',
+    display_name: 'Cal.com',
+    app_name: 'Cal.com Scheduling Infrastructure',
+    project_type: 'Fintech',
+    built_with: 'TypeScript + Postgres',
+    thumbnail_url: null,
+    deployed_url: 'https://cal.com/',
+    whatsapp_url: null,
+    core_features: ['Paid Booking Links', 'Round-Robin Team Routing', 'Workflow Webhooks'],
+    target_audience: 'Consultants, coaching studios & B2B sales teams',
+    building_summary: 'Full-stack scheduling, paid consultations, and team availability routing',
+    help_needed: 'Feedback on multi-timezone conversion clarity for international clients',
+    is_featured_showcase: true,
+    created_at: new Date(Date.now() - 1000 * 60 * 15).toISOString(),
   },
 ];
+
+export const DEMO_VIBE_HOUR_CHECKINS: VibeHourCheckin[] = INITIAL_FEATURED_APPS;
 
 export const INITIAL_ARCADE_GAMES: ArcadeGame[] = [
   {

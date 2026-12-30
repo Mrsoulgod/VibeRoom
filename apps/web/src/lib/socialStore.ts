@@ -4,6 +4,7 @@ import { WHITEBOARD_WS_URL } from './api.js';
 import {
   CURATED_PROMPT_WORKBENCH,
   INITIAL_ARCADE_GAMES,
+  INITIAL_FEATURED_APPS,
   type ArcadeGame,
   type BuilderStory,
   type CommunityPost,
@@ -16,6 +17,7 @@ import {
   type UserBuild,
   type VibeHourCheckin,
   type VibeHourStage,
+  type VibeRoomIdeaProposal,
 } from './demoData.js';
 
 export interface DirectoryUser {
@@ -94,6 +96,7 @@ export interface NetworkState {
   hackathonEntries: HackathonEntry[];
   notifications: HumanNotification[];
   companionIdeas: CompanionIdea[];
+  ideaProposals: VibeRoomIdeaProposal[];
 }
 
 export interface DbStatusMeta {
@@ -137,7 +140,7 @@ function buildInitialState(): NetworkState {
     vibeHour: {
       stage: 'checkin',
       rsvps: [],
-      checkins: [],
+      checkins: INITIAL_FEATURED_APPS,
       hostUsername: null,
     },
     arcadeGames: INITIAL_ARCADE_GAMES,
@@ -146,6 +149,7 @@ function buildInitialState(): NetworkState {
     hackathonEntries: [],
     notifications: [],
     companionIdeas: [],
+    ideaProposals: [],
   };
 }
 
@@ -177,6 +181,24 @@ function normalizeArcadeGames(existing: ArcadeGame[] | undefined): ArcadeGame[] 
   return [...userGames, ...curatedRealGames];
 }
 
+function normalizeVibeBarApps(existing: VibeHourCheckin[] | undefined): VibeHourCheckin[] {
+  const safe = Array.isArray(existing) ? existing : [];
+  const userEntries = safe.filter((c) => !c.is_featured_showcase && !String(c.id).startsWith('featured-app-'));
+  return [...userEntries, ...INITIAL_FEATURED_APPS];
+}
+
+function normalizeState(rawState: NetworkState): NetworkState {
+  return {
+    ...rawState,
+    arcadeGames: normalizeArcadeGames(rawState.arcadeGames),
+    vibeHour: {
+      ...(rawState.vibeHour ?? { stage: 'checkin', rsvps: [], hostUsername: null }),
+      checkins: normalizeVibeBarApps(rawState.vibeHour?.checkins),
+    },
+    ideaProposals: Array.isArray(rawState.ideaProposals) ? rawState.ideaProposals : [],
+  };
+}
+
 export function loadNetworkState(): NetworkState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -186,10 +208,7 @@ export function loadNetworkState(): NetworkState {
       return init;
     }
     const parsed = JSON.parse(raw) as NetworkState;
-    return {
-      ...parsed,
-      arcadeGames: normalizeArcadeGames(parsed.arcadeGames),
-    };
+    return normalizeState(parsed);
   } catch {
     return buildInitialState();
   }
@@ -235,10 +254,7 @@ async function hydrateFromSqliteServer(): Promise<void> {
       db?: { users: number; posts: number };
     };
     if (json.initialized && json.state) {
-      const normalized = {
-        ...json.state,
-        arcadeGames: normalizeArcadeGames(json.state.arcadeGames),
-      };
+      const normalized = normalizeState(json.state);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
       dbMeta = {
         connected: true,

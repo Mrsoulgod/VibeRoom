@@ -19,6 +19,7 @@ import { ProfilePage } from './pages/ProfilePage.js';
 import { ArcadePage } from './pages/ArcadePage.js';
 import { FriendsPage } from './pages/FriendsPage.js';
 import { HackathonPage } from './pages/HackathonPage.js';
+import { IdeasPage } from './pages/IdeasPage.js';
 
 function AppRoutes() {
   const { isGuest, loading } = useAuth();
@@ -65,6 +66,7 @@ function AppRoutes() {
         <Route path="/vibe-hour" element={<Navigate to="/vibe-bar" replace />} />
         <Route path="/match" element={<Navigate to="/vibe-bar" replace />} />
         <Route path="/arcade" element={<ArcadePage onAwardXp={awardXp} />} />
+        <Route path="/ideas" element={<IdeasPage onAwardXp={awardXp} />} />
         <Route path="/friends" element={<FriendsPage />} />
         <Route path="/hackathon" element={<HackathonPage onAwardXp={awardXp} />} />
         <Route path="/studio" element={<StudioPage onAwardXp={awardXp} />} />

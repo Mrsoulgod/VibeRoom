@@ -16,7 +16,9 @@ const schemaSql =
     'utf8'
   ) +
   '\n' +
-  fs.readFileSync(path.resolve('supabase/migrations/0011_sharded_vibe_bar_1m_scale.sql'), 'utf8');
+  fs.readFileSync(path.resolve('supabase/migrations/0011_sharded_vibe_bar_1m_scale.sql'), 'utf8') +
+  '\n' +
+  fs.readFileSync(path.resolve('supabase/migrations/0014_viberoom_idea_nominations.sql'), 'utf8');
 
 const rlsSql =
   fs.readFileSync(path.resolve('supabase/migrations/0002_rls_and_security.sql'), 'utf8') +
@@ -32,7 +34,9 @@ const rlsSql =
     'utf8'
   ) +
   '\n' +
-  fs.readFileSync(path.resolve('supabase/migrations/0011_sharded_vibe_bar_1m_scale.sql'), 'utf8');
+  fs.readFileSync(path.resolve('supabase/migrations/0011_sharded_vibe_bar_1m_scale.sql'), 'utf8') +
+  '\n' +
+  fs.readFileSync(path.resolve('supabase/migrations/0014_viberoom_idea_nominations.sql'), 'utf8');
 
 describe('Database RLS Policy Completeness', () => {
   it('enables ROW LEVEL SECURITY on every created table', () => {
@@ -40,7 +44,7 @@ describe('Database RLS Policy Completeness', () => {
       schemaSql.matchAll(/CREATE TABLE IF NOT EXISTS public\.([a-z_]+)/g),
       (m) => m[1]!
     );
-    expect(tableMatches.length).toBeGreaterThanOrEqual(43);
+    expect(tableMatches.length).toBeGreaterThanOrEqual(46);
 
     for (const tbl of tableMatches) {
       expect(rlsSql).toContain(`ALTER TABLE public.${tbl} ENABLE ROW LEVEL SECURITY;`);
