@@ -1075,6 +1075,12 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
                             </div>
                           </div>
 
+                          {c.highlight_feature && (
+                            <div className="inline-flex items-center gap-1 rounded-md border border-[#8ce619]/40 bg-[#8ce619]/10 px-2 py-0.5 font-mono text-[9px] font-bold text-[#8ce619]">
+                              KEY FEATURE · {c.highlight_feature}
+                            </div>
+                          )}
+
                           {c.target_audience && (
                             <div className="rounded-lg border border-[#facc15]/30 bg-[#facc15]/10 px-2.5 py-1.5 text-[11px] text-[#fde68a]">
                               <span className="font-mono text-[9px] font-black uppercase text-[#facc15]">

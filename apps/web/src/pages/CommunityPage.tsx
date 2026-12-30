@@ -1,17 +1,26 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  ArrowRight,
+  Award,
   Bookmark,
   Check,
   Clapperboard,
+  Compass,
+  Cpu,
   Crown,
   ExternalLink,
   Heart,
+  Layers,
   Lightbulb,
   MessageCircle,
+  PenTool,
   Plus,
+  ShieldCheck,
+  Terminal,
   Video,
   X,
+  Zap,
 } from 'lucide-react';
 import { sanitizePlainText, scrubSecrets } from '@viberoom/shared';
 import { useAuth } from '../contexts/AuthContext.js';
@@ -50,6 +59,75 @@ const CATEGORIES: Array<'All' | PostCategory> = [
   'Games',
 ];
 
+const APP_SHOWCASE_FILTERS = [
+  'All',
+  'SaaS',
+  'AI Tool',
+  'DevTool / CLI',
+  'Fintech',
+  'Productivity',
+  'E-Commerce',
+  'Creator / Media',
+] as const;
+
+const PLATFORM_CAPABILITIES = [
+  {
+    id: 'critique',
+    label: 'Snapshot Critique',
+    badge: 'FOR SAAS & UI APPS',
+    title: 'Pin comments onto exact screen coordinates & scrub build history',
+    desc: 'Click any region of a UI snapshot to anchor threaded feedback, or scrub chronological prompts + visual snapshots via Replay.',
+    to: '/discover',
+    cta: 'Open Snapshot Sessions',
+    icon: Compass,
+    accent: '#8ce619',
+  },
+  {
+    id: 'whiteboard',
+    label: 'Yjs Whiteboard',
+    badge: 'FOR ARCHITECTURE & FLOWS',
+    title: 'Multi-cursor CRDT canvas layered directly over app screenshots',
+    desc: 'Sketch layout fixes, API flows, and onboarding changes together in real time with Yjs + tldraw.',
+    to: '/studio',
+    cta: 'Launch Studio Canvas',
+    icon: PenTool,
+    accent: '#facc15',
+  },
+  {
+    id: 'vibebar',
+    label: 'Sharded Vibe Bar',
+    badge: 'FOR FINTECH, AI & DEVTOOLS',
+    title: '64-shard O(1) matchmaking + pre-share .env secret guard',
+    desc: 'List your app with thumbnail, deployed link, features, and target users, then pair 1-on-1 with WebRTC screen sharing & live scrubbed chat.',
+    to: '/vibe-bar',
+    cta: 'Enter Vibe Bar Window',
+    icon: Video,
+    accent: '#38bdf8',
+  },
+  {
+    id: 'craft',
+    label: 'Prompt Lab & SOS',
+    badge: 'FOR STUCK BUILDERS',
+    title: 'Curated system prompts + instant stack-matched helper pings',
+    desc: 'Compare cursor/Claude prompts that solved real bugs and copy production prompt blueprints in one click.',
+    to: '/craft',
+    cta: 'Open VibeCraft Lab',
+    icon: Terminal,
+    accent: '#fb923c',
+  },
+  {
+    id: 'ideas',
+    label: 'Ideate & Nominate',
+    badge: 'PRODUCT CO-DESIGN',
+    title: 'Propose VibeRoom capabilities, refine threads & nominate top picks',
+    desc: 'Builders submit structured proposals, add UX/Architecture refinements onto peers’ ideas, and vote top specs into active builds.',
+    to: '/ideas',
+    cta: 'Open Roadmap Board',
+    icon: Lightbulb,
+    accent: '#8ce619',
+  },
+] as const;
+
 export function CommunityPage({ onAwardXp }: CommunityPageProps) {
   const { user, profile, setOnboardingOpen } = useAuth();
   const net = useNetworkState();
@@ -58,6 +136,8 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
   const [viewedStoryIds, setViewedStoryIds] = useState<string[]>([]);
   const [feedTab, setFeedTab] = useState<'for_you' | 'following' | 'reels'>('for_you');
   const [categoryFilter, setCategoryFilter] = useState<'All' | PostCategory>('All');
+  const [appFilter, setAppFilter] = useState<string>('All');
+  const [activeCapId, setActiveCapId] = useState<string>(PLATFORM_CAPABILITIES[0].id);
   const [extraPages, setExtraPages] = useState(0);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
@@ -409,12 +489,19 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
   const myKarma = net.users[myHandle]?.karma_score ?? 0;
   const myTier = computeKarmaTier(myKarma);
   const myBoardRow = leaderboard.find((r) => r.user.username === myHandle);
-  const featuredBuild = net.builds[0];
+  const activeCapability =
+    PLATFORM_CAPABILITIES.find((c) => c.id === activeCapId) ?? PLATFORM_CAPABILITIES[0];
+  const filteredApps = net.vibeHour.checkins.filter(
+    (app) => appFilter === 'All' || app.project_type === appFilter
+  );
+  const topNominatedIdeas = [...net.ideaProposals]
+    .sort((a, b) => b.nominated_by.length - a.nominated_by.length || b.upvotes_by.length - a.upvotes_by.length)
+    .slice(0, 3);
 
   return (
-    <main className="mx-auto flex max-w-6xl justify-center gap-10 px-4 py-6 sm:px-6">
-      {/* CENTER HOMEPAGE STREAM */}
-      <div className="w-full max-w-[590px] space-y-5">
+    <main className="mx-auto flex max-w-6xl justify-center gap-8 px-4 py-6 sm:px-6">
+      {/* CENTER HOMEPAGE STUDIO FEED */}
+      <div className="w-full max-w-[660px] space-y-6">
         {/* TOP-OF-HOMEPAGE SPOTLIGHT WINNER (KARMA-EARNED VISIBILITY) */}
         {topSpotlight ? (
           <section className="rounded-2xl border-2 border-[#facc15] bg-[#141912] p-4 sm:p-5 space-y-2.5 vibe-stamp-yellow">
@@ -505,7 +592,7 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
         <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           <Link
             to="/vibe-bar"
-            className="rounded-xl border-2 border-[#facc15]/40 bg-[#141912] p-3 transition hover:border-[#facc15] vibe-stamp-shadow"
+            className="rounded-xl border border-[#facc15]/40 bg-gradient-to-br from-[#161b12] to-[#0f130d] p-3 transition hover:-translate-y-0.5 hover:border-[#facc15]"
           >
             <div className="font-mono text-[9px] font-black text-[#facc15]">VIBE BAR WINDOW</div>
             <div className="mt-0.5 truncate text-xs font-black text-white">Submit Your App</div>
@@ -513,65 +600,172 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
           </Link>
           <Link
             to="/dashboard"
-            className="rounded-xl border border-white/15 bg-[#121610] p-3 transition hover:border-[#8ce619]"
+            className="rounded-xl border border-white/12 bg-[#121610] p-3 transition hover:-translate-y-0.5 hover:border-[#8ce619]"
           >
             <div className="font-mono text-[9px] font-bold text-[#8ce619]">SHOWCASE BOARD</div>
-            <div className="mt-0.5 truncate text-xs font-black text-white">
-              {featuredBuild ? featuredBuild.title : 'Showcase Your App'}
-            </div>
+            <div className="mt-0.5 truncate text-xs font-black text-white">Visibility &amp; Karma</div>
             <div className="mt-1 font-mono text-[10px] text-zinc-400">
-              {featuredBuild ? `by @${featuredBuild.username}` : 'Boost visibility →'}
+              {myTier.multiplier.toFixed(2)}x Spotlight →
             </div>
           </Link>
           <Link
             to="/arcade"
-            className="rounded-xl border border-white/15 bg-[#121610] p-3 transition hover:border-[#facc15]"
+            className="rounded-xl border border-white/12 bg-[#121610] p-3 transition hover:-translate-y-0.5 hover:border-[#facc15]"
           >
             <div className="font-mono text-[9px] font-bold text-[#ff6242]">REAL GAMES LAB</div>
-            <div className="mt-0.5 truncate text-xs font-black text-white">Play Live Browser Games</div>
+            <div className="mt-0.5 truncate text-xs font-black text-white">Live Browser Games</div>
             <div className="mt-1 font-mono text-[10px] text-zinc-400">{net.arcadeGames.length} playable →</div>
           </Link>
           <Link
             to="/ideas"
-            className="rounded-xl border border-[#8ce619]/35 bg-[#121610] p-3 transition hover:border-[#8ce619]"
+            className="rounded-xl border border-[#8ce619]/35 bg-[#121610] p-3 transition hover:-translate-y-0.5 hover:border-[#8ce619]"
           >
             <div className="font-mono text-[9px] font-bold text-[#8ce619]">IDEATE &amp; NOMINATE</div>
-            <div className="mt-0.5 truncate text-xs font-black text-white">Propose VibeRoom Idea</div>
+            <div className="mt-0.5 truncate text-xs font-black text-white">Propose Platform Idea</div>
             <div className="mt-1 font-mono text-[10px] text-zinc-400">{net.ideaProposals.length} proposals →</div>
           </Link>
         </section>
 
-        {/* POSTED APPLICATIONS DIRECTORY STRIP */}
-        <section className="space-y-2.5">
-          <div className="flex items-center justify-between">
-            <h2 className="font-mono text-[11px] font-black uppercase tracking-wider text-[#facc15]">
-              Posted Applications ({net.vibeHour.checkins.length})
-            </h2>
-            <Link to="/vibe-bar" className="font-mono text-[11px] font-bold text-[#8ce619] hover:underline">
-              Open Full App Window →
+        {/* INTERACTIVE PLATFORM CAPABILITIES EXPLORER */}
+        <section className="overflow-hidden rounded-2xl border border-white/12 bg-[#10140f] p-4 sm:p-5 space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 font-mono text-[10px] font-black uppercase tracking-wider text-[#8ce619]">
+              <Cpu className="h-3.5 w-3.5" />
+              Platform Capabilities Across Every App Type
+            </div>
+            <span className="font-mono text-[10px] text-zinc-500">Click any tool to inspect</span>
+          </div>
+
+          <div className="flex gap-1.5 overflow-x-auto pb-1">
+            {PLATFORM_CAPABILITIES.map((cap) => {
+              const Icon = cap.icon;
+              const active = cap.id === activeCapability.id;
+              return (
+                <button
+                  key={cap.id}
+                  type="button"
+                  onClick={() => setActiveCapId(cap.id)}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[11px] font-bold transition ${
+                    active
+                      ? 'border-[#8ce619] bg-[#8ce619]/15 text-white'
+                      : 'border-white/10 bg-[#0b0d0a] text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" style={{ color: cap.accent }} />
+                  {cap.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            key={activeCapability.id}
+            className="animate-fade-up flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-[#0a0d09] p-4 sm:flex-row sm:items-center"
+          >
+            <div className="space-y-1">
+              <span
+                className="inline-block rounded px-1.5 py-0.5 font-mono text-[9px] font-black text-[#141711]"
+                style={{ backgroundColor: activeCapability.accent }}
+              >
+                {activeCapability.badge}
+              </span>
+              <h3 className="font-display text-base font-black text-white">
+                {activeCapability.title}
+              </h3>
+              <p className="text-xs leading-relaxed text-[#b4beac]">{activeCapability.desc}</p>
+            </div>
+            <Link
+              to={activeCapability.to}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#8ce619]/50 bg-[#8ce619]/15 px-3.5 py-2 font-mono text-[11px] font-bold text-[#8ce619] transition hover:bg-[#8ce619] hover:text-[#141711]"
+            >
+              {activeCapability.cta}
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {net.vibeHour.checkins.slice(0, 3).map((app) => (
-              <div
-                key={app.id}
-                className="flex flex-col justify-between rounded-xl border border-white/12 bg-[#121610] p-3.5 space-y-2 transition hover:border-[#8ce619]/50"
+        </section>
+
+        {/* POSTED APPLICATIONS DIRECTORY WITH CATEGORY FILTERS */}
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="flex items-center gap-2 font-display text-base font-black text-white">
+                <Layers className="h-4 w-4 text-[#facc15]" />
+                Posted Applications ({filteredApps.length})
+              </h2>
+              <p className="text-[11px] text-[#9da694]">
+                SaaS, AI tools, DevTools, Fintech, E-Commerce &amp; Creative apps with live deployed links
+              </p>
+            </div>
+            <Link to="/vibe-bar" className="font-mono text-[11px] font-bold text-[#8ce619] hover:underline">
+              Submit / Inspect All →
+            </Link>
+          </div>
+
+          <div className="flex gap-1.5 overflow-x-auto pb-1">
+            {APP_SHOWCASE_FILTERS.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setAppFilter(cat)}
+                className={`shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[10px] font-bold transition ${
+                  appFilter === cat
+                    ? 'border-[#facc15] bg-[#facc15] text-[#141711]'
+                    : 'border-white/10 bg-[#121610] text-zinc-400 hover:text-white'
+                }`}
               >
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between font-mono text-[9px]">
-                    <span className="rounded bg-[#facc15] px-1.5 py-0.5 font-black text-[#141711]">
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            {filteredApps.slice(0, 4).map((app) => (
+              <article
+                key={app.id}
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-b from-[#131811] to-[#0e120d] p-4 space-y-3 transition hover:border-[#8ce619]/60"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[9px]">
+                    <span className="rounded bg-[#facc15] px-2 py-0.5 font-black text-[#141711]">
                       {app.project_type}
                     </span>
-                    <span className="text-[#8ce619]">{app.built_with}</span>
+                    <span className="text-[#9da694]">{app.built_with}</span>
                   </div>
-                  <div className="truncate text-sm font-black text-white">
-                    {app.app_name || app.building_summary}
+
+                  <div>
+                    <h3 className="font-display text-base font-black text-white group-hover:text-[#8ce619] transition">
+                      {app.app_name || app.building_summary}
+                    </h3>
+                    {app.highlight_feature && (
+                      <div className="mt-1 inline-flex items-center gap-1 font-mono text-[10px] font-bold text-[#8ce619]">
+                        <Zap className="h-3 w-3 shrink-0" />
+                        {app.highlight_feature}
+                      </div>
+                    )}
                   </div>
+
+                  {app.core_features && app.core_features.length > 0 && (
+                    <div className="flex flex-wrap gap-1">
+                      {app.core_features.slice(0, 3).map((feat) => (
+                        <span
+                          key={feat}
+                          className="rounded border border-white/10 bg-[#080b07] px-1.5 py-0.5 text-[10px] text-[#d4dcd0]"
+                        >
+                          {feat}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   {app.target_audience && (
-                    <div className="truncate text-[10px] text-[#c6cebf]">For: {app.target_audience}</div>
+                    <div className="rounded-lg border border-white/10 bg-[#090c08] px-2.5 py-1.5 text-[11px] text-[#c6cebf]">
+                      <span className="font-mono text-[9px] font-bold uppercase text-[#facc15]">For: </span>
+                      {app.target_audience}
+                    </div>
                   )}
                 </div>
-                <div className="flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[10px]">
+
+                <div className="flex items-center justify-between border-t border-white/10 pt-2.5 font-mono text-[10px]">
                   {app.deployed_url ? (
                     <a
                       href={app.deployed_url}
@@ -579,16 +773,16 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
                       rel="noreferrer noopener"
                       className="inline-flex items-center gap-1 font-bold text-[#8ce619] hover:underline"
                     >
-                      Open Live App <ExternalLink className="h-2.5 w-2.5" />
+                      Open Live App <ExternalLink className="h-3 w-3" />
                     </a>
                   ) : (
                     <span className="text-zinc-500">@{app.username}</span>
                   )}
-                  <Link to="/vibe-bar" className="text-[#facc15] hover:underline">
-                    Details
+                  <Link to="/ideas" className="text-[#facc15] hover:underline">
+                    Propose Feature →
                   </Link>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </section>
@@ -1180,23 +1374,39 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
           })}
 
           {visiblePosts.length === 0 && (
-            <div className="vibe-paper-note my-4 rounded-2xl p-6 text-center space-y-3">
-              <div className="font-mono text-[10px] font-black uppercase text-neutral-700">
-                100% REAL-USER FEED · ZERO BOTS OR FAKE POSTS
+            <div className="my-5 overflow-hidden rounded-2xl border border-[#8ce619]/35 bg-gradient-to-br from-[#131911] via-[#0c100b] to-[#17160c] p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-black">
+                <span className="inline-flex items-center gap-1.5 rounded bg-[#8ce619] px-2 py-0.5 text-[#141711]">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  100% REAL BUILDERS · ZERO FAKE FEED POSTS
+                </span>
+                <span className="text-[#facc15]">START THE CONVERSATION</span>
               </div>
-              <h3 className="font-display text-xl font-black text-[#141711]">
-                No posts in this feed yet — drop your app first!
-              </h3>
-              <p className="text-xs text-neutral-800">
-                Share a prototype video (YouTube or upload), Built-With stack, GitHub link, or invite a blunt UX roast.
-              </p>
-              <button
-                type="button"
-                onClick={tryOpenCreator}
-                className="rounded-xl border-2 border-[#141711] bg-[#8ce619] px-5 py-2 text-xs font-black text-[#141711] vibe-stamp-shadow"
-              >
-                + Drop First App / Post
-              </button>
+              <div>
+                <h3 className="font-display text-xl font-black text-white">
+                  Publish your first app update, demo reel, or UX roast request.
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#b7c0b0]">
+                  Drop a YouTube demo, upload a screen recording, link your live URL, or propose a new capability for VibeRoom itself.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  onClick={tryOpenCreator}
+                  className="vibe-accent-grad inline-flex items-center gap-1.5 rounded-xl border-2 border-[#141711] px-4 py-2 text-xs font-black vibe-stamp-shadow"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Drop App / Prototype Reel
+                </button>
+                <Link
+                  to="/ideas"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#facc15]/50 bg-[#facc15]/10 px-4 py-2 text-xs font-bold text-[#facc15] hover:bg-[#facc15] hover:text-[#141711]"
+                >
+                  <Lightbulb className="h-3.5 w-3.5" />
+                  Propose VibeRoom Idea
+                </Link>
+              </div>
             </div>
           )}
 
@@ -1209,8 +1419,8 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
         </div>
       </div>
 
-      {/* RIGHT IG-STYLE BUILDERS CIRCLE */}
-      <aside className="hidden w-72 shrink-0 space-y-7 pt-2 xl:block">
+      {/* RIGHT STUDIO RAIL: VISIBILITY, NOMINATED IDEAS & BUILDERS */}
+      <aside className="hidden w-80 shrink-0 space-y-6 pt-2 xl:block">
         <div className="flex items-center justify-between">
           <Link to="/profile" className="flex items-center gap-3">
             <span className="vibe-story-ring flex h-11 w-11 items-center justify-center rounded-full p-[2px]">
@@ -1248,6 +1458,46 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
             className="vibe-accent-grad inline-flex w-full items-center justify-center rounded-lg border-2 border-[#141711] py-1.5 text-xs font-black"
           >
             Open Showcase Dashboard →
+          </Link>
+        </div>
+
+        <div className="rounded-2xl border border-[#facc15]/35 bg-[#121610] p-4 space-y-3">
+          <div className="flex items-center justify-between font-mono text-[10px] font-black text-[#facc15]">
+            <span className="inline-flex items-center gap-1.5">
+              <Award className="h-3.5 w-3.5" />
+              NOMINATED PLATFORM IDEAS
+            </span>
+            <Link to="/ideas" className="text-[#8ce619] hover:underline">
+              All ({net.ideaProposals.length})
+            </Link>
+          </div>
+          {topNominatedIdeas.length === 0 ? (
+            <p className="text-xs text-[#b4beac]">
+              Got a feature idea for VibeRoom? Propose it and let builders nominate what gets built next.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {topNominatedIdeas.map((idea) => (
+                <Link
+                  key={idea.id}
+                  to="/ideas"
+                  className="block rounded-xl border border-white/10 bg-[#0b0d0a] p-2.5 text-xs hover:border-[#facc15]/60"
+                >
+                  <div className="flex items-center justify-between gap-2 font-mono text-[9px]">
+                    <span className="text-[#8ce619]">{idea.category}</span>
+                    <span className="font-black text-[#facc15]">{idea.nominated_by.length} nominations</span>
+                  </div>
+                  <div className="mt-0.5 truncate font-bold text-white">{idea.title}</div>
+                </Link>
+              ))}
+            </div>
+          )}
+          <Link
+            to="/ideas"
+            className="vibe-yellow-grad inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#141711] py-2 text-xs font-black"
+          >
+            <Lightbulb className="h-3.5 w-3.5" />
+            Propose &amp; Nominate Ideas →
           </Link>
         </div>
 
