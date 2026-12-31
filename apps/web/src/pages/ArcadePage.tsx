@@ -8,6 +8,7 @@ import {
   Flame,
   Gamepad2,
   GitFork,
+  Maximize2,
   Play,
   Plus,
   Search,
@@ -36,6 +37,7 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
   const [gameSearch, setGameSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'ALL' | 'Made with AI' | 'Classic' | 'Fan / Retro'>('ALL');
   const [genreFilter, setGenreFilter] = useState<string>('ALL');
+  const [fullscreenSignal, setFullscreenSignal] = useState(0);
   const stageRef = useRef<HTMLElement | null>(null);
 
   // Post a User Game Drawer (defaults to live deployed URL)
@@ -92,9 +94,13 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
     });
   }, [starterGames, categoryFilter, genreFilter, gameSearch]);
 
-  const launchGameInStage = (g: ArcadeGame) => {
+  const launchGameInStage = (g: ArcadeGame, goFullscreen = false) => {
     setActiveGame(g);
-    stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (goFullscreen) {
+      setFullscreenSignal((s) => s + 1);
+    } else {
+      stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   const TILT_CLASSES = [
@@ -292,7 +298,7 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
 
   return (
     <main className="vibe-kraft-board min-h-[calc(100vh-3rem)] px-4 py-8 sm:px-8">
-      <div className="mx-auto max-w-6xl space-y-8">
+      <div className="mx-auto max-w-7xl space-y-8">
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div>
             <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold">
@@ -359,10 +365,10 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
           })}
         </div>
 
-        {/* PLAYABLE CABINET */}
+        {/* PLAYABLE CABINET — FULL-WIDTH THEATER STAGE */}
         {tab !== 'squads' && (
-          <section ref={stageRef} className="grid gap-6 lg:grid-cols-12 items-start scroll-mt-6">
-            <div className="lg:col-span-7 space-y-3">
+          <section ref={stageRef} className="space-y-5 scroll-mt-6">
+            <div className="space-y-3">
               <ArcadeMiniGamePlayer
                 engine={displayGame.engine}
                 title={displayGame.title}
@@ -374,6 +380,7 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
                 externalLaunchOnly={displayGame.external_launch_only}
                 genreBadge={displayGame.genre_badge}
                 releaseYear={displayGame.release_year}
+                fullscreenSignal={fullscreenSignal}
                 onFinishScore={(sc) => handleFinishScore(displayGame.id, sc)}
               />
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9da694]">
@@ -406,23 +413,26 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
               </div>
             </div>
 
-            <aside className="lg:col-span-5 vibe-paper-note vibe-tape-strip vibe-tilt-card tilt-p05 rounded-2xl p-5 space-y-4">
-              <div className="flex items-center justify-between font-mono text-[10px] font-black uppercase text-neutral-700">
-                <span>{tab === 'daily' ? 'DAILY DROP · +20 KARMA' : 'GAME INFO & LEADERBOARD'}</span>
-                <span className="rounded bg-[#141711] px-2 py-0.5 text-[#8ce619]">
-                  {displayGame.built_with}
-                </span>
-              </div>
-              <h2 className="text-xl font-black text-[#141711]">{displayGame.title}</h2>
-              <p className="text-xs text-neutral-800">{displayGame.tagline}</p>
-
-              {displayGame.remixed_from && (
-                <div className="rounded-lg border border-[#141711]/30 bg-white/70 px-3 py-1.5 text-[11px] font-semibold">
-                  Remixed from <strong>{displayGame.remixed_from.title}</strong> by @{displayGame.remixed_from.maker_username}
+            <aside className="vibe-paper-note vibe-tape-strip vibe-tilt-card tilt-n05 vibe-zine-cut p-5 grid gap-4 md:grid-cols-12 items-center">
+              <div className="md:col-span-6 space-y-2">
+                <div className="flex items-center justify-between font-mono text-[10px] font-black uppercase text-neutral-700">
+                  <span>{tab === 'daily' ? 'DAILY DROP · +20 KARMA' : 'GAME INFO & LEADERBOARD'}</span>
+                  <span className="rounded bg-[#141711] px-2 py-0.5 text-[#8ce619]">
+                    {displayGame.built_with}
+                  </span>
                 </div>
-              )}
+                <h2 className="text-xl font-black text-[#141711]">{displayGame.title}</h2>
+                <p className="text-xs text-neutral-800">{displayGame.tagline}</p>
 
-              <div className="rounded-xl border-2 border-[#141711] bg-[#141711] p-3 text-xs text-[#f3efe4] space-y-2">
+                {displayGame.remixed_from && (
+                  <div className="rounded-lg border border-[#141711]/30 bg-white/70 px-3 py-1.5 text-[11px] font-semibold">
+                    Remixed from <strong>{displayGame.remixed_from.title}</strong> by @{displayGame.remixed_from.maker_username}
+                  </div>
+                )}
+              </div>
+
+              <div className="md:col-span-6 space-y-3">
+                <div className="rounded-xl border-2 border-[#141711] bg-[#141711] p-3 text-xs text-[#f3efe4] space-y-2">
                 <div className="flex items-center justify-between font-mono text-[10px] text-[#facc15]">
                   <span>HIGH SCORE BOARD</span>
                   <span>+20 KARMA · +15 COINS</span>
@@ -447,14 +457,15 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => copyChallengeCard(displayGame)}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl border-2 border-[#141711] bg-[#facc15] py-2.5 text-xs font-black text-[#141711] hover:bg-[#8ce619]"
-              >
-                {challengeCopiedId === displayGame.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                {challengeCopiedId === displayGame.id ? 'Challenge Card Copied!' : 'Challenge a Friend'}
-              </button>
+                <button
+                  type="button"
+                  onClick={() => copyChallengeCard(displayGame)}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border-2 border-[#141711] bg-[#facc15] py-2.5 text-xs font-black text-[#141711] hover:bg-[#8ce619]"
+                >
+                  {challengeCopiedId === displayGame.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  {challengeCopiedId === displayGame.id ? 'Challenge Card Copied!' : 'Challenge a Friend'}
+                </button>
+              </div>
             </aside>
           </section>
         )}
@@ -669,6 +680,14 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
                             <ExternalLink className="h-3 w-3" />
                           </a>
                         )}
+                        <button
+                          type="button"
+                          onClick={() => launchGameInStage(g, true)}
+                          title="Launch Fullscreen"
+                          className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#0b0d0a] px-2 py-1 font-mono text-[10px] font-bold text-[#8ce619] hover:border-[#8ce619]"
+                        >
+                          <Maximize2 className="h-3 w-3" />
+                        </button>
                         <button
                           type="button"
                           onClick={() => launchGameInStage(g)}

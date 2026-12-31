@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Heart, Play, Volume2, VolumeX } from 'lucide-react';
+import { ExternalLink, Heart, Maximize2, Minimize2, Play, Volume2, VolumeX } from 'lucide-react';
 import type { ArcadeEngineKind } from '../lib/demoData.js';
 
 interface ArcadeMiniGamePlayerProps {
@@ -13,6 +13,7 @@ interface ArcadeMiniGamePlayerProps {
   externalLaunchOnly?: boolean;
   genreBadge?: string;
   releaseYear?: string;
+  fullscreenSignal?: number;
   onFinishScore: (score: number) => void;
 }
 
@@ -148,9 +149,11 @@ export function ArcadeMiniGamePlayer({
   playableShUrl,
   thumbnailUrl,
   externalLaunchOnly,
+  fullscreenSignal,
   onFinishScore,
 }: ArcadeMiniGamePlayerProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
   const [timeLeft, setTimeLeft] = useState(35);
@@ -158,6 +161,39 @@ export function ArcadeMiniGamePlayer({
   const [soundOn, setSoundOn] = useState(true);
   const [runSeed, setRunSeed] = useState(0);
   const [viewportMode, setViewportMode] = useState<'direct' | 'playable'>('direct');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    if (fullscreenSignal && fullscreenSignal > 0) {
+      setIsFullscreen(true);
+    }
+  }, [fullscreenSignal]);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsFullscreen(false);
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isFullscreen]);
+
+  const toggleFullscreen = () => {
+    setIsFullscreen((prev) => {
+      const next = !prev;
+      if (next) {
+        containerRef.current?.requestFullscreen?.().catch(() => {});
+      } else if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      return next;
+    });
+  };
 
   const soundRef = useRef(soundOn);
   soundRef.current = soundOn;
@@ -732,15 +768,28 @@ export function ArcadeMiniGamePlayer({
   const guide = DEFAULT_GUIDES[engine];
 
   return (
-    <div className="vibe-rolling-frame shadow-2xl">
-      <div className="rounded-[calc(1.5rem-2px)] bg-[#0c100a] p-4 space-y-3">
+    <div
+      ref={containerRef}
+      className={
+        isFullscreen
+          ? 'fixed inset-0 z-50 flex flex-col bg-[#060805] p-3 sm:p-5'
+          : 'vibe-rolling-frame shadow-2xl'
+      }
+    >
+      <div
+        className={
+          isFullscreen
+            ? 'flex flex-1 flex-col rounded-2xl border-2 border-[#8ce619]/40 bg-[#0c100a] p-3 sm:p-4 space-y-3 min-h-0'
+            : 'rounded-[calc(1.5rem-2px)] bg-[#0c100a] p-4 space-y-3'
+        }
+      >
         {/* Top Arcade Cabinet HUD */}
-        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs shrink-0">
           <div className="flex items-center gap-2">
             <span className="rounded bg-[#8ce619] px-2 py-0.5 font-black text-[#141711]">ARCADE</span>
             <span className="font-bold text-white">{title}</span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {!embedUrl && phase === 'playing' && (
               <div className="flex items-center gap-0.5" title="Remaining lives">
                 {[0, 1, 2].map((i) => (
@@ -767,13 +816,29 @@ export function ArcadeMiniGamePlayer({
                 <span className="rounded bg-white/10 px-2 py-0.5 font-bold text-white">{timeLeft}s</span>
               </>
             )}
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              className="inline-flex items-center gap-1 rounded-lg border border-[#8ce619]/50 bg-[#8ce619]/15 px-2.5 py-1 text-[11px] font-black text-[#8ce619] transition hover:bg-[#8ce619] hover:text-[#141711]"
+              title={isFullscreen ? 'Exit fullscreen (Esc)' : 'Expand gameplay to full screen'}
+            >
+              {isFullscreen ? (
+                <>
+                  <Minimize2 className="h-3.5 w-3.5" /> Exit Fullscreen
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="h-3.5 w-3.5" /> Fullscreen
+                </>
+              )}
+            </button>
           </div>
         </div>
 
         {/* Real Live Browser Game (In-App Game Viewport OR playable.sh Interface OR Launch Card) */}
         {embedUrl ? (
-          <div className="space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#8ce619]/30 bg-[#121810] px-3 py-1.5 font-mono text-[10px] text-[#8ce619]">
+          <div className={`flex flex-col space-y-2.5 ${isFullscreen ? 'flex-1 min-h-0' : ''}`}>
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#8ce619]/30 bg-[#121810] px-3 py-1.5 font-mono text-[10px] text-[#8ce619] shrink-0">
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
@@ -825,10 +890,12 @@ export function ArcadeMiniGamePlayer({
                 src={playableShUrl}
                 title={`${title} on playable.sh`}
                 sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-                className="h-[480px] w-full rounded-xl border-2 border-[#facc15]/40 bg-white"
+                className={`w-full rounded-xl border-2 border-[#facc15]/40 bg-white ${
+                  isFullscreen ? 'flex-1 min-h-0' : 'h-[74vh] min-h-[560px]'
+                }`}
               />
             ) : externalLaunchOnly ? (
-              <div className="vibe-paper-note vibe-tape-strip flex min-h-[360px] flex-col justify-between rounded-xl p-6 text-[#141711] space-y-5">
+              <div className="vibe-paper-note vibe-tape-strip flex min-h-[420px] flex-1 flex-col justify-between rounded-xl p-6 text-[#141711] space-y-5">
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-black uppercase">
                     <span className="rounded bg-[#ff6242] px-2.5 py-0.5 text-white">
@@ -843,7 +910,7 @@ export function ArcadeMiniGamePlayer({
                       <img
                         src={thumbnailUrl}
                         alt={title}
-                        className="h-44 w-full object-cover"
+                        className="h-60 w-full object-cover"
                       />
                     </div>
                   )}
@@ -885,9 +952,11 @@ export function ArcadeMiniGamePlayer({
                   title={title}
                   sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups"
                   allow="fullscreen; pointer-lock"
-                  className="h-[480px] w-full rounded-xl border-2 border-white/15 bg-black"
+                  className={`w-full rounded-xl border-2 border-white/15 bg-black ${
+                    isFullscreen ? 'flex-1 min-h-0' : 'h-[74vh] min-h-[560px]'
+                  }`}
                 />
-                {howToPlay && (
+                {howToPlay && !isFullscreen && (
                   <p className="rounded-lg bg-[#141712] px-3 py-2 text-xs text-[#c6cebf]">
                     <strong>Controls &amp; How to Play:</strong> {howToPlay}
                   </p>
