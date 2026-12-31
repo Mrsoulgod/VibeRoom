@@ -19,7 +19,7 @@ const WINDOWS: BuildingWindow[] = [
     floor: '4F · Apt 4A',
     handle: 'mira_vibes',
     project: 'ReceiptRadar OCR — fixing iOS photo rotation',
-    mood: 'Coffee #3 · Focus',
+    mood: 'Coffee #3 · Deep Focus',
     lit: true,
     tone: 'amber',
     knockReply: 'Door cracked open — "come check my SVG overlay!"',
@@ -45,6 +45,16 @@ const WINDOWS: BuildingWindow[] = [
     knockReply: 'Headphones half off — "hop in and test the synth!"',
   },
   {
+    id: 'w-4d',
+    floor: '4F · Apt 4D',
+    handle: 'quiet',
+    project: 'Lights off',
+    mood: 'Offline',
+    lit: false,
+    tone: 'amber',
+    knockReply: '',
+  },
+  {
     id: 'w-3a',
     floor: '3F · Apt 3A',
     handle: 'devon_db',
@@ -59,7 +69,7 @@ const WINDOWS: BuildingWindow[] = [
     floor: '3F · Apt 3B',
     handle: 'sara_ux',
     project: 'ClinicSync — patient intake flow v2',
-    mood: 'Wants UX roast',
+    mood: 'Wants blunt UX roast',
     lit: true,
     tone: 'amber',
     knockReply: 'Slides over a stool — "roast the onboarding!"',
@@ -67,7 +77,7 @@ const WINDOWS: BuildingWindow[] = [
   {
     id: 'w-3c',
     floor: '3F · Apt 3C',
-    handle: 'quiet',
+    handle: 'resting',
     project: 'Lights off',
     mood: 'AFK',
     lit: false,
@@ -75,14 +85,24 @@ const WINDOWS: BuildingWindow[] = [
     knockReply: '',
   },
   {
-    id: 'w-2a',
-    floor: '2F · Apt 2A',
+    id: 'w-3d',
+    floor: '3F · Apt 3D',
     handle: 'leo_arcade',
     project: 'Capybara Food Delivery — level 4 physics',
-    mood: 'Testing game',
+    mood: 'Testing controllers',
     lit: true,
     tone: 'lime',
     knockReply: 'Tosses a gamepad — "try beating 200 pts!"',
+  },
+  {
+    id: 'w-2a',
+    floor: '2F · Apt 2A',
+    handle: 'quiet_2',
+    project: 'Lights off',
+    mood: 'Asleep',
+    lit: false,
+    tone: 'amber',
+    knockReply: '',
   },
   {
     id: 'w-2b',
@@ -94,27 +114,38 @@ const WINDOWS: BuildingWindow[] = [
     tone: 'amber',
     knockReply: 'Grins at screen — "first live test right now!"',
   },
+  {
+    id: 'w-2c',
+    floor: '2F · Apt 2C',
+    handle: 'rohan_cli',
+    project: 'PromptGuard — zero-leak .env proxy',
+    mood: 'Writing tests',
+    lit: true,
+    tone: 'sky',
+    knockReply: 'Pauses music — "want to pair for 15 mins?"',
+  },
+  {
+    id: 'w-2d',
+    floor: '2F · Apt 2D',
+    handle: 'quiet_3',
+    project: 'Lights off',
+    mood: 'Offline',
+    lit: false,
+    tone: 'amber',
+    knockReply: '',
+  },
 ];
 
 const HERO_BACKGROUNDS = [
-  {
-    src: '/bg/bg-studio-night.jpg',
-    caption: '01:42 AM · Someone three floors up is shipping too',
-  },
-  {
-    src: '/bg/bg-pair-table.jpg',
-    caption: 'The Vibe Bar · Two makers testing live across the table',
-  },
-  {
-    src: '/bg/bg-launch-desk.jpg',
-    caption: 'Dawn deploy · Ready for real human eyes today',
-  },
+  { src: '/bg/bg-studio-night.jpg', label: 'Night loft' },
+  { src: '/bg/bg-pair-table.jpg', label: 'Vibe table' },
+  { src: '/bg/bg-launch-desk.jpg', label: 'Dawn ship' },
 ];
 
 const ROTATING_LINES = [
-  'Building with AI is easy now — getting real humans to try your app and care is the hard part.',
-  'Three floors up, someone is stuck on the exact auth or CSS bug you fixed yesterday.',
-  'Leave the empty analytics tab closed. Pull up to The Vibe Bar and ship with real peers.',
+  'Building with AI is fast now. Getting real people to try it is the hard part.',
+  'Three floors up, someone is debugging the exact edge case you solved yesterday.',
+  'Close the empty analytics tab. Come test and build alongside real humans.',
 ];
 
 export function LitBuildingHero() {
@@ -128,10 +159,10 @@ export function LitBuildingHero() {
   useEffect(() => {
     const t = window.setInterval(() => {
       setLineIdx((i) => (i + 1) % ROTATING_LINES.length);
-    }, 4500);
+    }, 4600);
     const bgTimer = window.setInterval(() => {
       setBgIdx((b) => (b + 1) % HERO_BACKGROUNDS.length);
-    }, 4800);
+    }, 5200);
     return () => {
       window.clearInterval(t);
       window.clearInterval(bgTimer);
@@ -158,22 +189,22 @@ export function LitBuildingHero() {
     }
   };
 
-  const toneStyle = (tone: BuildingWindow['tone'], lit: boolean) => {
+  const windowGlow = (tone: BuildingWindow['tone'], lit: boolean) => {
     if (!lit) {
-      return 'border-white/5 bg-[#0a0c0a]/85 text-zinc-700';
+      return 'border-white/[0.04] bg-[#0a0c0a]/80';
     }
     if (tone === 'lime') {
-      return 'border-[#8ce619]/60 bg-gradient-to-b from-[#253618]/95 via-[#182411]/95 to-[#11190c]/95 shadow-[0_0_20px_rgba(140,230,25,0.2)]';
+      return 'border-[#8ce619]/45 bg-gradient-to-b from-[#344d22]/85 via-[#1c2a12]/90 to-[#11190c] shadow-[0_0_22px_rgba(140,230,25,0.22)]';
     }
     if (tone === 'sky') {
-      return 'border-sky-300/45 bg-gradient-to-b from-[#172838]/95 via-[#101c28]/95 to-[#0b131b]/95 shadow-[0_0_18px_rgba(56,189,248,0.16)]';
+      return 'border-sky-300/35 bg-gradient-to-b from-[#1f3950]/85 via-[#122232]/90 to-[#0b131b] shadow-[0_0_20px_rgba(56,189,248,0.18)]';
     }
-    return 'border-amber-300/65 bg-gradient-to-b from-[#3b2d12]/95 via-[#261d0c]/95 to-[#171107]/95 shadow-[0_0_22px_rgba(250,204,21,0.22)]';
+    return 'border-amber-300/50 bg-gradient-to-b from-[#543f18]/90 via-[#2e230e]/90 to-[#171107] shadow-[0_0_26px_rgba(250,204,21,0.26)]';
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-white/10 bg-[#070907]">
-      {/* CROSSFADING HIGH-RES STUDIO PHOTO BACKGROUND */}
+    <section className="relative overflow-hidden bg-[#070907]">
+      {/* CROSSFADING HIGH-RES STUDIO PHOTO BACKGROUND (clean atmospheric visibility) */}
       {HERO_BACKGROUNDS.map((bg, i) => (
         <img
           key={bg.src}
@@ -181,7 +212,7 @@ export function LitBuildingHero() {
           alt=""
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-            bgIdx === i ? 'opacity-30' : 'opacity-0'
+            bgIdx === i ? 'opacity-45' : 'opacity-0'
           }`}
         />
       ))}
@@ -189,40 +220,37 @@ export function LitBuildingHero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(105deg, rgba(7,9,7,0.94) 0%, rgba(7,9,7,0.78) 52%, rgba(7,9,7,0.9) 100%)',
+            'linear-gradient(100deg, rgba(7,9,7,0.92) 0%, rgba(7,9,7,0.68) 52%, rgba(7,9,7,0.86) 100%)',
         }}
       />
 
-      {/* COMPACT PROPORTIONAL HERO CONTENT (Part of page flow, NOT 100vh block) */}
-      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:py-14">
-        {/* LEFT: Headline + Rotating Idea + Single Focused Input */}
-        <div className="lg:col-span-6 space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1 font-mono text-[10px] font-semibold text-[#d4dcd0] backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-[#8ce619] animate-soft-pulse" />
-            <span>{HERO_BACKGROUNDS[bgIdx]!.caption}</span>
+      {/* GENEROUS BREATHING ROOM HERO */}
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
+        {/* LEFT: Minimal Editorial Headline + One Input */}
+        <div className="lg:col-span-6 space-y-6">
+          <div className="inline-flex items-center gap-2 font-mono text-[11px] text-[#cfd6c8]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#8ce619] animate-soft-pulse" />
+            <span>{WINDOWS.filter((w) => w.lit).length} builders up tonight</span>
           </div>
 
-          <h1 className="font-display text-3xl font-black tracking-tight text-[#f3efe4] sm:text-5xl lg:leading-[1.06]">
+          <h1 className="font-display text-4xl font-black tracking-tight text-[#f3efe4] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
             Someone else is{' '}
-            <span className="font-editorial italic font-normal text-[#facc15] underline decoration-[#8ce619]/75 decoration-2 underline-offset-8">
-              up building
-            </span>{' '}
+            <span className="font-editorial italic font-normal text-[#facc15]">up building</span>{' '}
             too.
           </h1>
 
-          <div className="min-h-[3rem]">
+          <div className="min-h-[3.2rem]">
             <p
               key={lineIdx}
-              className="animate-fade-up max-w-lg text-sm leading-relaxed text-[#d4dcd0] sm:text-base"
+              className="animate-fade-up max-w-md text-sm leading-relaxed text-[#cfd6c8] sm:text-base"
             >
               {ROTATING_LINES[lineIdx]}
             </p>
           </div>
 
-          {/* ONE INPUT + ONE BUTTON */}
           <form
             onSubmit={handleJoinSubmit}
-            className="flex flex-col gap-2 rounded-2xl border border-white/20 bg-[#0b0e09]/90 p-1.5 backdrop-blur-md sm:flex-row sm:items-center shadow-2xl"
+            className="flex flex-col gap-2 rounded-2xl border border-white/15 bg-[#0a0d09]/85 p-1.5 backdrop-blur-md sm:flex-row sm:items-center max-w-md shadow-2xl"
           >
             <input
               type="text"
@@ -234,112 +262,94 @@ export function LitBuildingHero() {
             />
             <button
               type="submit"
-              className="vibe-accent-grad inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border-2 border-[#141711] px-5 py-2 text-sm font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
+              className="vibe-accent-grad inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border-2 border-[#141711] px-4 py-2 text-xs font-black transition hover:-translate-y-0.5"
             >
               Join the room
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </form>
 
-          {/* Subtle Scene Dots */}
-          <div className="flex items-center gap-2 pt-0.5 font-mono text-[10px] text-[#9da694]">
-            <span>Scenes:</span>
+          <div className="flex items-center gap-2 pt-1">
             {HERO_BACKGROUNDS.map((b, i) => (
               <button
                 key={b.src}
                 type="button"
                 onClick={() => setBgIdx(i)}
-                className={`h-1.5 rounded-full transition-all ${
-                  bgIdx === i ? 'w-6 bg-[#facc15]' : 'w-2 bg-white/25 hover:bg-white/50'
+                title={b.label}
+                className={`h-1 rounded-full transition-all ${
+                  bgIdx === i ? 'w-7 bg-[#facc15]' : 'w-2 bg-white/25 hover:bg-white/50'
                 }`}
-                aria-label={`Switch scene ${i + 1}`}
+                aria-label={`View ${b.label}`}
               />
             ))}
           </div>
         </div>
 
-        {/* RIGHT: COMPACT 4x2 LIT BUILDING ("PEEK INSIDE") */}
-        <div className="lg:col-span-6">
-          <div className="mx-auto max-w-lg rounded-t-2xl border-2 border-white/15 bg-[#0c100b]/92 p-3.5 backdrop-blur-md shadow-[0_20px_60px_rgba(0,0,0,0.85)]">
-            <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2 font-mono text-[10px]">
-              <span className="font-bold text-[#facc15]">PEEK INSIDE · 420 NIGHT STUDIO</span>
-              <span className="text-[#9da694]">Hover window → Knock</span>
+        {/* RIGHT: QUIET ARCHITECTURAL LIT BUILDING (Pure light windows until hovered!) */}
+        <div className="lg:col-span-5 lg:col-start-8">
+          <div className="mx-auto max-w-sm rounded-t-3xl border border-white/15 bg-[#0b0e0a]/85 p-5 backdrop-blur-md shadow-[0_30px_80px_rgba(0,0,0,0.85)]">
+            <div className="mb-4 flex items-center justify-between font-mono text-[9px] uppercase tracking-widest text-[#9da694]">
+              <span>420 NIGHT STUDIO</span>
+              <span>Hover a lit window</span>
             </div>
 
-            <div className="grid grid-cols-4 gap-2">
+            {/* Clean Architectural Window Panes — ZERO text clutter inside windows */}
+            <div className="grid grid-cols-4 gap-3">
               {WINDOWS.map((w) => {
                 const isSelected = activeWin.id === w.id;
                 const knocked = knockedIds.includes(w.id);
                 return (
-                  <div
+                  <button
                     key={w.id}
+                    type="button"
+                    disabled={!w.lit}
                     onMouseEnter={() => w.lit && setActiveWin(w)}
                     onClick={() => w.lit && setActiveWin(w)}
-                    role={w.lit ? 'button' : undefined}
-                    tabIndex={w.lit ? 0 : undefined}
-                    onKeyDown={(e) => {
-                      if (w.lit && (e.key === 'Enter' || e.key === ' ')) {
-                        e.preventDefault();
-                        setActiveWin(w);
-                      }
-                    }}
-                    className={`relative h-20 overflow-hidden rounded-lg border p-2 text-left transition ${toneStyle(
+                    aria-label={w.lit ? `Peek inside ${w.floor}` : `${w.floor} lights off`}
+                    className={`group relative h-16 rounded-md border transition-all duration-300 ${windowGlow(
                       w.tone,
                       w.lit
                     )} ${
                       w.lit
-                        ? `cursor-pointer hover:-translate-y-0.5 ${
-                            isSelected ? 'ring-2 ring-[#f3eedc]/80' : ''
+                        ? `cursor-pointer hover:scale-105 ${
+                            isSelected ? 'ring-2 ring-[#f3eedc]/85 scale-105' : ''
                           }`
-                        : 'opacity-40'
+                        : 'cursor-default opacity-45'
                     }`}
                   >
-                    <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-black/30" />
-                    <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-black/20" />
+                    {/* Minimal Window Mullion Crossbars */}
+                    <span className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-black/30" />
+                    <span className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-black/25" />
 
-                    {w.lit ? (
-                      <div className="relative z-10 flex h-full flex-col justify-between">
-                        <div className="flex items-center justify-between gap-1 font-mono text-[8px]">
-                          <span className="truncate font-bold text-[#f3efe4]">@{w.handle}</span>
-                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8ce619]" />
-                        </div>
-                        <div className="line-clamp-2 text-[9px] font-semibold leading-tight text-[#f3efe4]/90">
-                          {w.project}
-                        </div>
-                        <span className="truncate font-mono text-[7px] text-[#facc15]">
-                          {knocked ? 'Knocked!' : w.mood}
-                        </span>
-                      </div>
-                    ) : (
-                      <div className="flex h-full items-end justify-between font-mono text-[7px] text-zinc-600">
-                        <span>{w.floor.split('·')[0]}</span>
-                        <span>zzZ</span>
-                      </div>
+                    {/* Subtle warm silhouette dot inside lit windows */}
+                    {w.lit && (
+                      <span
+                        className={`absolute bottom-1.5 right-1.5 h-1.5 w-1.5 rounded-full ${
+                          knocked ? 'bg-[#8ce619]' : 'bg-[#facc15]/80'
+                        }`}
+                      />
                     )}
-                  </div>
+                  </button>
                 );
               })}
             </div>
 
-            {/* Compact Peek Drawer */}
+            {/* Quiet Peek Card for the single selected window */}
             <div
               key={activeWin.id}
-              className="animate-fade-up mt-3 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-white/15 bg-[#070907] px-3 py-2.5"
+              className="animate-fade-up mt-4 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#070907]/95 px-3.5 py-3"
             >
               <div className="min-w-0 flex-1 space-y-0.5">
-                <div className="flex flex-wrap items-center gap-1.5 font-mono text-[9px]">
-                  <span className="font-bold text-[#facc15]">{activeWin.floor}</span>
+                <div className="flex items-center gap-2 font-mono text-[9px]">
                   <span className="text-[#8ce619] font-bold">@{activeWin.handle}</span>
-                  <span className="inline-flex items-center gap-1 rounded bg-white/10 px-1.5 py-0.5 text-[#f3efe4]">
-                    <Coffee className="h-2.5 w-2.5 text-[#facc15]" />
+                  <span className="inline-flex items-center gap-1 text-[#facc15]">
+                    <Coffee className="h-2.5 w-2.5" />
                     {activeWin.mood}
                   </span>
                 </div>
-                <p className="truncate text-xs font-bold text-white">{activeWin.project}</p>
+                <p className="truncate text-xs font-semibold text-white">{activeWin.project}</p>
                 {knockedIds.includes(activeWin.id) && (
-                  <p className="text-[10px] font-semibold text-[#8ce619]">
-                    {activeWin.knockReply}
-                  </p>
+                  <p className="text-[10px] text-[#8ce619]">{activeWin.knockReply}</p>
                 )}
               </div>
 
@@ -350,10 +360,10 @@ export function LitBuildingHero() {
                     ? setAuthModalOpen(true)
                     : handleKnock(activeWin, e)
                 }
-                className={`inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#141711] px-3 py-1.5 text-[11px] font-black transition ${
+                className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 font-mono text-[10px] font-black transition ${
                   knockedIds.includes(activeWin.id)
-                    ? 'vibe-accent-grad'
-                    : 'bg-[#facc15] text-[#141711] hover:bg-[#8ce619]'
+                    ? 'bg-[#8ce619] text-[#141711]'
+                    : 'bg-white/10 text-white hover:bg-[#facc15] hover:text-[#141711]'
                 }`}
               >
                 {knockedIds.includes(activeWin.id) ? (

@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Clock,
   ExternalLink,
-  Flame,
   Lightbulb,
   Play,
   Radio,
@@ -15,6 +14,7 @@ import {
 import { useAuth } from '../contexts/AuthContext.js';
 import { ClayVibeStage } from '../components/ClayVibeStage.js';
 import { LitBuildingHero } from '../components/LitBuildingHero.js';
+import { RevealOnScroll } from '../components/RevealOnScroll.js';
 import { Footer } from '../components/Footer.js';
 import { getVibeBarSchedule } from '../lib/vibeBarTime.js';
 
@@ -75,17 +75,6 @@ const JUST_SHIPPED: ShippedSpotlight[] = [
     hoverStatus: 'Playing OCR -> WhatsApp flow...',
     badge: 'FINTECH',
   },
-  {
-    id: 'ship-5',
-    name: 'Tiny Skies',
-    maker: 'danny',
-    tool: 'Cursor + Three.js',
-    pitch: 'Fly a biplane or magic carpet around a tiny world before sunset.',
-    url: 'https://tinyskies.vercel.app',
-    previewImage: 'https://playable.sh/og/game-tinyskies.jpg',
-    hoverStatus: 'Gliding live 3D sky preview...',
-    badge: 'MOST POLISHED',
-  },
 ];
 
 interface StuckProblem {
@@ -106,7 +95,7 @@ const STUCK_PROBLEMS: StuckProblem[] = [
       'Desktop Chrome aligns OCR hitboxes fine, but iPhone camera photos rotate 90deg and throw coordinates off.',
     quickHints: [
       'Use createImageBitmap(file, { imageOrientation: "from-image" })',
-      'Draw normalized PNG onto offscreen canvas first',
+      'Normalize onto offscreen canvas first',
     ],
     helpedCount: 3,
   },
@@ -117,22 +106,10 @@ const STUCK_PROBLEMS: StuckProblem[] = [
     problem:
       'UPDATE on my profiles table silently touches 0 rows even though my INSERT and UPDATE RLS policies pass.',
     quickHints: [
-      'Add a matching SELECT policy — Postgres requires SELECT before UPDATE',
+      'Add a matching SELECT policy — Postgres checks SELECT before UPDATE',
       'Verify with (select auth.uid()) = id',
     ],
     helpedCount: 5,
-  },
-  {
-    id: 'stuck-3',
-    handle: 'aria_ops',
-    tool: 'Vite + OAuth',
-    problem:
-      'Sign-in works on localhost:5173 but OAuth redirects back to localhost on production Vercel deploys.',
-    quickHints: [
-      'Add https://<domain>/** to Supabase Auth Redirect URLs',
-      'Set Site URL to production domain in URL Configuration',
-    ],
-    helpedCount: 4,
   },
 ];
 
@@ -142,7 +119,6 @@ const COMING_BUILDERS = [
   { handle: 'devon', color: 'bg-[#38bdf8] text-[#141711]', note: 'ExplainTree' },
   { handle: 'sara', color: 'bg-[#ff6242] text-white', note: 'ClinicSync' },
   { handle: 'leo', color: 'bg-[#f3eedc] text-[#141711]', note: 'Capybara' },
-  { handle: 'aria', color: 'bg-[#a3e635] text-[#141711]', note: 'LedgerPulse' },
 ];
 
 const BANNER_BACKGROUNDS = [
@@ -152,15 +128,15 @@ const BANNER_BACKGROUNDS = [
 ];
 
 const MODERN_PLATFORMS = [
-  { name: 'Claude Code', tag: 'Anthropic CLI', accent: 'bg-[#facc15] text-[#141711]' },
-  { name: 'Antigravity', tag: 'Agentic IDE', accent: 'bg-[#8ce619] text-[#141711]' },
-  { name: 'Cursor', tag: 'AI Editor', accent: 'bg-white text-[#141711]' },
-  { name: 'OpenAI Codex', tag: 'Cloud Agents', accent: 'bg-sky-400 text-[#141711]' },
-  { name: 'Windsurf', tag: 'Cascade Flow', accent: 'bg-emerald-300 text-[#141711]' },
-  { name: 'Lovable', tag: 'Full-Stack Web', accent: 'bg-rose-400 text-white' },
-  { name: 'Bolt.new', tag: 'Browser Sandbox', accent: 'bg-amber-300 text-[#141711]' },
-  { name: 'v0 by Vercel', tag: 'UI Generation', accent: 'bg-zinc-200 text-[#141711]' },
-  { name: 'Replit Agent', tag: 'Live Deploy', accent: 'bg-orange-400 text-[#141711]' },
+  { name: 'Claude Code', accent: 'bg-[#facc15] text-[#141711]' },
+  { name: 'Antigravity', accent: 'bg-[#8ce619] text-[#141711]' },
+  { name: 'Cursor', accent: 'bg-white text-[#141711]' },
+  { name: 'OpenAI Codex', accent: 'bg-sky-400 text-[#141711]' },
+  { name: 'Windsurf', accent: 'bg-emerald-300 text-[#141711]' },
+  { name: 'Lovable', accent: 'bg-rose-400 text-white' },
+  { name: 'Bolt.new', accent: 'bg-amber-300 text-[#141711]' },
+  { name: 'v0 by Vercel', accent: 'bg-zinc-200 text-[#141711]' },
+  { name: 'Replit Agent', accent: 'bg-orange-400 text-[#141711]' },
 ];
 
 export function LandingPage() {
@@ -220,47 +196,44 @@ export function LandingPage() {
   return (
     <div className="min-h-screen bg-[#070907] text-[#f3efe4]">
       {/* Sticky Minimal Header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070907]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#070907]/85 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <span className="vibe-accent-grad flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#141711] vibe-stamp-shadow">
-              <Radio className="h-4 w-4" />
+            <span className="vibe-accent-grad flex h-7 w-7 items-center justify-center rounded-lg border border-[#141711]">
+              <Radio className="h-3.5 w-3.5" />
             </span>
-            <span className="font-display text-lg font-extrabold tracking-tight text-[#f3efe4]">
+            <span className="font-display text-base font-extrabold tracking-tight text-[#f3efe4]">
               VibeRoom
-            </span>
-            <span className="hidden rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-[#9da694] sm:inline">
-              NIGHT STUDIO · 18+
             </span>
           </div>
 
-          <nav className="hidden items-center gap-6 text-xs font-semibold text-[#9da694] md:flex">
-            <a href="#vibe-hour" className="transition hover:text-[#8ce619]">
-              Tonight&apos;s Vibe Hour
+          <nav className="hidden items-center gap-7 text-xs font-medium text-[#9da694] md:flex">
+            <a href="#vibe-hour" className="transition hover:text-white">
+              Vibe Hour
             </a>
-            <a href="#just-shipped" className="transition hover:text-[#8ce619]">
+            <a href="#just-shipped" className="transition hover:text-white">
               Just Shipped
             </a>
-            <a href="#stuck-now" className="transition hover:text-[#8ce619]">
-              Stuck Right Now
+            <a href="#stuck-now" className="transition hover:text-white">
+              Stuck
             </a>
             <a href="#hackathon" className="transition hover:text-[#facc15]">
               Hackathon
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setAuthModalOpen(true)}
-              className="rounded-lg border border-white/15 bg-[#121610] px-3.5 py-1.5 text-xs font-semibold text-[#f3efe4] transition hover:border-[#8ce619]"
+              className="rounded-lg px-3 py-1.5 text-xs font-medium text-[#cfd6c8] transition hover:text-white"
             >
               Sign In
             </button>
             <button
               type="button"
               onClick={() => setAuthModalOpen(true)}
-              className="vibe-yellow-grad rounded-lg border-2 border-[#141711] px-4 py-1.5 text-xs font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
+              className="vibe-yellow-grad rounded-lg border border-[#141711] px-3.5 py-1.5 text-xs font-black transition hover:-translate-y-0.5"
             >
               Leave Light On
             </button>
@@ -268,498 +241,417 @@ export function LandingPage() {
         </div>
       </header>
 
-      {/* 1. COMPACT HERO: THE LIT BUILDING + PEEK INSIDE */}
+      {/* 1. SPACIOUS HERO: THE LIT BUILDING + PEEK INSIDE */}
       <LitBuildingHero />
 
-      {/* 2. CHANGING PHOTO BACKDROP BANNER BETWEEN CAUTION STRIPS (Unwize-style scale contrast) */}
-      <section aria-label="Core idea and modern AI platforms">
-        <div className="vibe-caution-strip w-full" />
+      {/* 2. SCROLLY BEAT: CHANGING STUDIO PHOTO BANNER + QUIET PLATFORM CYCLE */}
+      <RevealOnScroll>
+        <section aria-label="Core idea and modern AI platforms" className="my-10">
+          <div className="vibe-caution-strip w-full" />
 
-        <div className="relative overflow-hidden bg-[#0a0c09]">
-          {BANNER_BACKGROUNDS.map((src, i) => (
-            <img
-              key={src}
-              src={src}
-              alt=""
-              aria-hidden="true"
-              className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-                bannerBgIdx === i ? 'opacity-45' : 'opacity-0'
-              }`}
+          <div className="relative overflow-hidden bg-[#0a0c09]">
+            {BANNER_BACKGROUNDS.map((src, i) => (
+              <img
+                key={src}
+                src={src}
+                alt=""
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+                  bannerBgIdx === i ? 'opacity-50' : 'opacity-0'
+                }`}
+              />
+            ))}
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(90deg, rgba(7,9,7,0.88) 0%, rgba(7,9,7,0.58) 50%, rgba(7,9,7,0.88) 100%)',
+              }}
             />
-          ))}
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(90deg, rgba(7,9,7,0.92) 0%, rgba(7,9,7,0.68) 48%, rgba(7,9,7,0.92) 100%)',
-            }}
-          />
 
-          <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-6 px-4 py-10 sm:px-6 lg:grid-cols-12">
-            <div className="lg:col-span-5 space-y-1.5">
-              <h2 className="font-display text-2xl font-black text-white sm:text-3xl leading-tight">
-                Test every AI app{' '}
-                <span className="font-editorial italic font-normal text-[#facc15]">before</span>{' '}
-                it gets ignored.
-              </h2>
-              <p className="text-xs text-[#d4dcd0]">
-                Post your deployed app, enter The Daily Vibe Bar, and swap honest live feedback within 24 hours.
-              </p>
-            </div>
-
-            <div className="lg:col-span-3 flex lg:justify-center">
-              <button
-                type="button"
-                onClick={() => setAuthModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full border-2 border-[#141711] bg-[#f3eedc] px-5 py-2.5 text-xs font-black text-[#141711] shadow-xl transition hover:bg-[#8ce619]"
-              >
-                Enter Vibe Bar
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#141711] text-white">
-                  <ArrowRight className="h-3 w-3" />
-                </span>
-              </button>
-            </div>
-
-            <div className="lg:col-span-4 grid grid-cols-2 gap-x-6 gap-y-3 border-l border-white/15 pl-5 font-mono text-xs">
-              <div>
-                <div className="text-sm font-black text-[#facc15]">24h Target</div>
-                <div className="text-[11px] text-[#c6cebf]">Real human feedback</div>
+            <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12">
+              <div className="lg:col-span-5 space-y-2">
+                <h2 className="font-display text-2xl font-black text-white sm:text-3xl leading-tight">
+                  Test every AI app{' '}
+                  <span className="font-editorial italic font-normal text-[#facc15]">before</span>{' '}
+                  it gets ignored.
+                </h2>
+                <p className="text-xs leading-relaxed text-[#d4dcd0]">
+                  Post your live URL, join The Daily Vibe Bar, and swap honest human feedback within 24 hours.
+                </p>
               </div>
-              <div>
-                <div className="text-sm font-black text-[#facc15]">1–2 PM ET</div>
-                <div className="text-[11px] text-[#c6cebf]">Daily global Vibe Hour</div>
-              </div>
-              <div>
-                <div className="text-sm font-black text-white">46+ Sandboxes</div>
-                <div className="text-[11px] text-[#c6cebf]">Play &amp; remix live</div>
-              </div>
-              <div>
-                <div className="text-sm font-black text-[#8ce619]">Zero Bots</div>
-                <div className="text-[11px] text-[#c6cebf]">Give 2 reviews first</div>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <div className="vibe-caution-strip w-full" />
-
-        {/* EDITORIAL MODERN PLATFORMS STRIP ("Builders from ...") */}
-        <div className="border-b border-white/10 bg-[#050605] px-4 py-7 sm:px-6">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2.5 text-xl sm:text-2xl font-black text-white">
-              <span className="font-editorial">Built with</span>
-              <span className="text-[#9da694]">@</span>
-              <span
-                key={MODERN_PLATFORMS[activePlatIdx]!.name}
-                className={`animate-pop-in -rotate-1 rounded-lg px-3 py-0.5 font-display font-black ${MODERN_PLATFORMS[activePlatIdx]!.accent}`}
-              >
-                {MODERN_PLATFORMS[activePlatIdx]!.name}
-              </span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              {MODERN_PLATFORMS.map((plat, idx) => (
+              <div className="lg:col-span-3 flex lg:justify-center">
                 <button
-                  key={plat.name}
                   type="button"
-                  onClick={() => setActivePlatIdx(idx)}
-                  className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold transition ${
-                    activePlatIdx === idx
-                      ? 'border-[#8ce619] bg-[#8ce619]/15 text-[#8ce619]'
-                      : 'border-white/10 bg-[#0e110c] text-[#9da694] hover:text-white'
-                  }`}
+                  onClick={() => setAuthModalOpen(true)}
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-[#141711] bg-[#f3eedc] px-5 py-2.5 text-xs font-black text-[#141711] shadow-xl transition hover:bg-[#8ce619]"
                 >
-                  {plat.name}
+                  Enter Vibe Bar
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#141711] text-white">
+                    <ArrowRight className="h-3 w-3" />
+                  </span>
                 </button>
-              ))}
+              </div>
+
+              <div className="lg:col-span-4 grid grid-cols-2 gap-x-6 gap-y-3 border-l border-white/15 pl-5 font-mono text-xs">
+                <div>
+                  <div className="text-sm font-black text-[#facc15]">24h Target</div>
+                  <div className="text-[11px] text-[#c6cebf]">Human feedback</div>
+                </div>
+                <div>
+                  <div className="text-sm font-black text-[#facc15]">1–2 PM ET</div>
+                  <div className="text-[11px] text-[#c6cebf]">Daily Vibe Hour</div>
+                </div>
+                <div>
+                  <div className="text-sm font-black text-white">46+ Games</div>
+                  <div className="text-[11px] text-[#c6cebf]">Playable inline</div>
+                </div>
+                <div>
+                  <div className="text-sm font-black text-[#8ce619]">Zero Bots</div>
+                  <div className="text-[11px] text-[#c6cebf]">Give 2 first</div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 3. FULL-BLEED VIRAL MEME REALITY STRIP (NO OUTER BOX!) */}
-      <section aria-label="Builder Reality Meme Strip">
-        <ClayVibeStage progress={heroProgress} />
-      </section>
+          <div className="vibe-caution-strip w-full" />
 
-      {/* 3. VIBE HOUR STRIP: NARROW ELEVATED CREAM CONTRAST BAR + WHO IS COMING */}
-      <section id="vibe-hour" className="bg-[#0b0d0a] py-14 px-4 sm:px-6 border-b border-white/10">
-        <div className="mx-auto max-w-5xl">
-          <div className="vibe-paper-note vibe-tape-strip vibe-zine-cut p-5 sm:p-7 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase">
-                <span className="inline-flex items-center gap-1 rounded bg-[#141711] px-2.5 py-1 text-[#8ce619]">
-                  <Clock className="h-3 w-3" />
-                  TONIGHT&apos;S VIBE HOUR · {barSchedule.localStartFormatted} – {barSchedule.localEndFormatted}
-                </span>
-                <span className="rounded bg-[#facc15] px-2 py-1 text-[#141711]">
-                  {barSchedule.isOpenNow ? `LIVE NOW · ${barSchedule.countdownText}` : `IN ${barSchedule.countdownText}`}
+          {/* Clean Un-cluttered Editorial Platform Line (no pill pileup) */}
+          <div className="bg-[#070907] px-4 py-8 sm:px-6">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-3 text-lg sm:text-xl font-black text-white">
+                <span className="font-editorial font-normal text-[#cfd6c8]">Built with</span>
+                <span
+                  key={MODERN_PLATFORMS[activePlatIdx]!.name}
+                  className={`animate-pop-in -rotate-1 rounded-md px-2.5 py-0.5 font-display text-base font-black ${MODERN_PLATFORMS[activePlatIdx]!.accent}`}
+                >
+                  {MODERN_PLATFORMS[activePlatIdx]!.name}
                 </span>
               </div>
-              <h2 className="font-display text-2xl font-black text-[#141711]">
-                One hour where nobody ships into the void.
-              </h2>
-              <p className="max-w-xl text-xs font-medium text-neutral-700">
-                1:00 PM – 2:00 PM US Eastern ({barSchedule.localZoneName}). 5m check-in, two 20m live screen-share swaps, and 15m wrap-up.
-              </p>
+
+              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#7c8773]">
+                {MODERN_PLATFORMS.map((plat, idx) => (
+                  <button
+                    key={plat.name}
+                    type="button"
+                    onClick={() => setActivePlatIdx(idx)}
+                    className={`transition ${
+                      activePlatIdx === idx ? 'text-[#8ce619] font-bold' : 'hover:text-white'
+                    }`}
+                  >
+                    {plat.name}
+                  </button>
+                ))}
+              </div>
             </div>
+          </div>
+        </section>
+      </RevealOnScroll>
 
-            <div className="flex flex-col items-start gap-3 lg:items-end shrink-0">
-              <div className="flex items-center gap-2">
-                <div className="flex -space-x-2">
-                  {COMING_BUILDERS.map((b) => (
-                    <span
-                      key={b.handle}
-                      title={`@${b.handle} bringing ${b.note}`}
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#141711] font-mono text-[10px] font-black ${b.color}`}
-                    >
-                      {b.handle[0]?.toUpperCase()}
-                    </span>
-                  ))}
-                  {imComing && (
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#141711] bg-white font-mono text-[10px] font-black text-[#141711]">
-                      YOU
-                    </span>
-                  )}
+      {/* 3. SCROLLY BEAT: EDGE-TO-EDGE MEME STRIP + ASYMMETRIC CURE NOTE */}
+      <RevealOnScroll>
+        <section aria-label="Builder Reality Meme Strip">
+          <ClayVibeStage progress={heroProgress} />
+        </section>
+      </RevealOnScroll>
+
+      {/* 4. SCROLLY BEAT: VIBE HOUR STRIP (OFFSET LEFT, GENEROUS DARK SPACE) */}
+      <RevealOnScroll>
+        <section id="vibe-hour" className="py-20 px-4 sm:px-6">
+          <div className="mx-auto max-w-6xl">
+            <div className="vibe-paper-note vibe-tape-strip vibe-zine-cut max-w-3xl p-6 sm:p-7 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase">
+                  <span className="inline-flex items-center gap-1 rounded bg-[#141711] px-2 py-0.5 text-[#8ce619]">
+                    <Clock className="h-3 w-3" />
+                    {barSchedule.localStartFormatted} – {barSchedule.localEndFormatted}
+                  </span>
+                  <span className="text-neutral-700">
+                    {barSchedule.isOpenNow ? `OPEN · ${barSchedule.countdownText}` : `IN ${barSchedule.countdownText}`}
+                  </span>
                 </div>
-                <span className="font-mono text-[11px] font-bold text-[#141711]">
-                  {COMING_BUILDERS.length + (imComing ? 1 : 0)} coming tonight
-                </span>
+                <h2 className="font-display text-xl font-black text-[#141711]">
+                  Tonight&apos;s Vibe Hour
+                </h2>
+                <p className="text-xs text-neutral-700">
+                  1:00–2:00 PM US Eastern ({barSchedule.localZoneName}). Pair up live, share screens, leave with friends.
+                </p>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-col items-start gap-2.5 sm:items-end shrink-0">
+                <div className="flex items-center gap-2">
+                  <div className="flex -space-x-2">
+                    {COMING_BUILDERS.map((b) => (
+                      <span
+                        key={b.handle}
+                        title={`@${b.handle} bringing ${b.note}`}
+                        className={`inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#141711] font-mono text-[9px] font-black ${b.color}`}
+                      >
+                        {b.handle[0]?.toUpperCase()}
+                      </span>
+                    ))}
+                    {imComing && (
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#141711] bg-white font-mono text-[9px] font-black text-[#141711]">
+                        YOU
+                      </span>
+                    )}
+                  </div>
+                  <span className="font-mono text-[10px] font-bold text-neutral-700">
+                    {COMING_BUILDERS.length + (imComing ? 1 : 0)} coming
+                  </span>
+                </div>
+
                 <button
                   type="button"
                   onClick={() => setImComing((c) => !c)}
-                  className={`rounded-xl border-2 border-[#141711] px-4 py-2 text-xs font-black transition ${
+                  className={`rounded-xl border-2 border-[#141711] px-4 py-1.5 text-xs font-black transition ${
                     imComing ? 'bg-[#8ce619] text-[#141711]' : 'bg-white text-[#141711] hover:bg-[#facc15]'
                   }`}
                 >
                   {imComing ? '✓ On Tonight’s List' : '+ Say I’m Coming'}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setAuthModalOpen(true)}
-                  className="rounded-xl border-2 border-[#141711] bg-[#141711] px-4 py-2 text-xs font-black text-[#8ce619] hover:opacity-90"
-                >
-                  Open Bar Door →
-                </button>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </RevealOnScroll>
 
-      {/* 4. JUST SHIPPED: ASYMMETRIC SHOWCASE (1 LARGE SPOT + 4 HOVER-PLAYABLE CARDS) */}
-      <section id="just-shipped" className="vibe-kraft-board py-20 px-4 sm:px-6 border-b border-white/10">
-        <div className="mx-auto max-w-6xl space-y-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#8ce619]">
-                JUST SHIPPED BY MEMBERS
-              </span>
-              <h2 className="mt-1.5 font-display text-3xl font-black text-white sm:text-4xl">
-                Hover any launch to{' '}
-                <span className="font-editorial italic font-normal text-[#facc15]">play</span> the preview.
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => setAuthModalOpen(true)}
-              className="font-mono text-xs font-bold text-[#8ce619] hover:underline"
-            >
-              Ship yours here →
-            </button>
-          </div>
-
-          <div className="grid gap-5 lg:grid-cols-12 items-stretch">
-            {/* LARGE FEATURED SPOTLIGHT (7 cols) */}
-            <article
-              onMouseEnter={() => setHoveredShipId(featuredShip.id)}
-              onMouseLeave={() => setHoveredShipId(null)}
-              className="lg:col-span-7 group relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#facc15]/60 bg-[#0d120b] vibe-stamp-yellow transition hover:-translate-y-1"
-            >
-              <div className="relative h-72 sm:h-80 w-full overflow-hidden bg-black">
-                <img
-                  src={featuredShip.previewImage}
-                  alt={featuredShip.name}
-                  className={`h-full w-full object-cover transition duration-700 ${
-                    hoveredShipId === featuredShip.id ? 'scale-105 brightness-110' : 'brightness-90'
-                  }`}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d120b] via-black/25 to-transparent" />
-
-                <span className="absolute left-4 top-4 -rotate-1 rounded border border-[#141711] bg-[#facc15] px-2.5 py-0.5 font-mono text-[10px] font-black text-[#141711]">
-                  {featuredShip.badge}
+      {/* 5. SCROLLY BEAT: JUST SHIPPED (1 LARGE SPOT + 3 UNEVEN RIGHT CARDS) */}
+      <RevealOnScroll>
+        <section id="just-shipped" className="py-24 px-4 sm:px-6 border-t border-white/[0.06]">
+          <div className="mx-auto max-w-6xl space-y-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#8ce619]">
+                  JUST SHIPPED
                 </span>
-
-                {/* Animated Play Bar when hovered */}
-                <div
-                  className={`absolute inset-x-4 bottom-4 flex items-center justify-between rounded-xl border px-3 py-2 font-mono text-[11px] backdrop-blur-md transition-all duration-300 ${
-                    hoveredShipId === featuredShip.id
-                      ? 'border-[#8ce619] bg-[#0b0e09]/90 text-[#8ce619]'
-                      : 'border-white/15 bg-black/70 text-[#f3efe4]'
-                  }`}
-                >
-                  <span className="inline-flex items-center gap-2 font-bold">
-                    <Play
-                      className={`h-3.5 w-3.5 ${
-                        hoveredShipId === featuredShip.id ? 'fill-[#8ce619] animate-pulse' : ''
-                      }`}
-                    />
-                    {hoveredShipId === featuredShip.id
-                      ? featuredShip.hoverStatus
-                      : 'Hover card to preview live launch'}
-                  </span>
-                  <span className="text-[#facc15]">{featuredShip.tool}</span>
-                </div>
+                <h2 className="mt-1 font-display text-3xl font-black text-white sm:text-4xl">
+                  Hover any launch to{' '}
+                  <span className="font-editorial italic font-normal text-[#facc15]">play</span>.
+                </h2>
               </div>
+              <button
+                type="button"
+                onClick={() => setAuthModalOpen(true)}
+                className="font-mono text-xs text-[#9da694] hover:text-[#8ce619]"
+              >
+                Ship yours →
+              </button>
+            </div>
 
-              <div className="p-6 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-2xl font-black text-white">{featuredShip.name}</h3>
-                  <span className="font-mono text-xs text-[#8ce619]">@{featuredShip.maker}</span>
+            <div className="grid gap-6 lg:grid-cols-12 items-start">
+              {/* LARGE FEATURED LAUNCH (7 cols) */}
+              <article
+                onMouseEnter={() => setHoveredShipId(featuredShip.id)}
+                onMouseLeave={() => setHoveredShipId(null)}
+                className="lg:col-span-7 group overflow-hidden rounded-2xl border border-white/15 bg-[#0d110c] transition hover:-translate-y-1 hover:border-[#facc15]/60"
+              >
+                <div className="relative h-72 w-full overflow-hidden bg-black">
+                  <img
+                    src={featuredShip.previewImage}
+                    alt={featuredShip.name}
+                    className={`h-full w-full object-cover transition duration-700 ${
+                      hoveredShipId === featuredShip.id ? 'scale-105 brightness-110' : 'brightness-85'
+                    }`}
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d110c] via-transparent to-transparent" />
+                  <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-xl bg-black/75 px-3.5 py-2 font-mono text-[11px] backdrop-blur-md">
+                    <span className="inline-flex items-center gap-2 text-[#8ce619]">
+                      <Play className={`h-3.5 w-3.5 ${hoveredShipId === featuredShip.id ? 'fill-[#8ce619]' : ''}`} />
+                      {hoveredShipId === featuredShip.id ? featuredShip.hoverStatus : 'Hover to preview'}
+                    </span>
+                    <span className="text-[#9da694]">{featuredShip.tool}</span>
+                  </div>
                 </div>
-                <p className="text-sm leading-relaxed text-[#c6cebf]">{featuredShip.pitch}</p>
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => setAuthModalOpen(true)}
-                    className="vibe-accent-grad inline-flex items-center gap-1.5 rounded-xl border-2 border-[#141711] px-4 py-2 text-xs font-black"
-                  >
-                    Try &amp; Critique <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                  <a
-                    href={featuredShip.url}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1 font-mono text-xs text-[#facc15] hover:underline"
-                  >
-                    Live Build <ExternalLink className="h-3 w-3" />
-                  </a>
-                </div>
-              </div>
-            </article>
 
-            {/* SMALLER STAGGERED 4 CARDS (5 cols, 2x2 subtle tilts) */}
-            <div className="lg:col-span-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              {gridShips.map((item, idx) => {
-                const isHover = hoveredShipId === item.id;
-                const tilts = ['tilt-n1 vibe-zine-cut', 'tilt-p05 vibe-zine-cut-alt', 'tilt-p1 vibe-zine-cut', 'tilt-n05 vibe-zine-cut-alt'];
-                return (
-                  <article
-                    key={item.id}
-                    onMouseEnter={() => setHoveredShipId(item.id)}
-                    onMouseLeave={() => setHoveredShipId(null)}
-                    className={`vibe-tilt-card ${tilts[idx % tilts.length]} flex flex-col justify-between overflow-hidden border-2 border-white/15 bg-[#111510] vibe-stamp-shadow hover:border-[#8ce619]/70`}
-                  >
-                    <div>
-                      <div className="relative h-28 w-full overflow-hidden bg-black">
+                <div className="p-6 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-display text-xl font-black text-white">{featuredShip.name}</h3>
+                    <span className="font-mono text-xs text-[#8ce619]">@{featuredShip.maker}</span>
+                  </div>
+                  <p className="text-xs leading-relaxed text-[#b4beac]">{featuredShip.pitch}</p>
+                </div>
+              </article>
+
+              {/* 3 QUIET STAGGERED LAUNCHES (5 cols) */}
+              <div className="lg:col-span-5 space-y-4">
+                {gridShips.map((item, idx) => {
+                  const isHover = hoveredShipId === item.id;
+                  const tilts = ['tilt-n05', 'tilt-p05', 'tilt-n1'];
+                  return (
+                    <article
+                      key={item.id}
+                      onMouseEnter={() => setHoveredShipId(item.id)}
+                      onMouseLeave={() => setHoveredShipId(null)}
+                      className={`vibe-tilt-card ${tilts[idx % tilts.length]} flex items-center gap-4 overflow-hidden rounded-xl border border-white/12 bg-[#0f130d] p-3 hover:border-[#8ce619]/60`}
+                    >
+                      <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-lg bg-black">
                         <img
                           src={item.previewImage}
                           alt={item.name}
                           className={`h-full w-full object-cover transition duration-500 ${
-                            isHover ? 'scale-110 brightness-110' : 'brightness-85'
+                            isHover ? 'scale-110' : 'opacity-85'
                           }`}
                         />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                        <span className="absolute left-2 top-2 rounded bg-[#141711]/90 px-1.5 py-0.5 font-mono text-[9px] font-black text-[#facc15]">
-                          {item.badge}
-                        </span>
                         {isHover && (
-                          <div className="animate-fade-up absolute inset-x-2 bottom-2 flex items-center gap-1 rounded bg-[#8ce619] px-2 py-0.5 font-mono text-[9px] font-black text-[#141711]">
-                            <Play className="h-2.5 w-2.5 fill-current" />
-                            <span className="truncate">{item.hoverStatus}</span>
-                          </div>
+                          <span className="absolute inset-0 flex items-center justify-center bg-black/50">
+                            <Play className="h-5 w-5 fill-[#8ce619] text-[#8ce619]" />
+                          </span>
                         )}
                       </div>
 
-                      <div className="p-3.5 space-y-1.5">
-                        <div className="flex items-center justify-between gap-1 font-mono text-[9px] text-[#9da694]">
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex items-center justify-between font-mono text-[9px] text-[#9da694]">
                           <span className="text-[#8ce619]">@{item.maker}</span>
                           <span>{item.tool}</span>
                         </div>
-                        <h3 className="text-sm font-black text-white leading-snug">{item.name}</h3>
-                        <p className="line-clamp-2 text-[11px] text-[#b4beac]">{item.pitch}</p>
+                        <h3 className="truncate text-sm font-black text-white">{item.name}</h3>
+                        <p className="line-clamp-2 text-[11px] text-[#9da694]">
+                          {isHover ? item.hoverStatus : item.pitch}
+                        </p>
                       </div>
-                    </div>
 
-                    <div className="flex items-center justify-between border-t border-white/10 px-3.5 py-2 font-mono text-[10px]">
-                      <button
-                        type="button"
-                        onClick={() => setAuthModalOpen(true)}
-                        className="font-bold text-[#8ce619] hover:underline"
-                      >
-                        Give feedback
-                      </button>
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="text-zinc-400 hover:text-[#facc15]"
+                        className="shrink-0 p-2 text-zinc-500 hover:text-[#facc15]"
                         aria-label={`Open ${item.name}`}
                       >
-                        <ExternalLink className="h-3 w-3" />
+                        <ExternalLink className="h-3.5 w-3.5" />
                       </a>
-                    </div>
-                  </article>
-                );
-              })}
+                    </article>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </RevealOnScroll>
 
-      {/* 5. STUCK RIGHT NOW: FEEL USEFUL BEFORE YOU EVEN SIGN UP */}
-      <section id="stuck-now" className="vibe-cork-surface py-20 px-4 sm:px-6 border-b border-white/10">
-        <div className="mx-auto max-w-4xl space-y-8">
-          <div className="space-y-2 text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff6242]/50 bg-[#ff6242]/15 px-3 py-1 font-mono text-[10px] font-black text-[#ff866d]">
-              <Flame className="h-3.5 w-3.5" />
-              STUCK RIGHT NOW · HELP BEFORE YOU EVEN SIGN UP
-            </span>
-            <h2 className="font-display text-3xl font-black text-white sm:text-4xl">
-              Know the fix? Drop a 1-line hint right here.
-            </h2>
-            <p className="mx-auto max-w-xl text-xs text-[#b7c0b0]">
-              No account wall to be helpful. Tap a quick fix or type a hint — builders see what unblocked them the second they return.
-            </p>
-          </div>
+      {/* 6. SCROLLY BEAT: STUCK RIGHT NOW (OFFSET RIGHT — FEEL USEFUL BEFORE SIGNING UP) */}
+      <RevealOnScroll>
+        <section id="stuck-now" className="py-24 px-4 sm:px-6 border-t border-white/[0.06]">
+          <div className="mx-auto max-w-6xl">
+            <div className="ml-auto max-w-2xl space-y-7">
+              <div className="space-y-1.5">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#ff866d]">
+                  STUCK RIGHT NOW · NO LOGIN NEEDED TO HELP
+                </span>
+                <h2 className="font-display text-3xl font-black text-white">
+                  Know the fix? Drop a 1-line hint.
+                </h2>
+              </div>
 
-          <div className="space-y-4">
-            {STUCK_PROBLEMS.map((item, idx) => {
-              const userHints = submittedHints[item.id] ?? [];
-              return (
-                <article
-                  key={item.id}
-                  className={`vibe-tilt-card ${
-                    idx % 2 === 0 ? 'tilt-n05 vibe-zine-cut' : 'tilt-p05 vibe-zine-cut-alt'
-                  } border-2 border-white/15 bg-[#10140f] p-5 vibe-stamp-shadow space-y-3`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
-                    <div className="flex items-center gap-2">
-                      <span className="rounded bg-[#ff6242] px-2 py-0.5 font-black text-white">STUCK</span>
-                      <span className="font-bold text-[#8ce619]">@{item.handle}</span>
-                      <span className="text-zinc-500">· {item.tool}</span>
-                    </div>
-                    <span className="text-[#facc15]">
-                      {item.helpedCount + userHints.length} builder hints sent
-                    </span>
-                  </div>
-
-                  <p className="text-sm font-bold text-white leading-snug">{item.problem}</p>
-
-                  {/* 1-tap Hint Chips */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {item.quickHints.map((hint) => (
-                      <button
-                        key={hint}
-                        type="button"
-                        onClick={() => submitQuickHint(item.id, hint)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#090c08] px-2.5 py-1 text-[11px] font-medium text-[#d4dcd0] transition hover:border-[#8ce619] hover:text-[#8ce619]"
-                      >
-                        <Lightbulb className="h-3 w-3 text-[#facc15]" />
-                        {hint}
-                      </button>
-                    ))}
-                  </div>
-
-                  {userHints.length > 0 && (
-                    <div className="space-y-1 rounded-lg border border-[#8ce619]/35 bg-[#8ce619]/10 p-2.5 text-xs text-[#d9f99d]">
-                      {userHints.map((h, i) => (
-                        <div key={i}>
-                          <strong>Your hint queued for @{item.handle}:</strong> {h}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      submitQuickHint(item.id, hintDrafts[item.id] ?? '');
-                    }}
-                    className="flex gap-2 pt-1"
-                  >
-                    <input
-                      value={hintDrafts[item.id] ?? ''}
-                      onChange={(e) => setHintDrafts((p) => ({ ...p, [item.id]: e.target.value }))}
-                      placeholder={`Send @${item.handle} a quick pointer (no login needed)...`}
-                      className="flex-1 rounded-xl border border-white/15 bg-[#070907] px-3 py-2 text-xs text-white placeholder-zinc-500 focus:border-[#8ce619] focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      className="vibe-accent-grad inline-flex items-center gap-1 rounded-xl border border-[#141711] px-3.5 py-2 text-xs font-black"
+              <div className="space-y-4">
+                {STUCK_PROBLEMS.map((item, idx) => {
+                  const userHints = submittedHints[item.id] ?? [];
+                  return (
+                    <article
+                      key={item.id}
+                      className={`vibe-tilt-card ${
+                        idx % 2 === 0 ? 'tilt-n05' : 'tilt-p05'
+                      } rounded-xl border border-white/12 bg-[#0d110c] p-5 space-y-3`}
                     >
-                      <Send className="h-3.5 w-3.5" />
-                      Send Hint
-                    </button>
-                  </form>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+                      <div className="flex items-center justify-between font-mono text-[10px]">
+                        <span className="text-[#8ce619]">
+                          @{item.handle} · <span className="text-zinc-500">{item.tool}</span>
+                        </span>
+                        <span className="text-[#facc15]">
+                          {item.helpedCount + userHints.length} hints
+                        </span>
+                      </div>
 
-      {/* 6. THIS WEEK'S HACKATHON: NARROWER CONTRAST CARD */}
-      <section id="hackathon" className="bg-[#080a08] py-20 px-4 sm:px-6">
-        <div className="mx-auto max-w-3xl">
-          <div className="vibe-paper-note vibe-tape-strip vibe-tilt-card tilt-n05 vibe-zine-cut-alt p-6 sm:p-8 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-black uppercase">
-              <span className="inline-flex items-center gap-1.5 rounded bg-[#141711] px-2.5 py-1 text-[#facc15]">
-                <Trophy className="h-3.5 w-3.5" />
-                THIS WEEK&apos;S FREE HACKATHON
-              </span>
-              <span className="rounded bg-[#8ce619] px-2.5 py-1 text-[#141711]">
-                DEADLINE: SUNDAY 11:59 PM ET
-              </span>
-            </div>
+                      <p className="text-sm font-medium text-white leading-relaxed">{item.problem}</p>
 
-            <div className="space-y-2">
-              <div className="font-mono text-[11px] font-bold uppercase text-neutral-600">
-                THEME
+                      <div className="flex flex-wrap gap-1.5">
+                        {item.quickHints.map((hint) => (
+                          <button
+                            key={hint}
+                            type="button"
+                            onClick={() => submitQuickHint(item.id, hint)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#070907] px-2.5 py-1 text-[11px] text-[#cfd6c8] transition hover:border-[#8ce619] hover:text-[#8ce619]"
+                          >
+                            <Lightbulb className="h-3 w-3 text-[#facc15]" />
+                            {hint}
+                          </button>
+                        ))}
+                      </div>
+
+                      {userHints.length > 0 && (
+                        <div className="rounded-lg bg-[#8ce619]/10 px-3 py-2 text-xs text-[#d9f99d]">
+                          Sent to @{item.handle}: {userHints[userHints.length - 1]}
+                        </div>
+                      )}
+
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          submitQuickHint(item.id, hintDrafts[item.id] ?? '');
+                        }}
+                        className="flex gap-2 pt-1"
+                      >
+                        <input
+                          value={hintDrafts[item.id] ?? ''}
+                          onChange={(e) => setHintDrafts((p) => ({ ...p, [item.id]: e.target.value }))}
+                          placeholder={`Hint for @${item.handle}...`}
+                          className="flex-1 rounded-lg border border-white/10 bg-[#070907] px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-[#8ce619] focus:outline-none"
+                        />
+                        <button
+                          type="submit"
+                          className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-[#8ce619] hover:text-[#141711]"
+                        >
+                          <Send className="h-3 w-3" />
+                        </button>
+                      </form>
+                    </article>
+                  );
+                })}
               </div>
-              <h2 className="font-display text-2xl font-black text-[#141711] sm:text-3xl">
-                &ldquo;30-Second Micro-Utilities: Instant Value, Zero Onboarding&rdquo;
+            </div>
+          </div>
+        </section>
+      </RevealOnScroll>
+
+      {/* 7. SCROLLY BEAT: THIS WEEK'S HACKATHON (OFFSET LEFT, SMALLER CONTRAST CARD) */}
+      <RevealOnScroll>
+        <section id="hackathon" className="py-24 px-4 sm:px-6 border-t border-white/[0.06]">
+          <div className="mx-auto max-w-6xl">
+            <div className="vibe-paper-note vibe-tape-strip vibe-tilt-card tilt-n05 vibe-zine-cut-alt max-w-xl p-6 sm:p-8 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-black uppercase">
+                <span className="inline-flex items-center gap-1.5 rounded bg-[#141711] px-2 py-0.5 text-[#facc15]">
+                  <Trophy className="h-3 w-3" />
+                  THIS WEEK&apos;S HACKATHON
+                </span>
+                <span className="text-neutral-700">DEADLINE: SUN 11:59 PM ET</span>
+              </div>
+
+              <h2 className="font-display text-2xl font-black text-[#141711]">
+                &ldquo;30-Second Micro-Utilities&rdquo;
               </h2>
-              <p className="text-xs leading-relaxed text-neutral-800 sm:text-sm">
-                Build any tiny web app someone can understand and use in under 30 seconds. Judged live by members on <strong>Usefulness, Execution, and Originality</strong>.
+              <p className="text-xs leading-relaxed text-neutral-800">
+                Build any small app someone understands in 30 seconds. Reward: <strong>#1 Spotlight + 200 Karma</strong>. Free to enter; you keep 100% ownership.
               </p>
-            </div>
 
-            <div className="grid gap-3 rounded-xl border-2 border-[#141711] bg-[#141711] p-4 text-xs text-[#f3efe4] sm:grid-cols-3">
-              <div>
-                <div className="font-mono text-[9px] text-[#facc15]">REWARD</div>
-                <div className="mt-0.5 font-bold">#1 Homepage Spotlight + 200 Karma</div>
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-neutral-700">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#65c80d]" />
+                  Sandboxed · 18+ Builders
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setAuthModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#141711] bg-[#8ce619] px-4 py-2 text-xs font-black text-[#141711] transition hover:-translate-y-0.5"
+                >
+                  <Users className="h-3.5 w-3.5" />
+                  Enter Theme
+                </button>
               </div>
-              <div>
-                <div className="font-mono text-[9px] text-[#8ce619]">ENTRY FEE</div>
-                <div className="mt-0.5 font-bold">Free forever · 18+ Builders</div>
-              </div>
-              <div>
-                <div className="font-mono text-[9px] text-sky-300">IP OWNERSHIP</div>
-                <div className="mt-0.5 font-bold">You keep 100% of your code</div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-neutral-700">
-                <ShieldCheck className="h-4 w-4 text-[#65c80d]" />
-                Sandboxed previews · Give 2 reviews before posting
-              </span>
-              <button
-                type="button"
-                onClick={() => setAuthModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-[#141711] bg-[#8ce619] px-5 py-2.5 text-xs font-black text-[#141711] vibe-stamp-shadow transition hover:-translate-y-0.5"
-              >
-                <Users className="h-3.5 w-3.5" />
-                Enter This Week&apos;s Theme
-              </button>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </RevealOnScroll>
 
       <Footer />
     </div>

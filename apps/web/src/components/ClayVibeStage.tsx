@@ -150,75 +150,60 @@ export function ClayVibeStage({ progress }: ClayVibeStageProps) {
             setSelectedMeme(item);
           }
         }}
-        className={`group relative mx-2.5 w-[275px] shrink-0 cursor-pointer overflow-hidden border-2 bg-[#f3eedc] text-[#141711] transition-all duration-200 hover:rotate-0 hover:-translate-y-1.5 sm:w-[305px] ${
+        className={`group relative mx-3 w-[250px] shrink-0 cursor-pointer overflow-hidden border bg-[#f3eedc] text-[#141711] transition-all duration-200 hover:rotate-0 hover:-translate-y-1 sm:w-[275px] ${
           item.tiltClass
         } vibe-zine-cut ${
           isActive
-            ? 'border-[#8ce619] shadow-[6px_6px_0px_#8ce619]'
-            : 'border-[#141711] shadow-[5px_5px_0px_#000000]'
+            ? 'border-[#8ce619] shadow-[5px_5px_0px_#8ce619]'
+            : 'border-[#141711] shadow-[4px_4px_0px_rgba(0,0,0,0.75)]'
         }`}
       >
-        {/* Native IG Top Author Bar */}
-        <div className="flex items-center justify-between border-b border-black/10 bg-white px-3 py-2">
-          <div className="flex items-center gap-2">
-            <span className="vibe-story-ring flex h-6 w-6 items-center justify-center rounded-full p-[1.5px]">
-              <span className="flex h-full w-full items-center justify-center rounded-full bg-[#141711] font-mono text-[9px] font-black text-[#8ce619]">
-                {item.handle[0]?.toUpperCase()}
-              </span>
+        {/* Minimal Native IG Top Bar */}
+        <div className="flex items-center justify-between border-b border-black/10 bg-white px-3 py-1.5">
+          <div className="flex items-center gap-1.5">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#141711] font-mono text-[8px] font-black text-[#8ce619]">
+              {item.handle[0]?.toUpperCase()}
             </span>
-            <div className="leading-none">
-              <div className="text-[11px] font-black text-[#141711]">@{item.handle}</div>
-              <div className="font-mono text-[9px] text-neutral-500">{item.tag}</div>
-            </div>
+            <span className="text-[11px] font-bold text-[#141711]">@{item.handle}</span>
           </div>
-
-          <span
-            className={`rotate-2 rounded border border-[#141711] px-1.5 py-0.5 font-mono text-[9px] font-black ${item.stampColor}`}
-          >
-            {item.stampLabel}
-          </span>
+          <span className="font-mono text-[9px] text-neutral-400">{item.tag}</span>
         </div>
 
-        {/* Classic Viral IG Meme White Caption Header */}
-        <div className="bg-white px-3 pb-2.5 pt-2 text-[12px] font-extrabold leading-snug text-[#141711]">
+        {/* Crisp IG Meme Caption Header */}
+        <div className="bg-white px-3 pb-2 pt-1.5 text-[11px] font-bold leading-snug text-[#141711]">
           {item.topCaption}
         </div>
 
         {/* Candid Meme Photo */}
-        <div className="relative h-44 w-full overflow-hidden border-y border-black/15 bg-[#090c08]">
+        <div className="relative h-40 w-full overflow-hidden border-y border-black/10 bg-[#090c08]">
           <img
             src={item.imageUrl}
             alt={item.imageAlt}
             loading="eager"
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/45 to-transparent" />
-          <span className="absolute bottom-2 right-2 rounded bg-black/75 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#facc15]">
-            tap for VibeRoom fix
-          </span>
         </div>
 
-        {/* IG-Native Bottom Reaction Strip */}
-        <div className="flex items-center justify-between bg-[#fffdf7] px-3 py-2 text-xs">
+        {/* Minimal IG Reaction Strip */}
+        <div className="flex items-center justify-between bg-[#fffdf7] px-3 py-1.5 text-[11px]">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={(e) => toggleLike(item.id, e)}
-              className="inline-flex items-center gap-1 font-mono text-[11px] font-bold transition hover:scale-110"
+              className="inline-flex items-center gap-1 font-mono text-[10px] font-bold transition hover:scale-110"
               aria-label={`Like meme ${item.handle}`}
             >
               <Heart
-                className={`h-4 w-4 ${
+                className={`h-3.5 w-3.5 ${
                   isLiked ? 'fill-[#ff6242] text-[#ff6242]' : 'text-[#141711]'
                 }`}
               />
               <span>{formatCompact(likeCount)}</span>
             </button>
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-neutral-700">
-              <MessageCircle className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1 font-mono text-[10px] text-neutral-600">
+              <MessageCircle className="h-3 w-3" />
               {item.comments}
             </span>
-            <Share2 className="h-3.5 w-3.5 text-neutral-600" />
           </div>
 
           <button
@@ -228,8 +213,8 @@ export function ClayVibeStage({ progress }: ClayVibeStageProps) {
             className="transition hover:scale-110"
           >
             <Bookmark
-              className={`h-4 w-4 ${
-                isSaved ? 'fill-[#141711] text-[#141711]' : 'text-neutral-700'
+              className={`h-3.5 w-3.5 ${
+                isSaved ? 'fill-[#141711] text-[#141711]' : 'text-neutral-600'
               }`}
             />
           </button>
@@ -239,16 +224,16 @@ export function ClayVibeStage({ progress }: ClayVibeStageProps) {
   };
 
   return (
-    <div className="relative w-full overflow-hidden bg-[#070907] select-none py-6 space-y-4">
+    <div className="relative w-full overflow-hidden bg-[#070907] select-none py-14 space-y-6">
       {/* SINGLE COMPACT EDGE-TO-EDGE MEME FILMSTRIP */}
       <div
-        className="strip-wrap relative -mx-8 -rotate-1 border-y-2 border-[#f3eedc]/15 bg-[#121610]/90 py-2.5 shadow-xl"
+        className="strip-wrap relative -mx-8 border-y border-white/15 bg-[#10130e]/90 py-3 shadow-xl"
         style={{
-          transform: `translate3d(${scrollShiftTop}px, 0, 0) rotate(-0.8deg)`,
+          transform: `translate3d(${scrollShiftTop}px, 0, 0) rotate(-0.7deg)`,
           transition: 'transform 120ms ease-out',
         }}
       >
-        <div className="vibe-film-perfs mb-2 opacity-60" />
+        <div className="vibe-film-perfs mb-2 opacity-45" />
         <div className="overflow-hidden">
           <div className="animate-strip-left items-center py-1">
             {[...TOP_STRIP_MEMES, ...TOP_STRIP_MEMES].map((item, idx) =>
@@ -256,31 +241,27 @@ export function ClayVibeStage({ progress }: ClayVibeStageProps) {
             )}
           </div>
         </div>
-        <div className="vibe-film-perfs mt-2 opacity-60" />
+        <div className="vibe-film-perfs mt-2 opacity-45" />
       </div>
 
-      {/* SMALLER NARROWER CONTRAST CARD UNDER FULL-BLEED STRIP */}
-      <div className="relative z-10 mx-auto max-w-xl px-4">
+      {/* OFFSET SMALLER CONTRAST NOTE (Asymmetric Right Tuck) */}
+      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 flex justify-end">
         <div
           key={selectedMeme.id}
-          className="vibe-paper-note vibe-tape-strip animate-fade-up vibe-zine-cut flex flex-col justify-between gap-3 p-3.5 sm:flex-row sm:items-center"
+          className="vibe-paper-note vibe-tape-strip animate-fade-up vibe-zine-cut max-w-lg flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center"
         >
-          <div className="space-y-0.5">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase">
-              <span className="rounded bg-[#141711] px-2 py-0.5 text-[#8ce619]">
-                @{selectedMeme.handle} → THE CURE
-              </span>
-              <span className="inline-flex items-center gap-1 text-neutral-700">
-                <Repeat2 className="h-3 w-3" /> Hover strip to pause · Tap any meme
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase text-neutral-700">
+              <span>@{selectedMeme.handle}</span>
+              <span>·</span>
+              <span className="inline-flex items-center gap-1">
+                <Repeat2 className="h-3 w-3" /> Tap any frame
               </span>
             </div>
-            <p className="text-xs font-bold leading-snug text-[#141711]">
+            <p className="text-xs font-bold leading-relaxed text-[#141711]">
               {selectedMeme.viberoomCure}
             </p>
           </div>
-          <span className="shrink-0 -rotate-2 rounded-lg border-2 border-[#141711] bg-[#facc15] px-2.5 py-1 font-mono text-[10px] font-black text-[#141711]">
-            24h Feedback
-          </span>
         </div>
       </div>
     </div>
