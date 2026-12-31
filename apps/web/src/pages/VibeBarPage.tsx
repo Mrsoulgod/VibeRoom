@@ -130,7 +130,13 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
   const [whatsappUrl, setWhatsappUrl] = useState('');
   const [coreFeaturesText, setCoreFeaturesText] = useState('');
   const [targetAudience, setTargetAudience] = useState('');
-  const [buildingSummary, setBuildingSummary] = useState('');
+  const [buildingSummary, setBuildingSummary] = useState(() => {
+    try {
+      return localStorage.getItem('viberoom_pending_making') ?? '';
+    } catch {
+      return '';
+    }
+  });
   const [helpNeeded, setHelpNeeded] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [friendAdded, setFriendAdded] = useState<string[]>([]);

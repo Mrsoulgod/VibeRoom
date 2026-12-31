@@ -299,79 +299,87 @@ export function ClayVibeStage({ progress }: ClayVibeStageProps) {
   };
 
   return (
-    <div className="relative w-full overflow-hidden bg-[#090c08] py-6 select-none space-y-5">
-      {/* Subtle warm editorial corner washes */}
-      <div
-        className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full blur-3xl"
-        style={{ background: 'radial-gradient(circle, rgba(250,204,21,0.14), transparent 70%)' }}
-      />
-      <div
-        className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full blur-3xl"
-        style={{ background: 'radial-gradient(circle, rgba(140,230,25,0.16), transparent 70%)' }}
-      />
+    <div className="relative w-full overflow-hidden bg-[#070907] select-none">
+      {/* Caution Stripe Top Trim */}
+      <div className="vibe-caution-strip w-full" />
 
-      {/* TOP FILMSTRIP TRACK (Tilted -1deg, Glides Left + Shifts on Scroll) */}
-      <div
-        className="strip-wrap relative -mx-4 -rotate-1 border-y-2 border-[#f3eedc]/15 bg-[#121610]/90 py-2.5 shadow-xl"
-        style={{
-          transform: `translate3d(${scrollShiftTop}px, 0, 0) rotate(-1deg)`,
-          transition: 'transform 120ms ease-out',
-        }}
-      >
-        <div className="vibe-film-perfs mb-2.5 opacity-60" />
-        <div className="overflow-hidden">
-          <div className="animate-strip-left items-center py-1">
-            {[...TOP_STRIP_MEMES, ...TOP_STRIP_MEMES].map((item, idx) =>
-              renderCard(item, idx < TOP_STRIP_MEMES.length ? 'topA' : 'topB')
-            )}
-          </div>
-        </div>
-        <div className="vibe-film-perfs mt-2.5 opacity-60" />
-      </div>
-
-      {/* BOTTOM FILMSTRIP TRACK (Counter-Tilted +1deg, Glides Right + Counter-Shifts on Scroll) */}
-      <div
-        className="strip-wrap relative -mx-4 rotate-1 border-y-2 border-[#8ce619]/25 bg-[#0e130c]/95 py-2.5 shadow-xl"
-        style={{
-          transform: `translate3d(${scrollShiftBottom - 80}px, 0, 0) rotate(1deg)`,
-          transition: 'transform 120ms ease-out',
-        }}
-      >
-        <div className="vibe-film-perfs mb-2.5 opacity-50" />
-        <div className="overflow-hidden">
-          <div className="animate-strip-right items-center py-1">
-            {[...BOTTOM_STRIP_PANELS, ...BOTTOM_STRIP_PANELS, ...BOTTOM_STRIP_PANELS].map((item, idx) =>
-              renderCard(item, `bot-${idx}`)
-            )}
-          </div>
-        </div>
-        <div className="vibe-film-perfs mt-2.5 opacity-50" />
-      </div>
-
-      {/* SELECTED MEME -> REAL VIBEROOM FIX STRIP */}
-      <div className="relative z-10 mx-auto max-w-4xl px-4">
+      <div className="relative py-8 space-y-5">
+        {/* Subtle warm editorial corner washes */}
         <div
-          key={selectedMeme.id}
-          className="vibe-paper-note vibe-tape-strip animate-fade-up vibe-zine-cut flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center"
+          className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full blur-3xl"
+          style={{ background: 'radial-gradient(circle, rgba(250,204,21,0.12), transparent 70%)' }}
+        />
+        <div
+          className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full blur-3xl"
+          style={{ background: 'radial-gradient(circle, rgba(140,230,25,0.14), transparent 70%)' }}
+        />
+
+        {/* FULL-BLEED TOP FILMSTRIP TRACK */}
+        <div
+          className="strip-wrap relative -mx-8 -rotate-1 border-y-2 border-[#f3eedc]/15 bg-[#121610]/90 py-2.5 shadow-xl"
+          style={{
+            transform: `translate3d(${scrollShiftTop}px, 0, 0) rotate(-1deg)`,
+            transition: 'transform 120ms ease-out',
+          }}
         >
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase">
-              <span className="rounded bg-[#141711] px-2 py-0.5 text-[#8ce619]">
-                @{selectedMeme.handle} → VIBEROOM CURE
-              </span>
-              <span className="inline-flex items-center gap-1 text-neutral-700">
-                <Repeat2 className="h-3 w-3" /> Hover strips to pause · Tap any meme
-              </span>
+          <div className="vibe-film-perfs mb-2.5 opacity-60" />
+          <div className="overflow-hidden">
+            <div className="animate-strip-left items-center py-1">
+              {[...TOP_STRIP_MEMES, ...TOP_STRIP_MEMES].map((item, idx) =>
+                renderCard(item, idx < TOP_STRIP_MEMES.length ? 'topA' : 'topB')
+              )}
             </div>
-            <p className="text-xs font-bold leading-relaxed text-[#141711] sm:text-sm">
-              {selectedMeme.viberoomCure}
-            </p>
           </div>
-          <span className="shrink-0 -rotate-2 rounded-lg border-2 border-[#141711] bg-[#facc15] px-3 py-1.5 font-mono text-[11px] font-black text-[#141711]">
-            24h Human Feedback
-          </span>
+          <div className="vibe-film-perfs mt-2.5 opacity-60" />
+        </div>
+
+        {/* FULL-BLEED BOTTOM FILMSTRIP TRACK */}
+        <div
+          className="strip-wrap relative -mx-8 rotate-1 border-y-2 border-[#8ce619]/25 bg-[#0e130c]/95 py-2.5 shadow-xl"
+          style={{
+            transform: `translate3d(${scrollShiftBottom - 80}px, 0, 0) rotate(1deg)`,
+            transition: 'transform 120ms ease-out',
+          }}
+        >
+          <div className="vibe-film-perfs mb-2.5 opacity-50" />
+          <div className="overflow-hidden">
+            <div className="animate-strip-right items-center py-1">
+              {[...BOTTOM_STRIP_PANELS, ...BOTTOM_STRIP_PANELS, ...BOTTOM_STRIP_PANELS].map((item, idx) =>
+                renderCard(item, `bot-${idx}`)
+              )}
+            </div>
+          </div>
+          <div className="vibe-film-perfs mt-2.5 opacity-50" />
+        </div>
+
+        {/* SMALLER NARROWER CONTRAST CARD UNDER FULL-BLEED STRIPS */}
+        <div className="relative z-10 mx-auto max-w-xl px-4 pt-2">
+          <div
+            key={selectedMeme.id}
+            className="vibe-paper-note vibe-tape-strip animate-fade-up vibe-zine-cut flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center"
+          >
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase">
+                <span className="rounded bg-[#141711] px-2 py-0.5 text-[#8ce619]">
+                  @{selectedMeme.handle} → THE CURE
+                </span>
+                <span className="inline-flex items-center gap-1 text-neutral-700">
+                  <Repeat2 className="h-3 w-3" /> Hover strip to pause
+                </span>
+              </div>
+              <p className="text-xs font-bold leading-relaxed text-[#141711]">
+                {selectedMeme.viberoomCure}
+              </p>
+            </div>
+            <span className="shrink-0 -rotate-2 rounded-lg border-2 border-[#141711] bg-[#facc15] px-2.5 py-1 font-mono text-[10px] font-black text-[#141711]">
+              24h Feedback
+            </span>
+          </div>
         </div>
       </div>
+
+      {/* Caution Stripe Bottom Trim */}
+      <div className="vibe-caution-strip w-full" />
     </div>
   );
 }

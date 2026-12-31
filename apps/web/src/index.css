@@ -411,6 +411,34 @@
   height: 7px;
 }
 
+.vibe-caution-strip {
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(250, 204, 21, 0.72) 0px,
+    rgba(250, 204, 21, 0.72) 8px,
+    rgba(11, 13, 10, 0.96) 8px,
+    rgba(11, 13, 10, 0.96) 16px
+  );
+}
+
+.font-editorial {
+  font-family: Georgia, "Times New Roman", Cambria, serif;
+}
+
+@keyframes windowFlicker {
+  0%, 100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-window-glow {
+  animation: windowFlicker 4.5s ease-in-out infinite;
+}
+
 .vibe-rolling-frame {
   position: relative;
   border-radius: 1.5rem;

@@ -1,13 +1,54 @@
 import { Link } from 'react-router-dom';
-import { Radio, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Radio, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext.js';
 
 export function Footer() {
   const { setAuthModalOpen } = useAuth();
 
   return (
-    <footer className="border-t border-white/10 bg-[#0b0d0a] text-xs text-[#9da694]">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <footer className="border-t border-white/10 bg-[#050705] text-xs text-[#9da694]">
+      {/* DIMMED WINDOWS SKYLINE BAND -> "LEAVE YOUR LIGHT ON" */}
+      <div className="border-b border-white/10 bg-gradient-to-b from-[#080a07] to-[#050604] px-4 py-12 sm:px-6">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-white/10 bg-[#090b08] p-6 sm:p-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="space-y-3">
+            {/* Row of mostly dimmed windows + 1 warm lit beacon */}
+            <div className="flex items-center gap-2">
+              {[false, false, true, false, false, false, false].map((lit, i) => (
+                <span
+                  key={i}
+                  className={`h-6 w-5 rounded-sm border transition ${
+                    lit
+                      ? 'border-amber-300/80 bg-gradient-to-b from-amber-300/45 to-amber-500/20 shadow-[0_0_16px_rgba(250,204,21,0.45)] animate-window-glow'
+                      : 'border-white/5 bg-[#0e110d] opacity-40'
+                  }`}
+                />
+              ))}
+              <span className="ml-2 font-mono text-[10px] text-[#7c8773]">
+                Most lights are down for the night
+              </span>
+            </div>
+
+            <h2 className="font-display text-2xl font-black text-[#f3efe4] sm:text-3xl">
+              Leave your{' '}
+              <span className="font-editorial italic font-normal text-[#facc15]">light</span> on.
+            </h2>
+            <p className="max-w-md text-xs text-[#9da694]">
+              Drop what you&apos;re making, wake up to real human feedback, and join tonight&apos;s Vibe Hour when the bell rings.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setAuthModalOpen(true)}
+            className="vibe-accent-grad inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border-2 border-[#141711] px-6 py-3.5 text-sm font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
+          >
+            Leave your light on
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
@@ -20,7 +61,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="leading-relaxed">
-              By Gaurav Umesh Baghel &amp; builders worldwide. Showcase any AI-built app (SaaS, tools, fintech, consumer apps, or games), get honest human feedback in The Daily Vibe Bar, and grow together.
+              By Gaurav Umesh Baghel &amp; builders worldwide. Showcase any AI-built app, get honest feedback in The Daily Vibe Bar, and build alongside real humans.
             </p>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#8ce619]/30 bg-[#141712] px-3 py-1 font-mono text-[10px] text-[#8ce619]">
               <span className="animate-soft-pulse h-2 w-2 rounded-full bg-[#8ce619]" />
@@ -31,28 +72,28 @@ export function Footer() {
           {/* Club Spaces */}
           <div className="space-y-3">
             <h3 className="font-mono text-[11px] font-bold uppercase tracking-wider text-white">
-              Club Rooms
+              Inside The Building
             </h3>
             <ul className="space-y-2.5">
               <li>
-                <a href="/#vibe-bar" className="hover:text-[#8ce619]">
-                  The Vibe Bar (Daily 1–2 PM ET)
+                <a href="/#vibe-hour" className="hover:text-[#8ce619]">
+                  Tonight&apos;s Vibe Hour (1–2 PM ET)
                 </a>
               </li>
               <li>
-                <button type="button" onClick={() => setAuthModalOpen(true)} className="hover:text-[#8ce619]">
-                  Daily Live Bar Tables &amp; Screen Share
-                </button>
+                <a href="/#just-shipped" className="hover:text-[#8ce619]">
+                  Just Shipped Launches
+                </a>
               </li>
               <li>
-                <button type="button" onClick={() => setAuthModalOpen(true)} className="hover:text-[#8ce619]">
-                  App Lab Sandboxes &amp; Squads
-                </button>
+                <a href="/#stuck-now" className="hover:text-[#8ce619]">
+                  Stuck Right Now Board
+                </a>
               </li>
               <li>
-                <button type="button" onClick={() => setAuthModalOpen(true)} className="hover:text-[#8ce619]">
+                <a href="/#hackathon" className="hover:text-[#8ce619]">
                   Weekly Free Hackathon
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -97,7 +138,7 @@ export function Footer() {
               Enter Club
             </h3>
             <p className="leading-relaxed">
-              Give 2 honest app reviews to unlock your own spotlight drop. Zero bots, zero fake stars.
+              Give 2 honest app reviews to unlock your own spotlight drop. Zero bots, zero fake stats.
             </p>
             <button
               type="button"
