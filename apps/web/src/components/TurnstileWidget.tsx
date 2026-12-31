@@ -13,16 +13,19 @@ declare global {
   }
 }
 
-const SITE_KEY =
-  (import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined) ?? '1x00000000000000000000AA';
+const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
+
+export const isTurnstileEnabled = Boolean(
+  SITE_KEY && !SITE_KEY.startsWith('1x0000')
+);
 
 export function TurnstileWidget({ onToken }: TurnstileWidgetProps) {
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    // Dev/test sitekey bypass fallback if script is blocked offline
-    if (SITE_KEY.startsWith('1x0000')) {
-      onToken('XXXX.DUMMY.TOKEN.XXXX');
+    if (!isTurnstileEnabled || !SITE_KEY) {
+      onToken('');
+      return;
     }
 
     const existing = document.querySelector('script[data-turnstile="1"]');
@@ -54,6 +57,8 @@ export function TurnstileWidget({ onToken }: TurnstileWidgetProps) {
       }
     };
   }, [onToken]);
+
+  if (!isTurnstileEnabled) return null;
 
   return <div ref={ref} className="min-h-[65px]" />;
 }

@@ -51,7 +51,17 @@ interface AuthContextValue {
   profile: UserProfile | null;
   loading: boolean;
   isGuest: boolean;
-  signInWithOAuth: (provider: 'github' | 'google') => Promise<void>;
+  signInWithOAuth: (provider: 'github' | 'google') => Promise<{ error?: string }>;
+  signInWithPassword: (
+    email: string,
+    password: string,
+    turnstileToken?: string
+  ) => Promise<{ error?: string }>;
+  signUpWithPassword: (
+    email: string,
+    password: string,
+    turnstileToken?: string
+  ) => Promise<{ error?: string; needsConfirmation?: boolean }>;
   signInWithMagicLink: (email: string, turnstileToken?: string) => Promise<{ error?: string }>;
   startLocalEmailOnboarding: (email: string) => void;
   saveProfile: (input: SaveProfileInput) => Promise<{ error?: string }>;
@@ -142,12 +152,58 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
   }, [user]);
 
-  const signInWithOAuth = async (provider: 'github' | 'google') => {
-    if (!supabase) return;
-    await supabase.auth.signInWithOAuth({
+  const signInWithOAuth = async (provider: 'github' | 'google'): Promise<{ error?: string }> => {
+    if (!supabase) {
+      return { error: 'Supabase Auth is not configured in this environment.' };
+    }
+    const { error } = await supabase.auth.signInWithOAuth({
       provider,
       options: { redirectTo: window.location.origin },
     });
+    if (error) return { error: error.message };
+    return {};
+  };
+
+  const signInWithPassword = async (
+    email: string,
+    password: string,
+    turnstileToken?: string
+  ): Promise<{ error?: string }> => {
+    if (!supabase) {
+      startLocalEmailOnboarding(email);
+      return {};
+    }
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+      options: turnstileToken ? { captchaToken: turnstileToken } : undefined,
+    });
+    if (error) return { error: error.message };
+    return {};
+  };
+
+  const signUpWithPassword = async (
+    email: string,
+    password: string,
+    turnstileToken?: string
+  ): Promise<{ error?: string; needsConfirmation?: boolean }> => {
+    if (!supabase) {
+      startLocalEmailOnboarding(email);
+      return {};
+    }
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: window.location.origin,
+        ...(turnstileToken ? { captchaToken: turnstileToken } : {}),
+      },
+    });
+    if (error) return { error: error.message };
+    if (data.user && !data.session) {
+      return { needsConfirmation: true };
+    }
+    return {};
   };
 
   const signInWithMagicLink = async (email: string, turnstileToken?: string) => {
@@ -159,7 +215,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       email,
       options: {
         emailRedirectTo: window.location.origin,
-        captchaToken: turnstileToken,
+        ...(turnstileToken ? { captchaToken: turnstileToken } : {}),
       },
     });
     if (error) return { error: error.message };
@@ -254,6 +310,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         loading,
         isGuest: !user && !profile,
         signInWithOAuth,
+        signInWithPassword,
+        signUpWithPassword,
         signInWithMagicLink,
         startLocalEmailOnboarding,
         saveProfile,
