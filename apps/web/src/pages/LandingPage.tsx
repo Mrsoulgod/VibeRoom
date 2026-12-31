@@ -14,7 +14,6 @@ import {
   Radio,
   Send,
   ShieldCheck,
-  Terminal,
   Trophy,
   Users,
   Video,
@@ -85,10 +84,10 @@ const STUCK_PROBLEMS: StuckProblem[] = [
     handle: 'mira_vibes',
     tool: 'Safari iOS + Canvas',
     problem:
-      'Desktop Chrome aligns OCR hitboxes fine, but iPhone camera photos rotate 90deg and throw coordinates off.',
+      'Desktop Chrome aligns OCR hitboxes cleanly, but iPhone camera photos arrive rotated 90deg and shift overlay coordinates.',
     quickHints: [
-      'Use createImageBitmap(file, { imageOrientation: "from-image" })',
-      'Normalize onto offscreen canvas first',
+      'createImageBitmap(file, { imageOrientation: "from-image" })',
+      'Draw normalized PNG onto offscreen canvas first',
     ],
     helpedCount: 3,
   },
@@ -97,21 +96,21 @@ const STUCK_PROBLEMS: StuckProblem[] = [
     handle: 'devon_db',
     tool: 'Supabase + RLS',
     problem:
-      'UPDATE on my profiles table silently touches 0 rows even though my INSERT and UPDATE RLS policies pass.',
+      'UPDATE on my profiles table silently touches 0 rows even though INSERT and UPDATE RLS policies are enabled.',
     quickHints: [
-      'Add a matching SELECT policy — Postgres checks SELECT before UPDATE',
-      'Verify with (select auth.uid()) = id',
+      'Add a matching SELECT policy — Postgres runs SELECT before UPDATE',
+      'Check ownership with (select auth.uid()) = id',
     ],
     helpedCount: 5,
   },
 ];
 
 const COMING_BUILDERS = [
-  { handle: 'mira', color: 'bg-[#8ce619] text-[#141711]', note: 'ReceiptRadar' },
-  { handle: 'kai', color: 'bg-[#facc15] text-[#141711]', note: 'ChordSketch' },
-  { handle: 'devon', color: 'bg-[#38bdf8] text-[#141711]', note: 'ExplainTree' },
-  { handle: 'sara', color: 'bg-[#ff6242] text-white', note: 'ClinicSync' },
-  { handle: 'leo', color: 'bg-[#f3eedc] text-[#141711]', note: 'Capybara' },
+  { handle: 'mira', note: 'ReceiptRadar' },
+  { handle: 'kai', note: 'ChordSketch' },
+  { handle: 'devon', note: 'ExplainTree' },
+  { handle: 'sara', note: 'ClinicSync' },
+  { handle: 'leo', note: 'Capybara' },
 ];
 
 const BANNER_BACKGROUNDS = [
@@ -121,37 +120,35 @@ const BANNER_BACKGROUNDS = [
 ];
 
 const MODERN_PLATFORMS = [
-  { name: 'Claude Code', accent: 'bg-[#facc15] text-[#141711]' },
-  { name: 'Antigravity', accent: 'bg-[#8ce619] text-[#141711]' },
-  { name: 'Cursor', accent: 'bg-white text-[#141711]' },
-  { name: 'OpenAI Codex', accent: 'bg-sky-400 text-[#141711]' },
-  { name: 'Windsurf', accent: 'bg-emerald-300 text-[#141711]' },
-  { name: 'Lovable', accent: 'bg-rose-400 text-white' },
-  { name: 'Bolt.new', accent: 'bg-amber-300 text-[#141711]' },
-  { name: 'v0 by Vercel', accent: 'bg-zinc-200 text-[#141711]' },
-  { name: 'Replit Agent', accent: 'bg-orange-400 text-[#141711]' },
+  'Claude Code',
+  'Antigravity',
+  'Cursor',
+  'OpenAI Codex',
+  'Windsurf',
+  'Lovable',
+  'Bolt.new',
+  'v0 by Vercel',
+  'Replit Agent',
 ];
 
 const ALL_PLATFORM_FEATURES = [
   {
     step: '01',
     icon: Clock,
-    title: 'The Daily Vibe Bar (1–2 PM ET)',
+    title: 'Daily Vibe Bar (1–2 PM ET)',
     tag: 'GLOBAL CLOCK · SHARDED',
     summary:
-      'Everyone gathers into one synchronized daily hour (auto-adjusted to your local country clock). Browse live apps by thumbnail, deployed link, core features, and target users.',
-    bullets: ['5m check-in → two 20m pair tables → 15m wrap-up', 'O(1) sharded matchmaking built for massive scale'],
-    accent: 'text-[#8ce619]',
+      'One synchronized daily hour auto-converted to every country. Browse live apps by thumbnail, deployed URL, core features, and target audience.',
+    bullets: ['5m check-in → two 20m pair tables → 15m wrap-up', 'O(1) sharded pairing built for large concurrent rooms'],
   },
   {
     step: '02',
     icon: Video,
     title: '1-on-1 Live Rooms & Secret Guard',
-    tag: 'WEBRTC · SAFE SHARING',
+    tag: 'WEBRTC · SCRUBBED',
     summary:
-      'Share your screen from Cursor, Antigravity, or Claude Code alongside audio, video, and live chat. Secrets and .env values are scrubbed automatically before posting.',
-    bullets: ['Pre-share API key & secret reminder + regex scrubbing', 'Skip, block, and report controls built in from day one'],
-    accent: 'text-[#facc15]',
+      'Share your screen from Cursor, Antigravity, or Claude Code with audio, video, and live chat. API keys and .env values scrub before posting.',
+    bullets: ['Pre-share secret reminder + automatic regex scrubbing', 'Skip, block, and report controls available immediately'],
   },
   {
     step: '03',
@@ -159,9 +156,8 @@ const ALL_PLATFORM_FEATURES = [
     title: 'Homepage Feed, Roast My App & Karma',
     tag: 'GIVE 2 TO GET SPOTLIGHT',
     summary:
-      'Share prototype reels, GitHub repos, and Built-With tags. Review two peer projects before posting yours, climb the Leaderboard, and unlock the #1 Homepage Spotlight.',
-    bullets: ['"Roast My App" for candid UX teardown feedback', '"Stuck" mode pings builders who know your exact stack'],
-    accent: 'text-sky-400',
+      'Share prototype reels, GitHub repos, and Built-With tags. Review two peer projects before posting yours to climb the Spotlight Leaderboard.',
+    bullets: ['"Roast My App" invites blunt, actionable UX feedback', '"Stuck" mode alerts builders who share your stack'],
   },
   {
     step: '04',
@@ -169,29 +165,26 @@ const ALL_PLATFORM_FEATURES = [
     title: '46+ Playable Arcade & Squads of 5',
     tag: 'SANDBOXED · REMIXABLE',
     summary:
-      'Play 46+ curated browser & AI games from playable.sh inline or in fullscreen theater, remix games with maker credit, chase the Daily Drop, and join 5-person Squads.',
-    bullets: ['Sandboxed iframes + zero cash-out community coins', 'Shared 5-builder squad streaks, chat & weekly ship goals'],
-    accent: 'text-[#ff866d]',
+      'Play 46+ curated browser and AI games inline or in fullscreen mode, remix games with maker credit, play the Daily Drop, and join 5-person Squads.',
+    bullets: ['Isolated iframes + non-cashout community karma coins', 'Shared 5-builder squad streaks, chat & weekly ship goals'],
   },
   {
     step: '05',
     icon: PenTool,
-    title: 'Yjs Whiteboard, Replay & VibeCraft',
+    title: 'Whiteboard, Replay & VibeCraft',
     tag: 'CRDT · SNAPSHOT ANCHORS',
     summary:
-      'Sketch fixes directly over app screenshots in real time with Yjs + tldraw, scrub chronological prompts via Replay, anchor comments to coordinates, and use curated prompt blueprints.',
-    bullets: ['Pin threaded feedback onto exact UI coordinates', 'Fork prompt histories & propose platform ideas on Roadmap'],
-    accent: 'text-emerald-300',
+      'Annotate app screenshots live with Yjs, scrub chronological prompt histories via Replay, anchor comments to coordinates, and use curated prompt blueprints.',
+    bullets: ['Coordinate-pinned feedback threads on UI snapshots', 'Fork prompt trails & propose new ideas on the Roadmap'],
   },
   {
     step: '06',
     icon: Handshake,
     title: 'Friends, Partners & Free Hackathon',
-    tag: '100% IP OWNERSHIP',
+    tag: '100% OWNERSHIP KEPT',
     summary:
-      'Add builders as accepted friends before DMing, match co-builders with "Looking for a Partner" tags, save ideas on mobile, and compete in weekly themed hackathons.',
-    bullets: ['Notifications come strictly from real human actions', 'Judged on Usefulness, Execution & Originality — keep 100% IP'],
-    accent: 'text-amber-300',
+      'Add builders as accepted friends before messaging, find co-builders with "Looking for a Partner" tags, save mobile ideas, and enter free weekly hackathons.',
+    bullets: ['Notifications triggered strictly by real human actions', 'Judged on Usefulness, Execution & Originality'],
   },
 ] as const;
 
@@ -251,68 +244,65 @@ export function LandingPage() {
   const secondaryShips = JUST_SHIPPED.slice(1);
 
   return (
-    <div className="min-h-screen bg-[#070907] text-[#f3efe4]">
-      {/* Sticky Minimal Header + Scroll Chapter Bar */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#070907]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <div className="min-h-screen w-full bg-[#060807] text-[#f3efe4]">
+      {/* FULL-WIDTH STICKY NAVBAR + SCROLL THREAD */}
+      <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-[#060807]/90 backdrop-blur-md">
+        <div className="flex h-14 w-full items-center justify-between px-6 sm:px-10 lg:px-14">
           <div className="flex items-center gap-2.5">
-            <span className="vibe-accent-grad flex h-7 w-7 items-center justify-center rounded-lg border border-[#141711]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#8ce619] text-[#0b0e09]">
               <Radio className="h-3.5 w-3.5" />
             </span>
-            <span className="font-display text-base font-extrabold tracking-tight text-[#f3efe4]">
+            <span className="font-display text-sm font-bold tracking-tight text-white">
               VibeRoom
             </span>
           </div>
 
-          <nav className="hidden items-center gap-6 text-xs font-medium text-[#9da694] md:flex">
-            <a href="#problem" className="transition hover:text-white">
-              Why VibeRoom
+          <nav className="hidden items-center gap-8 text-xs font-medium text-[#9da694] md:flex">
+            <a href="#thesis" className="transition hover:text-white">
+              Thesis
             </a>
-            <a href="#features" className="transition hover:text-[#8ce619]">
-              All Features
+            <a href="#features" className="transition hover:text-white">
+              Capabilities
             </a>
             <a href="#live-proof" className="transition hover:text-white">
-              Shipped &amp; Stuck
+              Launches &amp; Help
             </a>
-            <a href="#vibe-hour" className="transition hover:text-[#facc15]">
+            <a href="#vibe-hour" className="transition hover:text-white">
               Vibe Hour &amp; Hackathon
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setAuthModalOpen(true)}
-              className="rounded-lg px-3 py-1.5 text-xs font-medium text-[#cfd6c8] transition hover:text-white"
+              className="text-xs font-medium text-[#cfd6c8] transition hover:text-white"
             >
               Sign In
             </button>
             <button
               type="button"
               onClick={() => setAuthModalOpen(true)}
-              className="vibe-yellow-grad rounded-lg border border-[#141711] px-3.5 py-1.5 text-xs font-black transition hover:-translate-y-0.5"
+              className="rounded-lg bg-white px-3.5 py-1.5 text-xs font-bold text-[#090c08] transition hover:bg-[#8ce619]"
             >
-              Leave Light On
+              Join Free
             </button>
           </div>
         </div>
-        {/* Thin Scroll Progress Thread */}
-        <div className="h-[2px] w-full bg-white/[0.04]">
+        <div className="h-[1px] w-full bg-white/[0.04]">
           <div
-            className="h-full bg-gradient-to-r from-[#8ce619] via-[#facc15] to-[#8ce619] transition-all duration-75"
+            className="h-full bg-[#8ce619] transition-all duration-75"
             style={{ width: `${Math.round(scrollPct * 100)}%` }}
           />
         </div>
       </header>
 
-      {/* CHAPTER 1: LIT NIGHT STUDIO HERO */}
+      {/* 1. FULL-BLEED LIT STUDIO HERO */}
       <LitBuildingHero />
 
-      {/* CHAPTER 2: THE PROBLEM + CORE PROMISE & MODERN PLATFORMS */}
-      <section id="problem" className="border-b border-white/[0.08]">
-        {/* Full-bleed Changing Photo Banner */}
-        <div className="vibe-caution-strip w-full" />
-        <div className="relative overflow-hidden bg-[#0a0c09]">
+      {/* 2. FULL-BLEED CHANGING PHOTO THESIS STRIP + MODERN PLATFORMS */}
+      <section id="thesis" className="w-full border-b border-white/[0.08]">
+        <div className="relative overflow-hidden bg-[#080a08]">
           {BANNER_BACKGROUNDS.map((src, i) => (
             <img
               key={src}
@@ -320,7 +310,7 @@ export function LandingPage() {
               alt=""
               aria-hidden="true"
               className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-                bannerBgIdx === i ? 'opacity-50' : 'opacity-0'
+                bannerBgIdx === i ? 'opacity-40' : 'opacity-0'
               }`}
             />
           ))}
@@ -328,19 +318,19 @@ export function LandingPage() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'linear-gradient(90deg, rgba(7,9,7,0.88) 0%, rgba(7,9,7,0.58) 50%, rgba(7,9,7,0.88) 100%)',
+                'linear-gradient(90deg, rgba(6,8,7,0.92) 0%, rgba(6,8,7,0.62) 52%, rgba(6,8,7,0.92) 100%)',
             }}
           />
 
-          <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12">
+          <div className="relative z-10 grid w-full items-center gap-6 px-6 py-14 sm:px-10 lg:grid-cols-12 lg:px-14">
             <div className="lg:col-span-5 space-y-2">
-              <h2 className="font-display text-2xl font-black text-white sm:text-3xl leading-tight">
+              <h2 className="font-display text-2xl font-bold text-white sm:text-3xl leading-tight">
                 Test every AI app{' '}
                 <span className="font-editorial italic font-normal text-[#facc15]">before</span>{' '}
                 it gets ignored.
               </h2>
-              <p className="text-xs leading-relaxed text-[#d4dcd0]">
-                Post your live URL, pull up a stool at The Daily Vibe Bar, and swap honest human feedback within 24 hours.
+              <p className="text-xs leading-relaxed text-[#cfd6c8]">
+                Post your deployed link, enter The Daily Vibe Bar, and swap candid human feedback within 24 hours.
               </p>
             </div>
 
@@ -348,162 +338,149 @@ export function LandingPage() {
               <button
                 type="button"
                 onClick={() => setAuthModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full border-2 border-[#141711] bg-[#f3eedc] px-5 py-2.5 text-xs font-black text-[#141711] shadow-xl transition hover:bg-[#8ce619]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#f4f5f2] px-5 py-2.5 text-xs font-bold text-[#0b0e09] transition hover:bg-[#8ce619]"
               >
                 Enter Vibe Bar
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#141711] text-white">
-                  <ArrowRight className="h-3 w-3" />
-                </span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
 
-            <div className="lg:col-span-4 grid grid-cols-2 gap-x-6 gap-y-3 border-l border-white/15 pl-5 font-mono text-xs">
+            <div className="lg:col-span-4 grid grid-cols-2 gap-x-6 gap-y-3 border-l border-white/15 pl-6 font-mono text-xs">
               <div>
-                <div className="text-sm font-black text-[#facc15]">24h Target</div>
-                <div className="text-[11px] text-[#c6cebf]">Human feedback</div>
+                <div className="text-sm font-bold text-white">24h Target</div>
+                <div className="text-[11px] text-[#9da694]">Real human feedback</div>
               </div>
               <div>
-                <div className="text-sm font-black text-[#facc15]">1–2 PM ET</div>
-                <div className="text-[11px] text-[#c6cebf]">Daily Vibe Hour</div>
+                <div className="text-sm font-bold text-[#8ce619]">1–2 PM ET</div>
+                <div className="text-[11px] text-[#9da694]">Daily Vibe Hour</div>
               </div>
               <div>
-                <div className="text-sm font-black text-white">46+ Games</div>
-                <div className="text-[11px] text-[#c6cebf]">Playable inline</div>
+                <div className="text-sm font-bold text-white">46+ Games</div>
+                <div className="text-[11px] text-[#9da694]">Playable inline</div>
               </div>
               <div>
-                <div className="text-sm font-black text-[#8ce619]">Zero Bots</div>
-                <div className="text-[11px] text-[#c6cebf]">Give 2 first</div>
+                <div className="text-sm font-bold text-[#facc15]">Zero Bots</div>
+                <div className="text-[11px] text-[#9da694]">Give 2 reviews first</div>
               </div>
             </div>
           </div>
         </div>
-        <div className="vibe-caution-strip w-full" />
 
-        {/* Clean Editorial Built-With Platform Strip */}
-        <div className="bg-[#070907] px-4 py-8 sm:px-6 border-b border-white/[0.06]">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3 text-lg sm:text-xl font-black text-white">
-              <span className="font-editorial font-normal text-[#cfd6c8]">Built with</span>
-              <span
-                key={MODERN_PLATFORMS[activePlatIdx]!.name}
-                className={`animate-pop-in -rotate-1 rounded-md px-2.5 py-0.5 font-display text-base font-black ${MODERN_PLATFORMS[activePlatIdx]!.accent}`}
+        {/* Edge-to-Edge Platform Compatibility Bar */}
+        <div className="flex w-full flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] bg-[#060807] px-6 py-6 sm:px-10 lg:px-14">
+          <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-[#7c8773]">
+              Built anywhere:
+            </span>
+            <span key={MODERN_PLATFORMS[activePlatIdx]} className="animate-fade-up text-[#8ce619]">
+              {MODERN_PLATFORMS[activePlatIdx]}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] text-[#7c8773]">
+            {MODERN_PLATFORMS.map((plat, idx) => (
+              <button
+                key={plat}
+                type="button"
+                onClick={() => setActivePlatIdx(idx)}
+                className={`transition ${
+                  activePlatIdx === idx ? 'text-white font-semibold' : 'hover:text-[#cfd6c8]'
+                }`}
               >
-                {MODERN_PLATFORMS[activePlatIdx]!.name}
-              </span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#7c8773]">
-              {MODERN_PLATFORMS.map((plat, idx) => (
-                <button
-                  key={plat.name}
-                  type="button"
-                  onClick={() => setActivePlatIdx(idx)}
-                  className={`transition ${
-                    activePlatIdx === idx ? 'text-[#8ce619] font-bold' : 'hover:text-white'
-                  }`}
-                >
-                  {plat.name}
-                </button>
-              ))}
-            </div>
+                {plat}
+              </button>
+            ))}
           </div>
         </div>
-
-        {/* Full-Bleed Viral Meme Strip + Centered Cure */}
-        <ClayVibeStage progress={scrollPct} />
       </section>
 
-      {/* CHAPTER 3: ALL PLATFORM FEATURES — CLEARLY STRUCTURED ON ONE UNIFIED GRID */}
+      {/* 3. FULL-BLEED MEME REALITY STRIP */}
+      <ClayVibeStage progress={scrollPct} />
+
+      {/* 4. ALL PLATFORM FEATURES — FLUSH EDGE-TO-EDGE 3x2 HAIRLINE BENTO */}
       <RevealOnScroll>
-        <section id="features" className="vibe-kraft-board border-b border-white/[0.08] py-20 px-4 sm:px-6">
-          <div className="mx-auto max-w-6xl space-y-10">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="max-w-2xl space-y-2">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#8ce619]">
-                  <Layers className="h-3.5 w-3.5" />
-                  EVERYTHING INSIDE VIBEROOM
-                </span>
-                <h2 className="font-display text-3xl font-black text-white sm:text-4xl">
-                  Six rooms built to get your app{' '}
-                  <span className="font-editorial italic font-normal text-[#facc15]">real users</span>,
-                  not silence.
-                </h2>
+        <section id="features" className="w-full border-b border-white/[0.08] bg-[#070907]">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] px-6 py-12 sm:px-10 lg:px-14">
+            <div className="max-w-2xl space-y-2">
+              <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#8ce619]">
+                <Layers className="h-3.5 w-3.5" />
+                Platform Architecture
               </div>
-              <button
-                type="button"
-                onClick={() => setAuthModalOpen(true)}
-                className="vibe-accent-grad inline-flex items-center gap-1.5 rounded-xl border-2 border-[#141711] px-4 py-2 text-xs font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
-              >
-                Explore Inside Free <ArrowRight className="h-3.5 w-3.5" />
-              </button>
+              <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
+                Every tool you need to{' '}
+                <span className="font-editorial italic font-normal text-[#facc15]">ship &amp; validate</span>{' '}
+                together.
+              </h2>
             </div>
+            <button
+              type="button"
+              onClick={() => setAuthModalOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#8ce619] px-4 py-2 text-xs font-bold text-[#0b0e09] transition hover:bg-[#9ef02c]"
+            >
+              Open Full Club <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
 
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {ALL_PLATFORM_FEATURES.map((feat, idx) => {
-                const Icon = feat.icon;
-                const tilts = ['tilt-n05', 'tilt-p05', 'tilt-n05', 'tilt-p05', 'tilt-n05', 'tilt-p05'];
-                return (
-                  <article
-                    key={feat.step}
-                    className={`vibe-tilt-card ${tilts[idx]} vibe-zine-cut flex flex-col justify-between border border-white/15 bg-[#0e120d]/95 p-5 vibe-stamp-shadow hover:border-[#8ce619]/60`}
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between font-mono text-[10px]">
-                        <span className="rounded bg-white/10 px-2 py-0.5 font-bold text-[#9da694]">
-                          {feat.step} · {feat.tag}
-                        </span>
-                        <Icon className={`h-4 w-4 ${feat.accent}`} />
-                      </div>
-                      <h3 className="font-display text-lg font-black text-white">{feat.title}</h3>
-                      <p className="text-xs leading-relaxed text-[#b7c0b0]">{feat.summary}</p>
+          <div className="grid w-full md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-x divide-white/[0.08]">
+            {ALL_PLATFORM_FEATURES.map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <article
+                  key={feat.step}
+                  className="flex flex-col justify-between p-6 sm:p-8 lg:p-10 transition hover:bg-white/[0.02]"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[#7c8773]">
+                      <span>{feat.step} · {feat.tag}</span>
+                      <Icon className="h-4 w-4 text-[#8ce619]" />
                     </div>
+                    <h3 className="font-display text-lg font-bold text-white">{feat.title}</h3>
+                    <p className="text-xs leading-relaxed text-[#a1a79d]">{feat.summary}</p>
+                  </div>
 
-                    <ul className="mt-4 space-y-1.5 border-t border-white/10 pt-3 text-[11px] text-[#cfd6c8]">
-                      {feat.bullets.map((b) => (
-                        <li key={b} className="flex items-start gap-2">
-                          <span className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-current ${feat.accent}`} />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                );
-              })}
-            </div>
+                  <ul className="mt-6 space-y-1.5 border-t border-white/[0.06] pt-4 text-[11px] text-[#cfd6c8]">
+                    {feat.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2">
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#8ce619]" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
           </div>
         </section>
       </RevealOnScroll>
 
-      {/* CHAPTER 4: JUST SHIPPED + STUCK RIGHT NOW SIDE BY SIDE ON ONE ALIGNED GRID */}
+      {/* 5. LIVE LAUNCHES & REAL BLOCKERS — FLUSH EDGE-TO-EDGE 2-COLUMN SPLIT */}
       <RevealOnScroll>
-        <section id="live-proof" className="border-b border-white/[0.08] py-20 px-4 sm:px-6 bg-[#080b08]">
-          <div className="mx-auto max-w-6xl grid gap-10 lg:grid-cols-12 items-start">
-            {/* LEFT 7 COLS: JUST SHIPPED (Hover to Play) */}
-            <div className="lg:col-span-7 space-y-5">
+        <section id="live-proof" className="w-full border-b border-white/[0.08] bg-[#060807]">
+          <div className="grid w-full lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
+            {/* LEFT 7 COLS: JUST SHIPPED */}
+            <div className="lg:col-span-7 p-6 sm:p-10 lg:p-14 space-y-6">
               <div className="flex items-end justify-between gap-2">
                 <div>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#8ce619]">
-                    JUST SHIPPED
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#8ce619]">
+                    Just Shipped
                   </span>
-                  <h2 className="mt-1 font-display text-2xl font-black text-white sm:text-3xl">
-                    Hover any launch to{' '}
-                    <span className="font-editorial italic font-normal text-[#facc15]">preview</span>
+                  <h2 className="mt-1 font-display text-2xl font-bold text-white">
+                    Hover any launch to preview
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setAuthModalOpen(true)}
-                  className="font-mono text-[11px] text-[#9da694] hover:text-[#8ce619]"
+                  className="font-mono text-[11px] text-[#9da694] hover:text-white"
                 >
                   Post yours →
                 </button>
               </div>
 
-              {/* Large Hero Ship Card */}
               <article
                 onMouseEnter={() => setHoveredShipId(featuredShip.id)}
                 onMouseLeave={() => setHoveredShipId(null)}
-                className="group overflow-hidden rounded-2xl border border-white/15 bg-[#0e130d] transition hover:-translate-y-0.5 hover:border-[#facc15]/60"
+                className="group overflow-hidden rounded-xl border border-white/[0.1] bg-[#0a0d0a] transition hover:border-white/25"
               >
                 <div className="relative h-60 w-full overflow-hidden bg-black">
                   <img
@@ -513,8 +490,8 @@ export function LandingPage() {
                       hoveredShipId === featuredShip.id ? 'scale-105 brightness-110' : 'brightness-85'
                     }`}
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e130d] via-transparent to-transparent" />
-                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-lg bg-black/75 px-3 py-1.5 font-mono text-[10px] backdrop-blur-md">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0d0a] via-transparent to-transparent" />
+                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-lg border border-white/10 bg-black/75 px-3 py-1.5 font-mono text-[10px] backdrop-blur-md">
                     <span className="inline-flex items-center gap-1.5 text-[#8ce619]">
                       <Play className={`h-3 w-3 ${hoveredShipId === featuredShip.id ? 'fill-[#8ce619]' : ''}`} />
                       {hoveredShipId === featuredShip.id ? featuredShip.hoverStatus : 'Hover to preview'}
@@ -522,16 +499,15 @@ export function LandingPage() {
                     <span className="text-[#9da694]">{featuredShip.tool}</span>
                   </div>
                 </div>
-                <div className="p-4 space-y-1.5">
+                <div className="p-4 space-y-1">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-display text-lg font-black text-white">{featuredShip.name}</h3>
+                    <h3 className="font-display text-base font-bold text-white">{featuredShip.name}</h3>
                     <span className="font-mono text-[11px] text-[#8ce619]">@{featuredShip.maker}</span>
                   </div>
-                  <p className="text-xs text-[#b4beac]">{featuredShip.pitch}</p>
+                  <p className="text-xs text-[#a1a79d]">{featuredShip.pitch}</p>
                 </div>
               </article>
 
-              {/* 2 Compact Launches Underneath */}
               <div className="grid gap-4 sm:grid-cols-2">
                 {secondaryShips.map((item) => {
                   const isHover = hoveredShipId === item.id;
@@ -540,9 +516,9 @@ export function LandingPage() {
                       key={item.id}
                       onMouseEnter={() => setHoveredShipId(item.id)}
                       onMouseLeave={() => setHoveredShipId(null)}
-                      className="flex items-center gap-3 rounded-xl border border-white/12 bg-[#0e130d] p-3 transition hover:border-[#8ce619]/60"
+                      className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#0a0d0a] p-3 transition hover:border-white/25"
                     >
-                      <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-black">
+                      <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-md bg-black">
                         <img
                           src={item.previewImage}
                           alt={item.name}
@@ -552,13 +528,13 @@ export function LandingPage() {
                         />
                         {isHover && (
                           <span className="absolute inset-0 flex items-center justify-center bg-black/50">
-                            <Play className="h-4 w-4 fill-[#8ce619] text-[#8ce619]" />
+                            <Play className="h-3.5 w-3.5 fill-[#8ce619] text-[#8ce619]" />
                           </span>
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="font-mono text-[9px] text-[#8ce619]">@{item.maker}</div>
-                        <h3 className="truncate text-xs font-black text-white">{item.name}</h3>
+                        <h3 className="truncate text-xs font-bold text-white">{item.name}</h3>
                         <p className="line-clamp-1 text-[10px] text-[#9da694]">
                           {isHover ? item.hoverStatus : item.pitch}
                         </p>
@@ -567,7 +543,7 @@ export function LandingPage() {
                         href={item.url}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="p-1.5 text-zinc-500 hover:text-[#facc15]"
+                        className="p-1.5 text-zinc-500 hover:text-white"
                         aria-label={`Open ${item.name}`}
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -578,15 +554,15 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* RIGHT 5 COLS: STUCK RIGHT NOW (Visitors can help immediately) */}
-            <div className="lg:col-span-5 space-y-5">
+            {/* RIGHT 5 COLS: STUCK RIGHT NOW */}
+            <div className="lg:col-span-5 p-6 sm:p-10 lg:p-14 space-y-6 bg-[#070907]">
               <div>
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#ff866d]">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#ff866d]">
                   <Flame className="h-3 w-3" />
-                  STUCK RIGHT NOW · NO LOGIN NEEDED
+                  Stuck Right Now · No Login Needed
                 </span>
-                <h2 className="mt-1 font-display text-2xl font-black text-white sm:text-3xl">
-                  Drop a 1-line hint.
+                <h2 className="mt-1 font-display text-2xl font-bold text-white">
+                  Unblock a peer in one line
                 </h2>
               </div>
 
@@ -596,13 +572,13 @@ export function LandingPage() {
                   return (
                     <article
                       key={item.id}
-                      className="rounded-xl border border-white/15 bg-[#0e120d] p-4 space-y-3"
+                      className="rounded-xl border border-white/[0.09] bg-[#0b0e0b] p-4 space-y-3"
                     >
                       <div className="flex items-center justify-between font-mono text-[10px]">
                         <span className="text-[#8ce619]">
-                          @{item.handle} · <span className="text-zinc-500">{item.tool}</span>
+                          @{item.handle} · <span className="text-[#7c8773]">{item.tool}</span>
                         </span>
-                        <span className="text-[#facc15]">
+                        <span className="text-[#9da694]">
                           {item.helpedCount + userHints.length} hints
                         </span>
                       </div>
@@ -615,7 +591,7 @@ export function LandingPage() {
                             key={hint}
                             type="button"
                             onClick={() => submitQuickHint(item.id, hint)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-[#070907] px-2.5 py-1 text-[10px] text-[#cfd6c8] transition hover:border-[#8ce619] hover:text-[#8ce619]"
+                            className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#060807] px-2.5 py-1 text-[10px] text-[#cfd6c8] transition hover:border-[#8ce619]/60 hover:text-white"
                           >
                             <Lightbulb className="h-3 w-3 text-[#facc15] shrink-0" />
                             <span className="text-left">{hint}</span>
@@ -624,7 +600,7 @@ export function LandingPage() {
                       </div>
 
                       {userHints.length > 0 && (
-                        <div className="rounded-lg bg-[#8ce619]/10 px-2.5 py-1.5 text-[11px] text-[#d9f99d]">
+                        <div className="rounded-md bg-[#8ce619]/10 px-2.5 py-1.5 text-[11px] text-[#d9f99d]">
                           Sent to @{item.handle}: {userHints[userHints.length - 1]}
                         </div>
                       )}
@@ -640,12 +616,12 @@ export function LandingPage() {
                           value={hintDrafts[item.id] ?? ''}
                           onChange={(e) => setHintDrafts((p) => ({ ...p, [item.id]: e.target.value }))}
                           placeholder={`Hint for @${item.handle}...`}
-                          className="flex-1 rounded-lg border border-white/10 bg-[#070907] px-2.5 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-[#8ce619] focus:outline-none"
+                          className="flex-1 rounded-lg border border-white/10 bg-[#060807] px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:border-[#8ce619] focus:outline-none"
                         />
                         <button
                           type="submit"
                           aria-label={`Send hint to ${item.handle}`}
-                          className="inline-flex items-center justify-center rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-[#8ce619] hover:text-[#141711]"
+                          className="inline-flex items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#8ce619] hover:text-[#0b0e09]"
                         >
                           <Send className="h-3 w-3" />
                         </button>
@@ -659,58 +635,60 @@ export function LandingPage() {
         </section>
       </RevealOnScroll>
 
-      {/* CHAPTER 5: TONIGHT'S VIBE HOUR + WEEKLY HACKATHON + RULES (UNIFIED 2-COL GRID) */}
+      {/* 6. FULL-BLEED VIBE HOUR & WEEKLY HACKATHON SPLIT */}
       <RevealOnScroll>
-        <section id="vibe-hour" className="vibe-cork-surface py-20 px-4 sm:px-6 space-y-10">
-          <div className="mx-auto max-w-6xl grid gap-6 lg:grid-cols-12 items-stretch">
-            {/* TONIGHT'S VIBE HOUR (6 cols) */}
-            <div className="lg:col-span-6 vibe-paper-note vibe-tape-strip vibe-zine-cut p-6 sm:p-7 flex flex-col justify-between gap-5">
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase">
-                  <span className="inline-flex items-center gap-1 rounded bg-[#141711] px-2.5 py-0.5 text-[#8ce619]">
-                    <Clock className="h-3 w-3" />
-                    TONIGHT&apos;S VIBE HOUR · {barSchedule.localStartFormatted} – {barSchedule.localEndFormatted}
+        <section id="vibe-hour" className="w-full border-b border-white/[0.08] bg-[#080b08]">
+          <div className="grid w-full lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
+            {/* LEFT: TONIGHT'S VIBE HOUR */}
+            <div className="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-between gap-6">
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1.5 text-[#8ce619]">
+                    <Clock className="h-3.5 w-3.5" />
+                    Tonight&apos;s Vibe Hour · {barSchedule.localStartFormatted} – {barSchedule.localEndFormatted}
                   </span>
-                  <span className="rounded bg-[#facc15] px-2 py-0.5 text-[#141711]">
-                    {barSchedule.isOpenNow ? `OPEN · ${barSchedule.countdownText}` : `IN ${barSchedule.countdownText}`}
+                  <span className="text-[#facc15]">
+                    {barSchedule.isOpenNow ? `Open · ${barSchedule.countdownText}` : `Starts in ${barSchedule.countdownText}`}
                   </span>
                 </div>
-                <h2 className="font-display text-2xl font-black text-[#141711]">
-                  One daily hour so nobody launches alone.
+                <h2 className="font-display text-2xl font-bold text-white">
+                  One daily hour so nobody ships alone.
                 </h2>
-                <p className="text-xs leading-relaxed text-neutral-800">
-                  1:00–2:00 PM US Eastern ({barSchedule.localZoneName}). 5m check-in, two 20m screen-share tables, and 15m friend wrap-up.
+                <p className="text-xs leading-relaxed text-[#a1a79d]">
+                  1:00–2:00 PM US Eastern ({barSchedule.localZoneName}). 5m check-in, two 20m screen-share tables, and 15m wrap-up.
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#141711]/15 pt-4">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
+                <div className="flex items-center gap-2.5">
                   <div className="flex -space-x-2">
                     {COMING_BUILDERS.map((b) => (
                       <span
                         key={b.handle}
                         title={`@${b.handle} bringing ${b.note}`}
-                        className={`inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#141711] font-mono text-[9px] font-black ${b.color}`}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#080b08] bg-white/15 font-mono text-[10px] font-bold text-white"
                       >
                         {b.handle[0]?.toUpperCase()}
                       </span>
                     ))}
                     {imComing && (
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#141711] bg-white font-mono text-[9px] font-black text-[#141711]">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#080b08] bg-[#8ce619] font-mono text-[9px] font-bold text-[#0b0e09]">
                         YOU
                       </span>
                     )}
                   </div>
-                  <span className="font-mono text-[10px] font-bold text-neutral-700">
-                    {COMING_BUILDERS.length + (imComing ? 1 : 0)} coming
+                  <span className="font-mono text-[11px] text-[#9da694]">
+                    {COMING_BUILDERS.length + (imComing ? 1 : 0)} coming tonight
                   </span>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setImComing((c) => !c)}
-                  className={`rounded-xl border-2 border-[#141711] px-4 py-2 text-xs font-black transition ${
-                    imComing ? 'bg-[#8ce619] text-[#141711]' : 'bg-white text-[#141711] hover:bg-[#facc15]'
+                  className={`rounded-lg px-4 py-2 text-xs font-bold transition ${
+                    imComing
+                      ? 'bg-[#8ce619] text-[#0b0e09]'
+                      : 'border border-white/15 bg-white/[0.06] text-white hover:bg-white hover:text-[#0b0e09]'
                   }`}
                 >
                   {imComing ? '✓ On Tonight’s List' : '+ Say I’m Coming'}
@@ -718,49 +696,32 @@ export function LandingPage() {
               </div>
             </div>
 
-            {/* THIS WEEK'S HACKATHON (6 cols) */}
-            <div className="lg:col-span-6 rounded-2xl border-2 border-white/15 bg-[#10140f] p-6 sm:p-7 flex flex-col justify-between gap-5 vibe-stamp-shadow">
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-black uppercase">
-                  <span className="inline-flex items-center gap-1.5 rounded bg-[#facc15] px-2.5 py-0.5 text-[#141711]">
-                    <Trophy className="h-3 w-3" />
-                    THIS WEEK&apos;S FREE HACKATHON
+            {/* RIGHT: THIS WEEK'S HACKATHON */}
+            <div className="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-between gap-6">
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1.5 text-[#facc15]">
+                    <Trophy className="h-3.5 w-3.5" />
+                    This Week&apos;s Hackathon
                   </span>
-                  <span className="text-[#8ce619]">DEADLINE: SUN 11:59 PM ET</span>
+                  <span className="text-[#8ce619]">Deadline: Sun 11:59 PM ET</span>
                 </div>
-                <h2 className="font-display text-2xl font-black text-white">
+                <h2 className="font-display text-2xl font-bold text-white">
                   &ldquo;30-Second Micro-Utilities&rdquo;
                 </h2>
-                <p className="text-xs leading-relaxed text-[#b7c0b0]">
-                  Build any tiny tool someone gets in 30 seconds. Judged live by members on Usefulness, Execution &amp; Originality.
+                <p className="text-xs leading-relaxed text-[#a1a79d]">
+                  Build any focused web tool someone understands in 30 seconds. Judged live by builders on Usefulness, Execution &amp; Originality.
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 rounded-xl border border-white/10 bg-[#080b08] p-3 font-mono text-[10px]">
-                <div>
-                  <div className="text-[#facc15] font-bold">REWARD</div>
-                  <div className="mt-0.5 text-white">#1 Spotlight + 200 Karma</div>
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
+                <div className="font-mono text-[11px] text-[#cfd6c8]">
+                  Reward: <span className="text-white font-semibold">#1 Spotlight + 200 Karma</span> · Keep 100% IP
                 </div>
-                <div>
-                  <div className="text-[#8ce619] font-bold">ENTRY</div>
-                  <div className="mt-0.5 text-white">Free · 18+ Builders</div>
-                </div>
-                <div>
-                  <div className="text-sky-300 font-bold">OWNERSHIP</div>
-                  <div className="mt-0.5 text-white">Keep 100% of IP</div>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#9da694]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#8ce619]" />
-                  <Terminal className="h-3.5 w-3.5 text-[#facc15]" />
-                  Sandboxed · Give 2 reviews first
-                </span>
                 <button
                   type="button"
                   onClick={() => setAuthModalOpen(true)}
-                  className="vibe-accent-grad inline-flex items-center gap-1.5 rounded-xl border-2 border-[#141711] px-4 py-2 text-xs font-black transition hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-bold text-[#0b0e09] transition hover:bg-[#8ce619]"
                 >
                   <Users className="h-3.5 w-3.5" />
                   Enter Theme
@@ -769,19 +730,28 @@ export function LandingPage() {
             </div>
           </div>
 
-          {/* Grounded 3-Column Trust & Rules Summary */}
-          <div className="mx-auto max-w-6xl grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-3 text-xs text-[#9da694]">
-            <div>
-              <strong className="font-mono text-[11px] text-white">FREE FOR BUILDERS</strong>
-              <p className="mt-1">Join the club, enter weekly hackathons, and list apps in The Vibe Bar for free.</p>
+          {/* Grounded Full-Bleed Trust Strip */}
+          <div className="grid w-full border-t border-white/[0.08] px-6 py-8 sm:grid-cols-3 sm:px-10 lg:px-14 gap-6 text-xs text-[#9da694]">
+            <div className="flex items-start gap-2.5">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#8ce619]" />
+              <div>
+                <div className="font-semibold text-white">Free for Builders</div>
+                <p className="mt-0.5">Join, list live apps, and enter weekly hackathons at zero cost.</p>
+              </div>
             </div>
-            <div>
-              <strong className="font-mono text-[11px] text-white">SANDBOXED &amp; SCRUBBED</strong>
-              <p className="mt-1">Non-cashout coins only, isolated game iframes, and automatic secret/API-key scrubbing.</p>
+            <div className="flex items-start gap-2.5">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#8ce619]" />
+              <div>
+                <div className="font-semibold text-white">Sandboxed &amp; Secret-Scrubbed</div>
+                <p className="mt-0.5">Isolated game embeds, non-cashout coins, and automatic secret redaction.</p>
+              </div>
             </div>
-            <div>
-              <strong className="font-mono text-[11px] text-white">18+ HUMANS &amp; SAFE DMS</strong>
-              <p className="mt-1">Only accepted friends can message directly, with block &amp; report controls everywhere.</p>
+            <div className="flex items-start gap-2.5">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#8ce619]" />
+              <div>
+                <div className="font-semibold text-white">18+ Humans &amp; Accepted-Friends DMs</div>
+                <p className="mt-0.5">Only accepted friends can message directly, with report and block controls.</p>
+              </div>
             </div>
           </div>
         </section>

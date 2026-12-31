@@ -25,31 +25,15 @@
 
   body {
     position: relative;
-    background-color: #0b0d0a;
-    /* Textured workshop surface: subtle weave + warm workshop spotlights */
-    background-image:
-      radial-gradient(ellipse 70% 45% at 18% 0%, rgba(140, 230, 25, 0.09), transparent 65%),
-      radial-gradient(ellipse 55% 40% at 88% 12%, rgba(250, 204, 21, 0.07), transparent 62%),
-      radial-gradient(circle, rgba(243, 238, 220, 0.05) 1px, transparent 1px);
-    background-size: auto, auto, 22px 22px;
+    background-color: #060807;
     color: var(--vibe-text);
-    font-family: "Bahnschrift", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  }
-
-  /* Tactile analog film/paper grain overlay across the whole app */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.045;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    font-family: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
   .font-display {
-    font-family: "Bahnschrift", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
-    letter-spacing: -0.025em;
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    letter-spacing: -0.03em;
   }
 
   code, pre, kbd, .font-mono {
@@ -231,138 +215,77 @@
   animation: beamSlide 3.2s linear infinite;
 }
 
-/* Tactile Zine / Workshop Textures (Anti-AI-Slop) */
+/* Clean Production Surface Utilities (Zero Whiteboard / Sticky-Note Artifacts) */
 .vibe-paper-note {
-  background-color: #f3eedc;
-  color: #141711;
-  background-image:
-    linear-gradient(to bottom, rgba(20, 23, 17, 0.05) 1px, transparent 1px),
-    radial-gradient(rgba(20, 23, 17, 0.06) 1px, transparent 1px);
-  background-size: 100% 24px, 12px 12px;
-  border: 2px solid #141711;
-  box-shadow: 5px 5px 0px #8ce619;
+  background-color: #f4f5f2;
+  color: #111411;
+  border: 1px solid rgba(17, 20, 17, 0.14);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
 }
 
 .vibe-kraft-board {
-  background-color: #141712;
-  background-image:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(140, 230, 25, 0.02) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(250, 204, 21, 0.02) 25%, #141712 25%);
-  background-size: 16px 16px;
+  background-color: #080a08;
 }
 
 .vibe-cork-surface {
-  background-color: #171813;
-  background-image:
-    radial-gradient(rgba(250, 204, 21, 0.14) 1px, transparent 1px),
-    radial-gradient(rgba(140, 230, 25, 0.1) 1px, transparent 1px);
-  background-position: 0 0, 10px 10px;
-  background-size: 20px 20px;
+  background-color: #060807;
 }
 
 .vibe-tape-strip {
   position: relative;
 }
-.vibe-tape-strip::before {
-  content: "";
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-2deg);
-  width: 78px;
-  height: 18px;
-  background: rgba(250, 204, 21, 0.72);
-  border-left: 2px dashed rgba(20, 23, 17, 0.25);
-  border-right: 2px dashed rgba(20, 23, 17, 0.25);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
-}
 
 .vibe-crt-scanlines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.03) 0px,
-    rgba(255, 255, 255, 0.03) 1px,
-    transparent 1px,
-    transparent 3px
-  );
+  display: none;
 }
 
 .vibe-stamp-shadow {
-  box-shadow: 4px 4px 0px #000000;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
 }
 
 .vibe-stamp-lime {
-  box-shadow: 4px 4px 0px #8ce619;
+  box-shadow: 0 10px 28px rgba(140, 230, 25, 0.14);
 }
 
 .vibe-stamp-yellow {
-  box-shadow: 4px 4px 0px #facc15;
+  box-shadow: 0 10px 28px rgba(250, 204, 21, 0.14);
 }
 
 .vibe-stamp-coral {
-  box-shadow: 4px 4px 0px #ff6242;
+  box-shadow: 0 10px 28px rgba(255, 98, 66, 0.14);
 }
 
 .vibe-stamp-paper {
-  box-shadow: 4px 4px 0px #f3eedc;
+  box-shadow: 0 10px 28px rgba(243, 238, 220, 0.12);
 }
 
-/* Human-made subtle tilts & zine index-card imperfections */
 .vibe-tilt-card {
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms ease,
-    border-color 220ms ease;
-  will-change: transform;
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
 }
 
-.tilt-n1 {
-  transform: rotate(-0.9deg);
-}
-.tilt-p1 {
-  transform: rotate(0.8deg);
-}
-.tilt-n2 {
-  transform: rotate(-1.45deg);
-}
-.tilt-p2 {
-  transform: rotate(1.25deg);
-}
-.tilt-n05 {
-  transform: rotate(-0.42deg);
-}
+.tilt-n1,
+.tilt-p1,
+.tilt-n2,
+.tilt-p2,
+.tilt-n05,
 .tilt-p05 {
-  transform: rotate(0.45deg);
+  transform: none;
 }
 
 .vibe-tilt-card:hover {
-  transform: rotate(0deg) translateY(-3px);
+  transform: translateY(-2px);
 }
 
-.vibe-zine-cut {
-  border-radius: 16px 4px 18px 6px;
-}
-
+.vibe-zine-cut,
 .vibe-zine-cut-alt {
-  border-radius: 6px 18px 4px 16px;
+  border-radius: 12px;
 }
 
 .vibe-pin-dot {
   position: relative;
-}
-.vibe-pin-dot::after {
-  content: "";
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  width: 9px;
-  height: 9px;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 35% 35%, #fef08a 0%, #eab308 65%, #713f12 100%);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
-  pointer-events: none;
 }
 
 @keyframes marqueeLeft {
@@ -432,15 +355,6 @@
   }
   50% {
     opacity: 1;
-  }
-}
-
-@keyframes heroProgressFill {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 100%;
   }
 }
 

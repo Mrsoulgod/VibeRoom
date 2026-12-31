@@ -6,155 +6,107 @@ export function Footer() {
   const { setAuthModalOpen } = useAuth();
 
   return (
-    <footer className="border-t border-white/10 bg-[#050705] text-xs text-[#9da694]">
-      {/* DIMMED WINDOWS SKYLINE BAND -> "LEAVE YOUR LIGHT ON" (OPEN CANVAS, NO OUTER BOX) */}
-      <div className="border-b border-white/10 bg-gradient-to-b from-[#080a07] to-[#050604] px-4 py-14 sm:px-6">
-        <div className="mx-auto max-w-5xl flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="space-y-3">
-            {/* Row of mostly dimmed windows + 1 warm lit beacon */}
-            <div className="flex items-center gap-2">
-              {[false, false, true, false, false, false, false].map((lit, i) => (
-                <span
-                  key={i}
-                  className={`h-6 w-5 rounded-sm border transition ${
-                    lit
-                      ? 'border-amber-300/80 bg-gradient-to-b from-amber-300/45 to-amber-500/20 shadow-[0_0_16px_rgba(250,204,21,0.45)] animate-window-glow'
-                      : 'border-white/5 bg-[#0e110d] opacity-40'
-                  }`}
-                />
-              ))}
-              <span className="ml-2 font-mono text-[10px] text-[#7c8773]">
-                Most lights are down for the night
-              </span>
-            </div>
-
-            <h2 className="font-display text-2xl font-black text-[#f3efe4] sm:text-3xl">
-              Leave your{' '}
-              <span className="font-editorial italic font-normal text-[#facc15]">light</span> on.
-            </h2>
-            <p className="max-w-md text-xs text-[#9da694]">
-              Drop what you&apos;re making, wake up to real human feedback, and join tonight&apos;s Vibe Hour when the bell rings.
-            </p>
+    <footer className="w-full bg-[#050605] text-xs text-[#9da694]">
+      {/* FULL-BLEED DIMMED HORIZON CTA */}
+      <div className="flex w-full flex-col gap-6 border-b border-white/[0.08] px-6 py-12 sm:px-10 md:flex-row md:items-center md:justify-between lg:px-14">
+        <div className="space-y-3">
+          <div className="flex items-center gap-1.5">
+            {[false, false, true, false, false, false, false].map((lit, i) => (
+              <span
+                key={i}
+                className={`h-5 w-4 rounded-sm border ${
+                  lit
+                    ? 'border-amber-300/75 bg-amber-300/25 shadow-[0_0_12px_rgba(250,204,21,0.35)]'
+                    : 'border-white/[0.06] bg-[#0a0c0a] opacity-40'
+                }`}
+              />
+            ))}
+            <span className="ml-2 font-mono text-[10px] text-[#7c8773]">
+              Building late?
+            </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setAuthModalOpen(true)}
-            className="vibe-accent-grad inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border-2 border-[#141711] px-6 py-3.5 text-sm font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
-          >
-            Leave your light on
-            <ArrowRight className="h-4 w-4" />
-          </button>
+          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+            Leave your{' '}
+            <span className="font-editorial italic font-normal text-[#facc15]">light</span> on.
+          </h2>
+          <p className="max-w-md text-xs text-[#9da694]">
+            Post what you&apos;re making, wake up to real human feedback, and pull up to tonight&apos;s Vibe Hour.
+          </p>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setAuthModalOpen(true)}
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#8ce619] px-6 py-3 text-xs font-bold text-[#0b0e09] transition hover:bg-[#9ef02c]"
+        >
+          Leave your light on
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      {/* FULL-BLEED FOOTER DIRECTORY */}
+      <div className="w-full px-6 py-12 sm:px-10 lg:px-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Brand Column */}
-          <div className="space-y-4">
-            <Link to="/" className="flex items-center gap-2.5">
-              <span className="vibe-accent-grad flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#141711] vibe-stamp-shadow">
-                <Radio className="h-4 w-4" />
+          <div className="space-y-3">
+            <Link to="/" className="flex items-center gap-2">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#8ce619] text-[#0b0e09]">
+                <Radio className="h-3.5 w-3.5" />
               </span>
-              <span className="font-display text-base font-extrabold tracking-tight text-white">
-                VibeRoom
-              </span>
+              <span className="font-display text-sm font-bold text-white">VibeRoom</span>
             </Link>
             <p className="leading-relaxed">
-              By Gaurav Umesh Baghel &amp; builders worldwide. Showcase any AI-built app, get honest feedback in The Daily Vibe Bar, and build alongside real humans.
+              By Gaurav Umesh Baghel &amp; builders worldwide. Publish AI-built apps, swap live human feedback, and find collaborators.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#8ce619]/30 bg-[#141712] px-3 py-1 font-mono text-[10px] text-[#8ce619]">
-              <span className="animate-soft-pulse h-2 w-2 rounded-full bg-[#8ce619]" />
-              Free for Builders · 18+ Only
-            </div>
           </div>
 
-          {/* Club Spaces */}
-          <div className="space-y-3">
-            <h3 className="font-mono text-[11px] font-bold uppercase tracking-wider text-white">
-              Inside VibeRoom
+          <div className="space-y-2.5">
+            <h3 className="font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+              Sections
             </h3>
-            <ul className="space-y-2.5">
-              <li>
-                <a href="/#scrolly-features" className="hover:text-[#8ce619]">
-                  System Blueprint &amp; Features
-                </a>
-              </li>
-              <li>
-                <a href="/#vibe-hour" className="hover:text-[#8ce619]">
-                  Tonight&apos;s Vibe Hour (1–2 PM ET)
-                </a>
-              </li>
-              <li>
-                <a href="/#just-shipped" className="hover:text-[#8ce619]">
-                  Just Shipped Launches
-                </a>
-              </li>
-              <li>
-                <a href="/#hackathon" className="hover:text-[#8ce619]">
-                  Weekly Free Hackathon
-                </a>
-              </li>
+            <ul className="space-y-2">
+              <li><a href="/#thesis" className="hover:text-white">Thesis &amp; Platforms</a></li>
+              <li><a href="/#features" className="hover:text-white">All Capabilities</a></li>
+              <li><a href="/#live-proof" className="hover:text-white">Launches &amp; Blockers</a></li>
+              <li><a href="/#vibe-hour" className="hover:text-white">Vibe Hour &amp; Hackathon</a></li>
             </ul>
           </div>
 
-          {/* Safety, Rules & Policies */}
-          <div className="space-y-3">
-            <h3 className="font-mono text-[11px] font-bold uppercase tracking-wider text-white">
-              Safety &amp; Rules
+          <div className="space-y-2.5">
+            <h3 className="font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+              Safety &amp; Legal
             </h3>
-            <ul className="space-y-2.5">
-              <li>
-                <Link to="/terms" className="hover:text-[#8ce619]">
-                  Terms, 18+ Eligibility &amp; Ownership
-                </Link>
-              </li>
-              <li>
-                <Link to="/privacy" className="hover:text-[#8ce619]">
-                  Privacy Policy &amp; P2P Video
-                </Link>
-              </li>
-              <li>
-                <Link to="/cookies" className="hover:text-[#8ce619]">
-                  Cookie Policy
-                </Link>
-              </li>
-              <li>
-                <Link to="/acceptable-use" className="hover:text-[#8ce619]">
-                  Acceptable Use, Block &amp; Report
-                </Link>
-              </li>
-              <li>
-                <Link to="/security-policy" className="hover:text-[#8ce619]">
-                  Security, Coins &amp; App Sandboxing
-                </Link>
-              </li>
+            <ul className="space-y-2">
+              <li><Link to="/terms" className="hover:text-white">Terms, 18+ &amp; Ownership</Link></li>
+              <li><Link to="/privacy" className="hover:text-white">Privacy &amp; P2P Video</Link></li>
+              <li><Link to="/cookies" className="hover:text-white">Cookie Policy</Link></li>
+              <li><Link to="/acceptable-use" className="hover:text-white">Acceptable Use &amp; Reporting</Link></li>
+              <li><Link to="/security-policy" className="hover:text-white">Security &amp; Sandboxing</Link></li>
             </ul>
           </div>
 
-          {/* Access Column */}
-          <div className="space-y-3">
-            <h3 className="font-mono text-[11px] font-bold uppercase tracking-wider text-white">
-              Enter Club
+          <div className="space-y-2.5">
+            <h3 className="font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+              Access
             </h3>
             <p className="leading-relaxed">
-              Give 2 honest app reviews to unlock your own spotlight drop. Zero bots, zero fake stats.
+              Give 2 honest app reviews to unlock your own spotlight drop. Zero bots, zero fake stars.
             </p>
             <button
               type="button"
               onClick={() => setAuthModalOpen(true)}
-              className="vibe-yellow-grad inline-flex items-center gap-1.5 rounded-lg border-2 border-[#141711] px-4 py-2 text-xs font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
+              className="rounded-lg border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-semibold text-white transition hover:bg-white hover:text-[#0b0e09]"
             >
               Sign In / Create Profile
             </button>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[11px] text-[#7c8773]">
-          <span>© 2026 VibeRoom · Live App Collaboration Network</span>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6 font-mono text-[10px] text-[#7c8773]">
+          <span>© 2026 VibeRoom · Live Builder Collaboration</span>
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-[#8ce619]" />
-            Non-Cashout Coins · Sandboxed App Previews · Accepted-Friends DM Only
+            Non-Cashout Coins · Sandboxed Previews · Accepted-Friends DM Only
           </span>
         </div>
       </div>
