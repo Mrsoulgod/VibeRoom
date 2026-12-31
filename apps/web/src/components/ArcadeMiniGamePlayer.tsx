@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Heart, Play, ShieldCheck, Volume2, VolumeX } from 'lucide-react';
+import { ExternalLink, Heart, Play, Volume2, VolumeX } from 'lucide-react';
 import type { ArcadeEngineKind } from '../lib/demoData.js';
 
 interface ArcadeMiniGamePlayerProps {
@@ -8,8 +8,11 @@ interface ArcadeMiniGamePlayerProps {
   tagline?: string;
   howToPlay?: string;
   embedUrl?: string | null;
+  playableShUrl?: string | null;
+  thumbnailUrl?: string | null;
   externalLaunchOnly?: boolean;
   genreBadge?: string;
+  releaseYear?: string;
   onFinishScore: (score: number) => void;
 }
 
@@ -51,11 +54,21 @@ export function ArcadeGamePoster({
   engine,
   title,
   genreBadge,
+  thumbnailUrl,
+  releaseYear,
 }: {
   engine: ArcadeEngineKind;
   title: string;
   genreBadge?: string;
+  thumbnailUrl?: string | null;
+  releaseYear?: string;
 }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [thumbnailUrl]);
+
   const palettes: Record<ArcadeEngineKind, { bg: string; a: string; b: string; badge: string }> = {
     bug_whack: { bg: '#221410', a: '#ff6242', b: '#facc15', badge: 'FIGHTER' },
     token_dodge: { bg: '#121c24', a: '#38bdf8', b: '#facc15', badge: 'DODGE' },
@@ -73,26 +86,42 @@ export function ArcadeGamePoster({
 
   return (
     <div
-      className="relative h-28 w-full overflow-hidden rounded-lg border-2 border-[#141711]"
+      className="relative h-32 w-full overflow-hidden rounded-lg border-2 border-[#141711]"
       style={{ background: `linear-gradient(135deg, ${pal.bg}, #090b08)` }}
     >
-      <div className="vibe-crt-scanlines absolute inset-0" />
-      <svg viewBox="0 0 320 112" className="h-full w-full" aria-hidden="true">
-        <circle cx="268" cy="24" r="38" fill={pal.a} fillOpacity="0.16" />
-        <circle cx="52" cy="96" r="30" fill={pal.b} fillOpacity="0.18" />
-        <path d="M0 90 Q80 65 160 85 T320 75 L320 112 L0 112 Z" fill={pal.a} fillOpacity="0.15" />
-        <rect x="18" y="18" width="88" height="22" rx="5" fill={pal.a} />
-        <text x="62" y="33" textAnchor="middle" fontSize="10" fontWeight="900" fontFamily="monospace" fill="#141711">
-          {label.slice(0, 12)}
-        </text>
-        <text x="18" y="74" fontSize="15" fontWeight="900" fill="#ffffff" fontFamily="sans-serif">
-          {title.slice(0, 26)}
-        </text>
-        <rect x="255" y="42" width="44" height="24" rx="7" fill="#141711" stroke={pal.b} strokeWidth="2" />
-        <circle cx="267" cy="54" r="4" fill={pal.a} />
-        <circle cx="286" cy="51" r="2.5" fill={pal.b} />
-        <circle cx="286" cy="58" r="2.5" fill="#fff" />
-      </svg>
+      {thumbnailUrl && !imgFailed ? (
+        <>
+          <img
+            src={thumbnailUrl}
+            alt={title}
+            loading="lazy"
+            onError={() => setImgFailed(true)}
+            className="h-full w-full object-cover"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+        </>
+      ) : (
+        <svg viewBox="0 0 320 112" className="h-full w-full" aria-hidden="true">
+          <circle cx="268" cy="24" r="38" fill={pal.a} fillOpacity="0.16" />
+          <circle cx="52" cy="96" r="30" fill={pal.b} fillOpacity="0.18" />
+          <path d="M0 90 Q80 65 160 85 T320 75 L320 112 L0 112 Z" fill={pal.a} fillOpacity="0.15" />
+          <text x="18" y="76" fontSize="15" fontWeight="900" fill="#ffffff" fontFamily="sans-serif">
+            {title.slice(0, 26)}
+          </text>
+        </svg>
+      )}
+      <div className="vibe-crt-scanlines pointer-events-none absolute inset-0" />
+      <span
+        className="absolute left-2 top-2 -rotate-2 rounded border border-[#141711] px-2 py-0.5 font-mono text-[9px] font-black text-[#141711] shadow"
+        style={{ backgroundColor: pal.a }}
+      >
+        {label.slice(0, 14)}
+      </span>
+      {releaseYear && (
+        <span className="absolute right-2 top-2 rotate-2 rounded border border-white/20 bg-black/80 px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#f3eedc]">
+          &apos;{releaseYear.slice(-2)}
+        </span>
+      )}
     </div>
   );
 }
@@ -116,6 +145,8 @@ export function ArcadeMiniGamePlayer({
   tagline,
   howToPlay,
   embedUrl,
+  playableShUrl,
+  thumbnailUrl,
   externalLaunchOnly,
   onFinishScore,
 }: ArcadeMiniGamePlayerProps) {
@@ -126,6 +157,7 @@ export function ArcadeMiniGamePlayer({
   const [phase, setPhase] = useState<'briefing' | 'playing' | 'gameover'>('briefing');
   const [soundOn, setSoundOn] = useState(true);
   const [runSeed, setRunSeed] = useState(0);
+  const [viewportMode, setViewportMode] = useState<'direct' | 'playable'>('direct');
 
   const soundRef = useRef(soundOn);
   soundRef.current = soundOn;
@@ -193,7 +225,7 @@ export function ArcadeMiniGamePlayer({
     });
   }
 
-  // Return to Briefing whenever user picks a different game!
+  // Return to Briefing & default live view whenever user picks a different game!
   useEffect(() => {
     scoreRef.current = 0;
     livesRef.current = 3;
@@ -201,10 +233,11 @@ export function ArcadeMiniGamePlayer({
     setLives(3);
     setTimeLeft(engine === 'vibe_trivia' ? 60 : 35);
     setPhase('briefing');
+    setViewportMode('direct');
     if (engine === 'vibe_trivia') {
       setBoard2048(spawn2048Tile(spawn2048Tile([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])));
     }
-  }, [engine, title, embedUrl]);
+  }, [engine, title, embedUrl, playableShUrl]);
 
   const startPlay = () => {
     scoreRef.current = 0;
@@ -737,90 +770,131 @@ export function ArcadeMiniGamePlayer({
           </div>
         </div>
 
-        {/* Real Live Browser Game (Launch Console OR Direct Sandboxed Iframe) */}
+        {/* Real Live Browser Game (In-App Game Viewport OR playable.sh Interface OR Launch Card) */}
         {embedUrl ? (
-          externalLaunchOnly ? (
-            <div className="vibe-paper-note flex min-h-[360px] flex-col justify-between rounded-xl p-6 text-[#141711] space-y-5">
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-black uppercase">
-                  <span className="rounded bg-[#ff6242] px-2.5 py-0.5 text-white">
-                    LIVE MULTIPLAYER WEB GAME
-                  </span>
-                  <span className="rounded bg-[#141711] px-2.5 py-0.5 text-[#8ce619]">
-                    {new URL(embedUrl).hostname}
-                  </span>
-                </div>
-                <h3 className="font-display text-2xl font-black text-[#141711]">{title}</h3>
-                {tagline && <p className="text-xs leading-relaxed text-neutral-800">{tagline}</p>}
-                <div className="rounded-xl border-2 border-[#141711] bg-white p-3.5 text-xs space-y-1">
-                  <div className="font-mono text-[10px] font-black uppercase text-[#ff6242]">
-                    Why this opens in a dedicated tab
-                  </div>
-                  <p className="text-neutral-800">
-                    {howToPlay ?? `${new URL(embedUrl).hostname} enforces same-origin protection so multiplayer WebGL & rooms run best in a full browser tab.`}
-                  </p>
-                </div>
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#8ce619]/30 bg-[#121810] px-3 py-1.5 font-mono text-[10px] text-[#8ce619]">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setViewportMode('direct')}
+                  className={`rounded px-2 py-0.5 font-black transition ${
+                    viewportMode === 'direct'
+                      ? 'bg-[#8ce619] text-[#141711]'
+                      : 'border border-white/15 bg-black/40 text-zinc-300 hover:text-white'
+                  }`}
+                >
+                  {externalLaunchOnly ? 'Game Card' : `Play Live (${new URL(embedUrl).hostname})`}
+                </button>
+                {playableShUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setViewportMode('playable')}
+                    className={`rounded px-2 py-0.5 font-black transition ${
+                      viewportMode === 'playable'
+                        ? 'bg-[#facc15] text-[#141711]'
+                        : 'border border-white/15 bg-black/40 text-zinc-300 hover:text-white'
+                    }`}
+                  >
+                    playable.sh View
+                  </button>
+                )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => onFinishScore(100)}
+                  className="rounded bg-[#8ce619] px-2 py-0.5 font-black text-[#141711] hover:bg-[#facc15]"
+                >
+                  Log Play (+20 Karma)
+                </button>
                 <a
                   href={embedUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="vibe-accent-grad inline-flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#141711] px-5 py-3 text-sm font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-1 text-[#facc15] hover:underline"
                 >
-                  <Play className="h-4 w-4 fill-current" />
-                  Launch {title.split('—')[0]?.trim()} Live
-                  <ExternalLink className="h-4 w-4" />
+                  Open Tab <ExternalLink className="h-3 w-3" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => onFinishScore(100)}
-                  className="rounded-xl border-2 border-[#141711] bg-[#facc15] px-4 py-3 text-xs font-black text-[#141711] hover:bg-white"
-                >
-                  Log Play (+20 Karma)
-                </button>
               </div>
             </div>
-          ) : (
-            <div className="space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#8ce619]/30 bg-[#121810] px-3 py-1.5 font-mono text-[10px] text-[#8ce619]">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  Live Playable Browser Game ({new URL(embedUrl).hostname})
-                </span>
-                <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onFinishScore(100)}
-                    className="rounded bg-[#8ce619] px-2 py-0.5 font-black text-[#141711] hover:bg-[#facc15]"
-                  >
-                    Log Session (+20 Karma)
-                  </button>
+
+            {viewportMode === 'playable' && playableShUrl ? (
+              <iframe
+                src={playableShUrl}
+                title={`${title} on playable.sh`}
+                sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                className="h-[480px] w-full rounded-xl border-2 border-[#facc15]/40 bg-white"
+              />
+            ) : externalLaunchOnly ? (
+              <div className="vibe-paper-note vibe-tape-strip flex min-h-[360px] flex-col justify-between rounded-xl p-6 text-[#141711] space-y-5">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-black uppercase">
+                    <span className="rounded bg-[#ff6242] px-2.5 py-0.5 text-white">
+                      DIRECT PLAY LAUNCH
+                    </span>
+                    <span className="rounded bg-[#141711] px-2.5 py-0.5 text-[#8ce619]">
+                      {new URL(embedUrl).hostname}
+                    </span>
+                  </div>
+                  {thumbnailUrl && (
+                    <div className="overflow-hidden rounded-xl border-2 border-[#141711]">
+                      <img
+                        src={thumbnailUrl}
+                        alt={title}
+                        className="h-44 w-full object-cover"
+                      />
+                    </div>
+                  )}
+                  <h3 className="font-display text-2xl font-black text-[#141711]">{title}</h3>
+                  {tagline && <p className="text-xs leading-relaxed text-neutral-800">{tagline}</p>}
+                  {howToPlay && (
+                    <p className="rounded-lg border border-[#141711]/30 bg-white/80 px-3 py-2 text-[11px] font-medium text-neutral-800">
+                      {howToPlay}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
                   <a
                     href={embedUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1 text-[#facc15] hover:underline"
+                    className="vibe-accent-grad inline-flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-[#141711] px-5 py-3 text-sm font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
                   >
-                    Fullscreen <ExternalLink className="h-3 w-3" />
+                    <Play className="h-4 w-4 fill-current" />
+                    Play {title.split('—')[0]?.trim()} Direct
+                    <ExternalLink className="h-4 w-4" />
                   </a>
+                  {playableShUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setViewportMode('playable')}
+                      className="rounded-xl border-2 border-[#141711] bg-[#facc15] px-4 py-3 text-xs font-black text-[#141711] hover:bg-white"
+                    >
+                      Open playable.sh Here
+                    </button>
+                  )}
                 </div>
               </div>
-              <iframe
-                src={embedUrl}
-                title={title}
-                sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"
-                allow="fullscreen; pointer-lock"
-                className="h-[460px] w-full rounded-xl border-2 border-white/15 bg-black"
-              />
-              {howToPlay && (
-                <p className="rounded-lg bg-[#141712] px-3 py-2 text-xs text-[#c6cebf]">
-                  <strong>Controls &amp; How to Play:</strong> {howToPlay}
-                </p>
-              )}
-            </div>
-          )
+            ) : (
+              <>
+                <iframe
+                  src={embedUrl}
+                  title={title}
+                  sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups"
+                  allow="fullscreen; pointer-lock"
+                  className="h-[480px] w-full rounded-xl border-2 border-white/15 bg-black"
+                />
+                {howToPlay && (
+                  <p className="rounded-lg bg-[#141712] px-3 py-2 text-xs text-[#c6cebf]">
+                    <strong>Controls &amp; How to Play:</strong> {howToPlay}
+                  </p>
+                )}
+              </>
+            )}
+          </div>
         ) : phase === 'briefing' ? (
           /* CLEAR PRE-GAME BRIEFING OVERLAY SO PLAYER UNDERSTANDS HOW TO PLAY */
           <div className="vibe-paper-note flex min-h-[290px] flex-col justify-between rounded-xl p-6 text-[#141711]">

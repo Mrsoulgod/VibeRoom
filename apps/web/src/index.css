@@ -301,6 +301,70 @@
   box-shadow: 4px 4px 0px #facc15;
 }
 
+.vibe-stamp-coral {
+  box-shadow: 4px 4px 0px #ff6242;
+}
+
+.vibe-stamp-paper {
+  box-shadow: 4px 4px 0px #f3eedc;
+}
+
+/* Human-made subtle tilts & zine index-card imperfections */
+.vibe-tilt-card {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+  will-change: transform;
+}
+
+.tilt-n1 {
+  transform: rotate(-0.9deg);
+}
+.tilt-p1 {
+  transform: rotate(0.8deg);
+}
+.tilt-n2 {
+  transform: rotate(-1.45deg);
+}
+.tilt-p2 {
+  transform: rotate(1.25deg);
+}
+.tilt-n05 {
+  transform: rotate(-0.42deg);
+}
+.tilt-p05 {
+  transform: rotate(0.45deg);
+}
+
+.vibe-tilt-card:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.vibe-zine-cut {
+  border-radius: 16px 4px 18px 6px;
+}
+
+.vibe-zine-cut-alt {
+  border-radius: 6px 18px 4px 16px;
+}
+
+.vibe-pin-dot {
+  position: relative;
+}
+.vibe-pin-dot::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #fef08a 0%, #eab308 65%, #713f12 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
 .vibe-rolling-frame {
   position: relative;
   border-radius: 1.5rem;

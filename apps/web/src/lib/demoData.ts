@@ -1,4 +1,5 @@
 import type { AdjustedMediaAttachment } from '../components/MediaUploadEditor.js';
+import { PLAYABLE_SH_GAMES } from './playableCatalog.js';
 
 export interface SessionRecord {
   id: string;
@@ -886,8 +887,12 @@ export interface ArcadeGame {
   tagline: string;
   how_to_play?: string;
   embed_url?: string | null;
+  playable_sh_url?: string | null;
+  thumbnail_url?: string | null;
   external_launch_only?: boolean;
   genre_badge?: string;
+  category_tag?: 'Made with AI' | 'Classic' | 'Fan / Retro' | 'Community';
+  release_year?: string;
   is_house_game?: boolean;
   maker_username: string;
   maker_display_name: string;
@@ -1117,137 +1122,27 @@ export const INITIAL_ARCADE_GAMES: ArcadeGame[] = [
     tagline:
       'Viral 3D Indian political parody arcade fighter — solo CPU ladder or host/join live 1v1 multiplayer rooms across Parliament & Jantar Mantar stages.',
     how_to_play:
-      'Play solo vs CPU or create a room code to fight friends live on desktop or mobile. Note: fightkaro.com requires opening in its own full browser tab.',
+      'Play solo vs CPU or create a room code to fight friends live on desktop or mobile. Opens directly at fightkaro.com.',
     embed_url: 'https://fightkaro.com/',
+    playable_sh_url: null,
+    thumbnail_url: null,
     external_launch_only: true,
     genre_badge: '3D FIGHTER',
+    category_tag: 'Made with AI',
+    release_year: '2026',
     is_house_game: true,
     maker_username: 'shivambuilds',
     maker_display_name: 'FightKaro / Shivam',
     built_with: 'WebGL / Vibe Coded',
     engine: 'bug_whack',
-    is_daily_drop: true,
+    is_daily_drop: false,
     remixed_from: null,
     plays: 0,
     high_score: 0,
     high_scorer: '—',
     sandbox_origin: 'https://fightkaro.com/',
   },
-  {
-    id: 'real-game-fly-pieter',
-    slug: 'fly-pieter',
-    title: 'fly.pieter.com — Multiplayer 3D Flight Sim',
-    tagline:
-      'The Cursor-built real-time MMO flight & dogfight simulator by Pieter Levels that kicked off the vibe-coded browser gaming wave.',
-    how_to_play:
-      'Click inside the live game window below, steer with Mouse or WASD/Arrows, and fly live alongside players online in real time.',
-    embed_url: 'https://fly.pieter.com/',
-    external_launch_only: false,
-    genre_badge: 'MMO FLIGHT',
-    is_house_game: true,
-    maker_username: 'levelsio',
-    maker_display_name: 'Pieter Levels',
-    built_with: 'Cursor + Three.js',
-    engine: 'orbit_hold',
-    is_daily_drop: false,
-    remixed_from: null,
-    plays: 0,
-    high_score: 0,
-    high_scorer: '—',
-    sandbox_origin: 'https://fly.pieter.com/',
-  },
-  {
-    id: 'real-game-catcopter',
-    slug: 'catcopter',
-    title: 'Catcopter — Multiplayer Jetpack Shooter',
-    tagline:
-      'Real-time multiplayer aerial arcade shooter featuring a jet-winged Siamese cat, built with Claude models and playable straight in your browser.',
-    how_to_play:
-      'Enter your pilot callsign inside the embedded window, fly with WASD / Mouse, and battle players live.',
-    embed_url: 'https://catcopter.com/',
-    external_launch_only: false,
-    genre_badge: 'MP SHOOTER',
-    is_house_game: true,
-    maker_username: 'catcopter_dev',
-    maker_display_name: 'Catcopter Studio',
-    built_with: 'Claude + WebGL',
-    engine: 'prompt_pong',
-    is_daily_drop: false,
-    remixed_from: null,
-    plays: 0,
-    high_score: 0,
-    high_scorer: '—',
-    sandbox_origin: 'https://catcopter.com/',
-  },
-  {
-    id: 'real-game-krunker',
-    slug: 'krunker-io',
-    title: 'Krunker.io — Real-Time 3D Arena FPS',
-    tagline:
-      'High-FPS fast-movement multiplayer 3D browser shooter running live with instant matchmaking and custom lobbies.',
-    how_to_play:
-      'Click inside the arena to lock pointer, move with WASD, Space to jump, Left-Click to fire. Click Play Now to join an active public match!',
-    embed_url: 'https://krunker.io/',
-    external_launch_only: false,
-    genre_badge: 'LIVE 3D FPS',
-    is_house_game: true,
-    maker_username: 'yendis_fps',
-    maker_display_name: 'Krunker Live',
-    built_with: 'Three.js + WebSockets',
-    engine: 'color_hex',
-    is_daily_drop: false,
-    remixed_from: null,
-    plays: 0,
-    high_score: 0,
-    high_scorer: '—',
-    sandbox_origin: 'https://krunker.io/',
-  },
-  {
-    id: 'real-game-sandspiel',
-    slug: 'sandspiel-club',
-    title: 'Sandspiel — Falling Sand Physics Sandbox',
-    tagline:
-      'Cult-classic WebGL + Rust/WASM elemental cellular-automata playground where fire, acid, plants, and physics interact live.',
-    how_to_play:
-      'Select elements (Sand, Water, Fire, Plant, Acid, Gunpowder) and paint directly inside the embedded canvas, or browse community worlds.',
-    embed_url: 'https://sandspiel.club/',
-    external_launch_only: false,
-    genre_badge: 'WASM PHYSICS',
-    is_house_game: true,
-    maker_username: 'maxbittker',
-    maker_display_name: 'Max Bittker',
-    built_with: 'Rust/WASM + WebGL',
-    engine: 'memory_stack',
-    is_daily_drop: false,
-    remixed_from: null,
-    plays: 0,
-    high_score: 0,
-    high_scorer: '—',
-    sandbox_origin: 'https://sandspiel.club/',
-  },
-  {
-    id: 'real-game-hexgl',
-    slug: 'hexgl-racer',
-    title: 'HexGL — Futuristic WebGL 3D Racer',
-    tagline:
-      'High-speed Wipeout-style futuristic 3D browser racing built in HTML5/Three.js with full keyboard/touch track laps.',
-    how_to_play:
-      'Pick a craft inside the live embed, steer with Arrow keys / WASD, and chase clean lap records.',
-    embed_url: 'https://hexgl.bkcore.com/play/',
-    external_launch_only: false,
-    genre_badge: '3D RACER',
-    is_house_game: true,
-    maker_username: 'bkcore',
-    maker_display_name: 'Thibaut Despoulain',
-    built_with: 'HTML5 + Three.js',
-    engine: 'timing_snap',
-    is_daily_drop: false,
-    remixed_from: null,
-    plays: 0,
-    high_score: 0,
-    high_scorer: '—',
-    sandbox_origin: 'https://hexgl.bkcore.com/play/',
-  },
+  ...PLAYABLE_SH_GAMES,
 ];
 
 export const INITIAL_SQUADS: SquadRoom[] = [

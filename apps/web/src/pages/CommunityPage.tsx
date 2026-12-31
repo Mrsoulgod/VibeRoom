@@ -504,7 +504,7 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
       <div className="w-full max-w-[660px] space-y-6">
         {/* TOP-OF-HOMEPAGE SPOTLIGHT WINNER (KARMA-EARNED VISIBILITY) */}
         {topSpotlight ? (
-          <section className="rounded-2xl border-2 border-[#facc15] bg-[#141912] p-4 sm:p-5 space-y-2.5 vibe-stamp-yellow">
+          <section className="vibe-pin-dot vibe-tilt-card tilt-p05 vibe-zine-cut border-2 border-[#facc15] bg-[#141912] p-4 sm:p-5 space-y-2.5 vibe-stamp-yellow">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-black">
               <span className="inline-flex items-center gap-1.5 rounded bg-[#facc15] px-2 py-0.5 text-[#141711]">
                 <Crown className="h-3 w-3" />
@@ -535,7 +535,7 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
             </div>
           </section>
         ) : (
-          <section className="rounded-2xl border-2 border-dashed border-[#facc15]/60 bg-[#141812] p-4 flex flex-wrap items-center justify-between gap-3">
+          <section className="vibe-tilt-card tilt-n05 vibe-zine-cut border-2 border-dashed border-[#facc15]/60 bg-[#141812] p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-black text-[#facc15]">
                 <Crown className="h-3.5 w-3.5" />
@@ -555,7 +555,7 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
         )}
 
         {/* CENTERPIECE DAILY VIBE BAR SPOTLIGHT (1-2 PM US ET -> LOCAL TIME) */}
-        <section className="vibe-paper-note rounded-2xl p-4 sm:p-5 space-y-3">
+        <section className="vibe-paper-note vibe-tape-strip vibe-tilt-card tilt-n05 vibe-zine-cut-alt p-4 sm:p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black">
               <span className="rounded bg-[#141711] px-2 py-0.5 text-[#8ce619]">
@@ -592,7 +592,7 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
         <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           <Link
             to="/vibe-bar"
-            className="rounded-xl border border-[#facc15]/40 bg-gradient-to-br from-[#161b12] to-[#0f130d] p-3 transition hover:-translate-y-0.5 hover:border-[#facc15]"
+            className="vibe-tilt-card tilt-n1 vibe-zine-cut border border-[#facc15]/40 bg-gradient-to-br from-[#161b12] to-[#0f130d] p-3 hover:border-[#facc15]"
           >
             <div className="font-mono text-[9px] font-black text-[#facc15]">VIBE BAR WINDOW</div>
             <div className="mt-0.5 truncate text-xs font-black text-white">Submit Your App</div>
@@ -600,7 +600,7 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
           </Link>
           <Link
             to="/dashboard"
-            className="rounded-xl border border-white/12 bg-[#121610] p-3 transition hover:-translate-y-0.5 hover:border-[#8ce619]"
+            className="vibe-tilt-card tilt-p05 vibe-zine-cut-alt border border-white/12 bg-[#121610] p-3 hover:border-[#8ce619]"
           >
             <div className="font-mono text-[9px] font-bold text-[#8ce619]">SHOWCASE BOARD</div>
             <div className="mt-0.5 truncate text-xs font-black text-white">Visibility &amp; Karma</div>
@@ -610,15 +610,15 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
           </Link>
           <Link
             to="/arcade"
-            className="rounded-xl border border-white/12 bg-[#121610] p-3 transition hover:-translate-y-0.5 hover:border-[#facc15]"
+            className="vibe-tilt-card tilt-n05 vibe-zine-cut border border-white/12 bg-[#121610] p-3 hover:border-[#facc15]"
           >
-            <div className="font-mono text-[9px] font-bold text-[#ff6242]">REAL GAMES LAB</div>
-            <div className="mt-0.5 truncate text-xs font-black text-white">Live Browser Games</div>
-            <div className="mt-1 font-mono text-[10px] text-zinc-400">{net.arcadeGames.length} playable →</div>
+            <div className="font-mono text-[9px] font-bold text-[#ff6242]">PLAYABLE GAMES</div>
+            <div className="mt-0.5 truncate text-xs font-black text-white">Playable.sh Arcade</div>
+            <div className="mt-1 font-mono text-[10px] text-zinc-400">{net.arcadeGames.length} games →</div>
           </Link>
           <Link
             to="/ideas"
-            className="rounded-xl border border-[#8ce619]/35 bg-[#121610] p-3 transition hover:-translate-y-0.5 hover:border-[#8ce619]"
+            className="vibe-tilt-card tilt-p1 vibe-zine-cut-alt border border-[#8ce619]/35 bg-[#121610] p-3 hover:border-[#8ce619]"
           >
             <div className="font-mono text-[9px] font-bold text-[#8ce619]">IDEATE &amp; NOMINATE</div>
             <div className="mt-0.5 truncate text-xs font-black text-white">Propose Platform Idea</div>
@@ -718,11 +718,13 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
             ))}
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            {filteredApps.slice(0, 4).map((app) => (
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            {filteredApps.slice(0, 4).map((app, idx) => (
               <article
                 key={app.id}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-gradient-to-b from-[#131811] to-[#0e120d] p-4 space-y-3 transition hover:border-[#8ce619]/60"
+                className={`group vibe-tilt-card ${
+                  idx % 2 === 0 ? 'tilt-n05 vibe-zine-cut' : 'tilt-p05 vibe-zine-cut-alt'
+                } flex flex-col justify-between overflow-hidden border border-white/12 bg-gradient-to-b from-[#131811] to-[#0e120d] p-4 space-y-3 hover:border-[#8ce619]/60 vibe-stamp-shadow`}
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 font-mono text-[9px]">

@@ -221,7 +221,7 @@ export function IdeasPage({ onAwardXp }: IdeasPageProps) {
     <main className="vibe-kraft-board min-h-[calc(100vh-3rem)] px-4 py-7 sm:px-8">
       <div className="mx-auto max-w-6xl space-y-7">
         {/* TOP HEADER */}
-        <section className="vibe-paper-note rounded-2xl p-6 sm:p-7 space-y-4">
+        <section className="vibe-paper-note vibe-tape-strip vibe-tilt-card tilt-n05 vibe-zine-cut p-6 sm:p-7 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 rounded bg-[#141711] px-2.5 py-1 font-mono text-[10px] font-black text-[#8ce619]">

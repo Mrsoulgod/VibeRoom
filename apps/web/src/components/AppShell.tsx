@@ -187,7 +187,7 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
           <Link
             to="/vibe-bar"
             onClick={() => setMobileOpen(false)}
-            className="vibe-paper-note block rounded-xl p-2.5 transition hover:-translate-y-0.5"
+            className="vibe-paper-note vibe-tape-strip vibe-tilt-card tilt-n1 vibe-zine-cut block p-2.5"
           >
             <div className="flex items-center justify-between font-mono text-[9px] font-black uppercase text-neutral-700">
               <span>VIBE BAR · 1–2 PM ET</span>
@@ -228,10 +228,10 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
                 key={item.to}
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
-                className={`group flex items-center gap-3 rounded-xl px-2.5 py-2 transition ${
+                className={`group flex items-center gap-3 px-2.5 py-2 transition ${
                   active
-                    ? 'border-2 border-[#141711] bg-[#8ce619] text-[#141711] vibe-stamp-shadow'
-                    : 'border border-transparent text-[#c6cebf] hover:border-white/15 hover:bg-[#171b14] hover:text-white'
+                    ? 'vibe-zine-cut tilt-n05 border-2 border-[#141711] bg-[#8ce619] text-[#141711] vibe-stamp-shadow'
+                    : 'rounded-xl border border-transparent text-[#c6cebf] hover:border-white/15 hover:bg-[#171b14] hover:text-white'
                 }`}
               >
                 <Icon

@@ -679,7 +679,7 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
     <main className="vibe-cork-surface min-h-[calc(100vh-3rem)] px-4 py-7 sm:px-8">
       <div className="mx-auto max-w-6xl space-y-7">
         {/* FLAGSHIP VIBE BAR BANNER + 1M SHARD TELEMETRY */}
-        <section className="vibe-paper-note animate-pop-in rounded-2xl p-6 sm:p-8 space-y-6">
+        <section className="vibe-paper-note vibe-tape-strip animate-pop-in vibe-zine-cut p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-start justify-between gap-5">
             <div className="space-y-2.5 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase">
@@ -1003,27 +1003,29 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              {filteredCheckins.length === 0 ? (
-                <div className="sm:col-span-2 rounded-xl border-2 border-dashed border-white/15 bg-[#121610] p-8 text-center space-y-3">
-                  <div className="font-mono text-xs font-bold text-[#facc15]">
-                    {net.vibeHour.checkins.length === 0 ? 'THE BAR WINDOW IS READY FOR APPS' : 'NO MATCHING APPS IN THIS CATEGORY'}
+              <div className="grid gap-4 sm:grid-cols-2">
+                {filteredCheckins.length === 0 ? (
+                  <div className="sm:col-span-2 rounded-xl border-2 border-dashed border-white/15 bg-[#121610] p-8 text-center space-y-3">
+                    <div className="font-mono text-xs font-bold text-[#facc15]">
+                      {net.vibeHour.checkins.length === 0 ? 'THE BAR WINDOW IS READY FOR APPS' : 'NO MATCHING APPS IN THIS CATEGORY'}
+                    </div>
+                    <p className="text-xs text-[#9da694]">
+                      Submit your app on the left with its thumbnail, deployed link, core features &amp; target user — or click &quot;Find My Bar Table&quot; to pair 1-on-1 immediately!
+                    </p>
                   </div>
-                  <p className="text-xs text-[#9da694]">
-                    Submit your app on the left with its thumbnail, deployed link, core features &amp; target user — or click &quot;Find My Bar Table&quot; to pair 1-on-1 immediately!
-                  </p>
-                </div>
-              ) : (
-                filteredCheckins.map((c) => {
-                  const isSelf = c.username === myHandle;
-                  const handles = [myHandle, c.username].sort().join('-');
-                  const displayAppName = c.app_name || c.building_summary;
-                  const features = c.core_features?.length ? c.core_features : [];
-                  return (
-                    <article
-                      key={c.id}
-                      className="flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-white/15 bg-[#121610] vibe-stamp-shadow transition hover:border-[#8ce619]/60"
-                    >
+                ) : (
+                  filteredCheckins.map((c, idx) => {
+                    const isSelf = c.username === myHandle;
+                    const handles = [myHandle, c.username].sort().join('-');
+                    const displayAppName = c.app_name || c.building_summary;
+                    const features = c.core_features?.length ? c.core_features : [];
+                    return (
+                      <article
+                        key={c.id}
+                        className={`vibe-tilt-card ${
+                          idx % 2 === 0 ? 'tilt-n05 vibe-zine-cut' : 'tilt-p05 vibe-zine-cut-alt'
+                        } flex flex-col justify-between overflow-hidden border-2 border-white/15 bg-[#121610] vibe-stamp-shadow hover:border-[#8ce619]/60`}
+                      >
                       <div>
                         {/* 1. THUMBNAIL */}
                         <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-[#070a06]">

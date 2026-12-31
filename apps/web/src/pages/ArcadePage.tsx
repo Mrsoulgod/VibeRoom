@@ -1,14 +1,16 @@
-import React, { useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Check,
   Coins,
   Copy,
+  ExternalLink,
   Flame,
   Gamepad2,
   GitFork,
   Play,
   Plus,
+  Search,
   Send,
   ShieldCheck,
   Trophy,
@@ -31,6 +33,10 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
 
   const [tab, setTab] = useState<'arcade' | 'daily' | 'squads'>('arcade');
   const [activeGame, setActiveGame] = useState<ArcadeGame>(net.arcadeGames[0]!);
+  const [gameSearch, setGameSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState<'ALL' | 'Made with AI' | 'Classic' | 'Fan / Retro'>('ALL');
+  const [genreFilter, setGenreFilter] = useState<string>('ALL');
+  const stageRef = useRef<HTMLElement | null>(null);
 
   // Post a User Game Drawer (defaults to live deployed URL)
   const [postGameOpen, setPostGameOpen] = useState(false);
@@ -61,6 +67,42 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
 
   const communityGames = net.arcadeGames.filter((g) => !g.is_house_game);
   const starterGames = net.arcadeGames.filter((g) => g.is_house_game);
+
+  const genres = useMemo(() => {
+    const set = new Set<string>();
+    starterGames.forEach((g) => {
+      if (g.genre_badge) set.add(g.genre_badge);
+    });
+    return ['ALL', ...Array.from(set)];
+  }, [starterGames]);
+
+  const filteredCatalogGames = useMemo(() => {
+    const q = gameSearch.trim().toLowerCase();
+    return starterGames.filter((g) => {
+      if (categoryFilter !== 'ALL' && g.category_tag !== categoryFilter) return false;
+      if (genreFilter !== 'ALL' && g.genre_badge !== genreFilter) return false;
+      if (!q) return true;
+      return (
+        g.title.toLowerCase().includes(q) ||
+        g.tagline.toLowerCase().includes(q) ||
+        g.maker_display_name.toLowerCase().includes(q) ||
+        (g.genre_badge ?? '').toLowerCase().includes(q) ||
+        (g.release_year ?? '').includes(q)
+      );
+    });
+  }, [starterGames, categoryFilter, genreFilter, gameSearch]);
+
+  const launchGameInStage = (g: ArcadeGame) => {
+    setActiveGame(g);
+    stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const TILT_CLASSES = [
+    'vibe-tilt-card tilt-n1 vibe-zine-cut',
+    'vibe-tilt-card tilt-p05 vibe-zine-cut-alt',
+    'vibe-tilt-card tilt-n05 vibe-zine-cut',
+    'vibe-tilt-card tilt-p1 vibe-zine-cut-alt',
+  ] as const;
 
   const embedUrlCheck = newGameMode === 'embed' && newEmbedUrl.trim()
     ? validatePreviewUrl(newEmbedUrl)
@@ -319,7 +361,7 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
 
         {/* PLAYABLE CABINET */}
         {tab !== 'squads' && (
-          <section className="grid gap-6 lg:grid-cols-12 items-start">
+          <section ref={stageRef} className="grid gap-6 lg:grid-cols-12 items-start scroll-mt-6">
             <div className="lg:col-span-7 space-y-3">
               <ArcadeMiniGamePlayer
                 engine={displayGame.engine}
@@ -327,8 +369,11 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
                 tagline={displayGame.tagline}
                 howToPlay={displayGame.how_to_play}
                 embedUrl={displayGame.embed_url}
+                playableShUrl={displayGame.playable_sh_url}
+                thumbnailUrl={displayGame.thumbnail_url}
                 externalLaunchOnly={displayGame.external_launch_only}
                 genreBadge={displayGame.genre_badge}
+                releaseYear={displayGame.release_year}
                 onFinishScore={(sc) => handleFinishScore(displayGame.id, sc)}
               />
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9da694]">
@@ -336,19 +381,32 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
                   Maker:{' '}
                   <strong className="text-white">{displayGame.maker_display_name}</strong>{' '}
                   <span className="text-[#8ce619]">(@{displayGame.maker_username})</span>
+                  {displayGame.release_year ? ` · ${displayGame.release_year}` : ''}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setRemixSource(displayGame)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#121610] px-2.5 py-1 text-[11px] font-bold text-[#facc15] hover:border-[#facc15]"
-                >
-                  <GitFork className="h-3 w-3" />
-                  Remix &amp; Credit
-                </button>
+                <div className="flex items-center gap-2">
+                  {displayGame.playable_sh_url && (
+                    <a
+                      href={displayGame.playable_sh_url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#121610] px-2.5 py-1 text-[11px] font-bold text-[#8ce619] hover:border-[#8ce619]"
+                    >
+                      playable.sh <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setRemixSource(displayGame)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#121610] px-2.5 py-1 text-[11px] font-bold text-[#facc15] hover:border-[#facc15]"
+                  >
+                    <GitFork className="h-3 w-3" />
+                    Remix &amp; Credit
+                  </button>
+                </div>
               </div>
             </div>
 
-            <aside className="lg:col-span-5 vibe-paper-note rounded-2xl p-5 space-y-4">
+            <aside className="lg:col-span-5 vibe-paper-note vibe-tape-strip vibe-tilt-card tilt-p05 rounded-2xl p-5 space-y-4">
               <div className="flex items-center justify-between font-mono text-[10px] font-black uppercase text-neutral-700">
                 <span>{tab === 'daily' ? 'DAILY DROP · +20 KARMA' : 'GAME INFO & LEADERBOARD'}</span>
                 <span className="rounded bg-[#141711] px-2 py-0.5 text-[#8ce619]">
@@ -473,43 +531,152 @@ export function ArcadePage({ onAwardXp }: ArcadePageProps) {
               )}
             </section>
 
-            <section className="space-y-3">
-              <h2 className="font-display text-lg font-black text-[#c6cebf]">
-                Live Real-Time &amp; Vibe-Coded Web Games ({starterGames.length})
-              </h2>
+            <section className="space-y-4">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h2 className="font-display text-xl font-black text-white">
+                    Playable Browser &amp; AI Games ({filteredCatalogGames.length} / {starterGames.length})
+                  </h2>
+                  <p className="text-xs text-[#9da694]">
+                    Curated directory inspired by{' '}
+                    <a
+                      href="https://playable.sh/"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-[#8ce619] underline"
+                    >
+                      playable.sh
+                    </a>{' '}
+                    — tap any card to play right here or open direct.
+                  </p>
+                </div>
+
+                <div className="relative w-full sm:w-72">
+                  <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#9da694]" />
+                  <input
+                    type="search"
+                    value={gameSearch}
+                    onChange={(e) => setGameSearch(e.target.value)}
+                    placeholder={`Search ${starterGames.length} games, makers, genres...`}
+                    className="w-full rounded-xl border-2 border-white/15 bg-[#0b0d0a] py-2 pl-8 pr-3 text-xs text-white placeholder-[#7c8773] focus:border-[#8ce619] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Category + Genre Filter Strip */}
+              <div className="space-y-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {(
+                    [
+                      { id: 'ALL', label: `All (${starterGames.length})` },
+                      { id: 'Made with AI', label: 'Made with AI' },
+                      { id: 'Classic', label: 'Classic Browser' },
+                      { id: 'Fan / Retro', label: 'Fan / Retro' },
+                    ] as const
+                  ).map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setCategoryFilter(cat.id)}
+                      className={`rounded-lg border px-2.5 py-1 font-mono text-[10px] font-black transition ${
+                        categoryFilter === cat.id
+                          ? 'border-[#141711] bg-[#facc15] text-[#141711] -rotate-1'
+                          : 'border-white/12 bg-[#121610] text-zinc-300 hover:border-[#8ce619]/60'
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex gap-1.5 overflow-x-auto pb-1">
+                  {genres.map((gen) => (
+                    <button
+                      key={gen}
+                      type="button"
+                      onClick={() => setGenreFilter(gen)}
+                      className={`shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] font-bold transition ${
+                        genreFilter === gen
+                          ? 'border-[#8ce619] bg-[#8ce619]/20 text-[#8ce619]'
+                          : 'border-white/10 bg-[#0b0d0a] text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      {gen}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {starterGames.map((g) => (
+                {filteredCatalogGames.map((g, idx) => (
                   <div
                     key={g.id}
-                    className={`rounded-xl border-2 p-4 flex flex-col justify-between gap-3 ${activeGame.id === g.id ? 'border-[#8ce619] bg-[#161e13] vibe-stamp-lime' : 'border-white/12 bg-[#121610] vibe-stamp-shadow'
-                      }`}
+                    className={`border-2 p-4 flex flex-col justify-between gap-3 ${TILT_CLASSES[idx % TILT_CLASSES.length]} ${
+                      activeGame.id === g.id
+                        ? 'border-[#8ce619] bg-[#161e13] vibe-stamp-lime'
+                        : 'border-white/12 bg-[#121610] vibe-stamp-shadow'
+                    }`}
                   >
-                    <div className="space-y-2">
-                      <ArcadeGamePoster engine={g.engine} title={g.title} genreBadge={g.genre_badge} />
-                      <div className="flex items-center justify-between font-mono text-[10px]">
-                        <span className="rounded bg-white/10 px-1.5 py-0.5 text-[#8ce619]">{g.built_with}</span>
+                    <div className="space-y-2.5">
+                      <button
+                        type="button"
+                        onClick={() => launchGameInStage(g)}
+                        className="block w-full text-left focus:outline-none"
+                      >
+                        <ArcadeGamePoster
+                          engine={g.engine}
+                          title={g.title}
+                          genreBadge={g.genre_badge}
+                          thumbnailUrl={g.thumbnail_url}
+                          releaseYear={g.release_year}
+                        />
+                      </button>
+
+                      <div className="flex items-center justify-between gap-1 font-mono text-[10px]">
+                        <span className="rounded bg-white/10 px-1.5 py-0.5 text-[#8ce619]">
+                          {g.category_tag ?? g.built_with}
+                        </span>
                         {g.is_daily_drop ? (
-                          <span className="rounded bg-[#facc15] px-1.5 py-0.5 font-black text-[#141711]">VIRAL HIT</span>
+                          <span className="rotate-1 rounded bg-[#facc15] px-1.5 py-0.5 font-black text-[#141711]">
+                            DAILY DROP
+                          </span>
                         ) : (
                           <span className="rounded border border-[#8ce619]/30 px-1.5 py-0.5 text-[9px] text-[#8ce619]">
-                            {g.external_launch_only ? 'LIVE TAB' : 'PLAY INLINE'}
+                            {g.external_launch_only ? 'DIRECT + PLAYABLE.SH' : 'IN-APP LIVE'}
                           </span>
                         )}
                       </div>
-                      <h3 className="text-base font-black text-white">{g.title}</h3>
-                      <p className="text-xs text-[#9da694]">{g.tagline}</p>
+
+                      <div>
+                        <h3 className="text-base font-black text-white leading-snug">{g.title}</h3>
+                        <p className="mt-1 line-clamp-2 text-xs text-[#9da694]">{g.tagline}</p>
+                      </div>
                     </div>
-                    <div className="flex items-center justify-between border-t border-white/10 pt-3">
-                      <span className="font-mono text-[11px] text-zinc-400">
-                        {g.plays} plays · Best {g.high_score}
+
+                    <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+                      <span className="truncate font-mono text-[10px] text-zinc-400">
+                        {g.maker_display_name}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => setActiveGame(g)}
-                        className="vibe-accent-grad inline-flex items-center gap-1 rounded-lg border border-[#141711] px-3 py-1 text-[11px] font-black"
-                      >
-                        <Play className="h-3 w-3" /> Play
-                      </button>
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        {g.embed_url && (
+                          <a
+                            href={g.embed_url}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            title="Open game directly in new tab"
+                            className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#0b0d0a] px-2 py-1 font-mono text-[10px] font-bold text-[#f3efe4] hover:border-[#facc15] hover:text-[#facc15]"
+                          >
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => launchGameInStage(g)}
+                          className="vibe-accent-grad inline-flex items-center gap-1 rounded-lg border border-[#141711] px-3 py-1 text-[11px] font-black"
+                        >
+                          <Play className="h-3 w-3" /> Play
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}

@@ -307,14 +307,14 @@ export function LandingPage() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               {[
-                { min: '5 MIN', title: 'List Your App', desc: 'Add thumbnail, deployed link, core features & who it is for.', bg: 'bg-[#facc15] text-[#141711]' },
-                { min: '20 MIN', title: 'Critique & Pair', desc: 'Inspect a builder’s app live and screen share fixes together.', bg: 'bg-[#8ce619] text-[#141711]' },
-                { min: '20 MIN', title: 'Rotate Seats', desc: 'Meet a second maker from another category or stack.', bg: 'bg-[#f3eedc] text-[#141711]' },
-                { min: '15 MIN', title: 'Wrap & Connect', desc: 'Ship your fix update & add helpful reviewers as friends.', bg: 'bg-[#ff6242] text-white' },
+                { min: '5 MIN', title: 'List Your App', desc: 'Add thumbnail, deployed link, core features & who it is for.', bg: 'bg-[#facc15] text-[#141711]', tilt: 'tilt-n1 vibe-zine-cut' },
+                { min: '20 MIN', title: 'Critique & Pair', desc: 'Inspect a builder’s app live and screen share fixes together.', bg: 'bg-[#8ce619] text-[#141711]', tilt: 'tilt-p05 vibe-zine-cut-alt' },
+                { min: '20 MIN', title: 'Rotate Seats', desc: 'Meet a second maker from another category or stack.', bg: 'bg-[#f3eedc] text-[#141711]', tilt: 'tilt-n05 vibe-zine-cut-alt' },
+                { min: '15 MIN', title: 'Wrap & Connect', desc: 'Ship your fix update & add helpful reviewers as friends.', bg: 'bg-[#ff6242] text-white', tilt: 'tilt-p1 vibe-zine-cut' },
               ].map((slot) => (
                 <div
                   key={slot.title}
-                  className="rounded-xl border-2 border-[#f3eedc]/15 bg-[#121610] p-4 vibe-stamp-shadow"
+                  className={`vibe-tilt-card ${slot.tilt} border-2 border-[#f3eedc]/15 bg-[#121610] p-4 vibe-stamp-shadow`}
                 >
                   <span className={`inline-block rounded px-2 py-0.5 font-mono text-[10px] font-black ${slot.bg}`}>
                     {slot.min}
@@ -327,7 +327,7 @@ export function LandingPage() {
           </div>
 
           {/* Interactive Sample Vibe Bar App Card */}
-          <div className="lg:col-span-5 vibe-paper-note vibe-tape-strip rounded-2xl p-5 space-y-4">
+          <div className="lg:col-span-5 vibe-paper-note vibe-tape-strip vibe-tilt-card tilt-p1 vibe-zine-cut p-5 space-y-4">
             <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase text-neutral-700">
               <span>SAMPLE VIBE BAR APP CARD</span>
               <span className="rounded bg-[#141711] px-2 py-0.5 text-[#8ce619]">FINTECH · SAAS</span>
@@ -448,12 +448,13 @@ export function LandingPage() {
                 title: 'App Sandboxes & Pocket Companion',
                 desc: 'Test instant sandboxed interactive apps, save product ideas on mobile, and receive notifications only from real human actions.',
               },
-            ].map((item) => {
+            ].map((item, idx) => {
               const Icon = item.icon;
+              const tilts = ['tilt-n1 vibe-zine-cut', 'tilt-p05 vibe-zine-cut-alt', 'tilt-n05 vibe-zine-cut', 'tilt-p1 vibe-zine-cut-alt'];
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border-2 border-[#f3eedc]/15 bg-[#111510] p-5 vibe-stamp-shadow"
+                  className={`vibe-tilt-card ${tilts[idx % tilts.length]} border-2 border-[#f3eedc]/15 bg-[#111510] p-5 vibe-stamp-shadow`}
                 >
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#8ce619] text-[#141711]">
                     <Icon className="h-4 w-4" />
