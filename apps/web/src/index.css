@@ -435,6 +435,15 @@
   }
 }
 
+@keyframes heroProgressFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
 .animate-window-glow {
   animation: windowFlicker 4.5s ease-in-out infinite;
 }

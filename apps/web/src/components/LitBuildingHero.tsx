@@ -190,7 +190,7 @@ export function LitBuildingHero() {
   };
 
   return (
-    <section className="relative min-h-[calc(100vh-3.5rem)] overflow-hidden border-b border-white/10 bg-[#070907]">
+    <section id="lit-building" className="relative overflow-hidden border-b border-white/10 bg-[#070907] py-16">
       {/* Subtle Night Sky Stars & Ambient Glow */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -201,7 +201,7 @@ export function LitBuildingHero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:py-14">
+      <div className="relative z-10 mx-auto grid max-w-5xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12">
         {/* LEFT: Editorial Night-Owl Copy + Single Focused Input */}
         <div className="lg:col-span-6 space-y-6">
           <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wide text-[#9da694]">
@@ -211,13 +211,13 @@ export function LitBuildingHero() {
             </span>
           </div>
 
-          <h1 className="font-display text-4xl font-black tracking-tight text-[#f3efe4] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
+          <h2 className="font-display text-3xl font-black tracking-tight text-[#f3efe4] sm:text-4xl lg:leading-[1.08]">
             Someone else is{' '}
             <span className="font-editorial italic font-normal text-[#facc15] underline decoration-[#8ce619]/70 decoration-2 underline-offset-8">
               up building
             </span>{' '}
             too.
-          </h1>
+          </h2>
 
           {/* Smooth Rotating Live Subline (no frozen text wall!) */}
           <div className="min-h-[3.2rem]">

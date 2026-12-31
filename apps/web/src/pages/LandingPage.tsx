@@ -6,7 +6,6 @@ import {
   Flame,
   Lightbulb,
   Play,
-  Radio,
   Send,
   ShieldCheck,
   Trophy,
@@ -15,6 +14,7 @@ import {
 import { useAuth } from '../contexts/AuthContext.js';
 import { ClayVibeStage } from '../components/ClayVibeStage.js';
 import { LitBuildingHero } from '../components/LitBuildingHero.js';
+import { PlatformHero } from '../components/PlatformHero.js';
 import { Footer } from '../components/Footer.js';
 import { getVibeBarSchedule } from '../lib/vibeBarTime.js';
 
@@ -192,66 +192,17 @@ export function LandingPage() {
 
   return (
     <div className="min-h-screen bg-[#070907] text-[#f3efe4]">
-      {/* Sticky Minimal Header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070907]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <span className="vibe-accent-grad flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#141711] vibe-stamp-shadow">
-              <Radio className="h-4 w-4" />
-            </span>
-            <span className="font-display text-lg font-extrabold tracking-tight text-[#f3efe4]">
-              VibeRoom
-            </span>
-            <span className="hidden rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] text-[#9da694] sm:inline">
-              NIGHT STUDIO · 18+
-            </span>
-          </div>
+      {/* 1. FULL-BLEED CHANGING PLATFORM HERO WITH FLOATING PILL NAVBAR */}
+      <PlatformHero />
 
-          <nav className="hidden items-center gap-6 text-xs font-semibold text-[#9da694] md:flex">
-            <a href="#vibe-hour" className="transition hover:text-[#8ce619]">
-              Tonight&apos;s Vibe Hour
-            </a>
-            <a href="#just-shipped" className="transition hover:text-[#8ce619]">
-              Just Shipped
-            </a>
-            <a href="#stuck-now" className="transition hover:text-[#8ce619]">
-              Stuck Right Now
-            </a>
-            <a href="#hackathon" className="transition hover:text-[#facc15]">
-              Hackathon
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setAuthModalOpen(true)}
-              className="rounded-lg border border-white/15 bg-[#121610] px-3.5 py-1.5 text-xs font-semibold text-[#f3efe4] transition hover:border-[#8ce619]"
-            >
-              Sign In
-            </button>
-            <button
-              type="button"
-              onClick={() => setAuthModalOpen(true)}
-              className="vibe-yellow-grad rounded-lg border-2 border-[#141711] px-4 py-1.5 text-xs font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
-            >
-              Leave Light On
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* 1. HERO: THE LIT BUILDING + PEEK INSIDE */}
-      <LitBuildingHero />
-
-      {/* 2. FULL-BLEED VIRAL MEME REALITY STRIP (NO OUTER BOX!) */}
+      {/* 2. FULL-BLEED VIRAL MEME REALITY STRIP + NARROW CURE NOTE */}
       <section aria-label="Builder Reality Meme Strip">
         <ClayVibeStage progress={heroProgress} />
       </section>
 
-      {/* 3. VIBE HOUR STRIP: NARROW ELEVATED CREAM CONTRAST BAR + WHO IS COMING */}
+      {/* 3. NARROW ELEVATED CREAM CONTRAST STRIP: TONIGHT'S VIBE HOUR */}
       <section id="vibe-hour" className="bg-[#0b0d0a] py-14 px-4 sm:px-6 border-b border-white/10">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-4xl">
           <div className="vibe-paper-note vibe-tape-strip vibe-zine-cut p-5 sm:p-7 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase">
@@ -317,7 +268,10 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* 4. JUST SHIPPED: ASYMMETRIC SHOWCASE (1 LARGE SPOT + 4 HOVER-PLAYABLE CARDS) */}
+      {/* 4. PEEK INSIDE THE LIT BUILDING (BALANCED MID-PAGE SECTION) */}
+      <LitBuildingHero />
+
+      {/* 5. JUST SHIPPED: ASYMMETRIC SHOWCASE (1 LARGE SPOT + 4 HOVER-PLAYABLE CARDS) */}
       <section id="just-shipped" className="vibe-kraft-board py-20 px-4 sm:px-6 border-b border-white/10">
         <div className="mx-auto max-w-6xl space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
