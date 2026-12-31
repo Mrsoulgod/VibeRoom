@@ -201,9 +201,9 @@ export function LandingPage() {
       </section>
 
       {/* 3. NARROW ELEVATED CREAM CONTRAST STRIP: TONIGHT'S VIBE HOUR */}
-      <section id="vibe-hour" className="bg-[#0b0d0a] py-14 px-4 sm:px-6 border-b border-white/10">
+      <section id="vibe-hour" className="bg-[#0b0d0a] py-16 px-4 sm:px-6 border-b border-white/10">
         <div className="mx-auto max-w-4xl">
-          <div className="vibe-paper-note vibe-tape-strip vibe-zine-cut p-5 sm:p-7 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="rounded-3xl border border-[#141711]/10 bg-[#f7f4ec] p-6 sm:p-8 text-[#141711] shadow-[0_24px_60px_rgba(0,0,0,0.45)] flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase">
                 <span className="inline-flex items-center gap-1 rounded bg-[#141711] px-2.5 py-1 text-[#8ce619]">
@@ -526,7 +526,7 @@ export function LandingPage() {
       {/* 6. THIS WEEK'S HACKATHON: NARROWER CONTRAST CARD */}
       <section id="hackathon" className="bg-[#080a08] py-20 px-4 sm:px-6">
         <div className="mx-auto max-w-3xl">
-          <div className="vibe-paper-note vibe-tape-strip vibe-tilt-card tilt-n05 vibe-zine-cut-alt p-6 sm:p-8 space-y-5">
+          <div className="rounded-3xl border border-[#141711]/10 bg-[#f7f4ec] p-6 sm:p-8 text-[#141711] shadow-[0_24px_60px_rgba(0,0,0,0.5)] space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-black uppercase">
               <span className="inline-flex items-center gap-1.5 rounded bg-[#141711] px-2.5 py-1 text-[#facc15]">
                 <Trophy className="h-3.5 w-3.5" />
