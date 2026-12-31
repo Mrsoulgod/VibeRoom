@@ -290,23 +290,23 @@
 }
 
 .vibe-stamp-shadow {
-  box-shadow: 4px 4px 0px #000000;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
 }
 
 .vibe-stamp-lime {
-  box-shadow: 4px 4px 0px #8ce619;
+  box-shadow: 0 12px 30px rgba(140, 230, 25, 0.14);
 }
 
 .vibe-stamp-yellow {
-  box-shadow: 4px 4px 0px #facc15;
+  box-shadow: 0 14px 34px rgba(250, 204, 21, 0.12);
 }
 
 .vibe-stamp-coral {
-  box-shadow: 4px 4px 0px #ff6242;
+  box-shadow: 0 14px 34px rgba(255, 98, 66, 0.15);
 }
 
 .vibe-stamp-paper {
-  box-shadow: 4px 4px 0px #f3eedc;
+  box-shadow: 0 14px 34px rgba(243, 238, 220, 0.12);
 }
 
 /* Human-made subtle tilts & zine index-card imperfections */

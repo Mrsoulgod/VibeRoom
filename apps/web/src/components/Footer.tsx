@@ -7,9 +7,9 @@ export function Footer() {
 
   return (
     <footer className="border-t border-white/10 bg-[#050705] text-xs text-[#9da694]">
-      {/* DIMMED WINDOWS SKYLINE BAND -> "LEAVE YOUR LIGHT ON" */}
-      <div className="border-b border-white/10 bg-gradient-to-b from-[#080a07] to-[#050604] px-4 py-12 sm:px-6">
-        <div className="mx-auto max-w-5xl rounded-2xl border border-white/10 bg-[#090b08] p-6 sm:p-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      {/* DIMMED WINDOWS SKYLINE BAND -> "LEAVE YOUR LIGHT ON" (OPEN CANVAS, NO OUTER BOX) */}
+      <div className="border-b border-white/10 bg-gradient-to-b from-[#080a07] to-[#050604] px-4 py-14 sm:px-6">
+        <div className="mx-auto max-w-5xl flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="space-y-3">
             {/* Row of mostly dimmed windows + 1 warm lit beacon */}
             <div className="flex items-center gap-2">

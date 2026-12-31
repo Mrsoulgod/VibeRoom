@@ -256,132 +256,129 @@ export function LitBuildingHero() {
           </div>
         </div>
 
-        {/* RIGHT: THE LIT APARTMENT BUILDING (PEEK INSIDE WINDOWS) */}
-        <div className="lg:col-span-6">
-          <div className="relative mx-auto max-w-xl rounded-t-3xl border-2 border-white/15 bg-gradient-to-b from-[#131712] to-[#0a0c09] p-4 sm:p-5 shadow-[0_30px_90px_rgba(0,0,0,0.9)]">
-            {/* Roof Parapet & Warm Rooftop Sign */}
-            <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3 font-mono text-[10px]">
-              <span className="text-[#facc15] font-bold">VIBEROOM · 420 NIGHT STUDIO</span>
-              <span className="text-[#9da694]">Hover any lit window → Knock</span>
-            </div>
+        {/* RIGHT: OPEN FLOATING STUDIO WINDOWS (NO OUTER BUILDING BOX) */}
+        <div className="lg:col-span-6 space-y-5">
+          <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px]">
+            <span className="text-[#facc15] font-bold">NIGHT STUDIO WINDOWS</span>
+            <span className="text-[#9da694]">Hover any lit pane → Knock</span>
+          </div>
 
-            {/* 4x3 Illuminated Building Window Grid */}
-            <div className="grid grid-cols-3 gap-3">
-              {WINDOWS.map((w) => {
-                const isSelected = activeWin.id === w.id;
-                const knocked = knockedIds.includes(w.id);
-                return (
-                  <div
-                    key={w.id}
-                    onMouseEnter={() => w.lit && setActiveWin(w)}
-                    onClick={() => w.lit && setActiveWin(w)}
-                    role={w.lit ? 'button' : undefined}
-                    tabIndex={w.lit ? 0 : undefined}
-                    onKeyDown={(e) => {
-                      if (w.lit && (e.key === 'Enter' || e.key === ' ')) {
-                        e.preventDefault();
-                        setActiveWin(w);
-                      }
-                    }}
-                    className={`group relative h-24 sm:h-28 overflow-hidden rounded-lg border-2 p-2.5 text-left transition-all duration-200 ${toneStyle(
-                      w.tone,
-                      w.lit
-                    )} ${
-                      w.lit
-                        ? `cursor-pointer hover:-translate-y-0.5 ${
-                            isSelected ? 'ring-2 ring-[#f3eedc]/80 scale-[1.02]' : ''
-                          }`
-                        : 'opacity-45'
-                    }`}
-                  >
-                    {/* Window Mullion Crossbars */}
-                    <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-black/35" />
-                    <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-black/25" />
+          {/* 4x3 Floating Illuminated Windows Directly on Canvas */}
+          <div className="grid grid-cols-3 gap-3.5">
+            {WINDOWS.map((w) => {
+              const isSelected = activeWin.id === w.id;
+              const knocked = knockedIds.includes(w.id);
+              return (
+                <div
+                  key={w.id}
+                  onMouseEnter={() => w.lit && setActiveWin(w)}
+                  onClick={() => w.lit && setActiveWin(w)}
+                  role={w.lit ? 'button' : undefined}
+                  tabIndex={w.lit ? 0 : undefined}
+                  onKeyDown={(e) => {
+                    if (w.lit && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
+                      setActiveWin(w);
+                    }
+                  }}
+                  className={`group relative h-24 sm:h-28 overflow-hidden rounded-lg p-2.5 text-left transition-all duration-200 ${toneStyle(
+                    w.tone,
+                    w.lit
+                  )} ${
+                    w.lit
+                      ? `cursor-pointer hover:-translate-y-0.5 ${
+                          isSelected ? 'ring-1 ring-[#f3eedc]/70 scale-[1.02]' : ''
+                        }`
+                      : 'opacity-30'
+                  }`}
+                >
+                  {/* Window Mullion Crossbars */}
+                  <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-black/30" />
+                  <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-black/25" />
 
-                    {w.lit ? (
-                      <div className="relative z-10 flex h-full flex-col justify-between">
-                        <div className="flex items-center justify-between gap-1 font-mono text-[9px]">
-                          <span className="truncate font-bold text-[#f3efe4]">@{w.handle}</span>
-                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8ce619] animate-window-glow" />
-                        </div>
-                        <div className="line-clamp-2 text-[10px] font-semibold leading-tight text-[#f3efe4]/90">
-                          {w.project}
-                        </div>
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="truncate font-mono text-[8px] text-[#facc15]">
-                            {w.mood}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={(e) => handleKnock(w, e)}
-                            className={`rounded px-1.5 py-0.5 font-mono text-[8px] font-black transition ${
-                              knocked
-                                ? 'bg-[#8ce619] text-[#141711]'
-                                : 'bg-black/60 text-white hover:bg-[#facc15] hover:text-[#141711]'
-                            }`}
-                          >
-                            {knocked ? 'Knocked' : 'Knock'}
-                          </button>
-                        </div>
+                  {w.lit ? (
+                    <div className="relative z-10 flex h-full flex-col justify-between">
+                      <div className="flex items-center justify-between gap-1 font-mono text-[9px]">
+                        <span className="truncate font-bold text-[#f3efe4]">@{w.handle}</span>
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8ce619] animate-window-glow" />
                       </div>
-                    ) : (
-                      <div className="flex h-full items-end justify-between font-mono text-[8px] text-zinc-700">
-                        <span>{w.floor.split('·')[0]}</span>
-                        <span>zzZ</span>
+                      <div className="line-clamp-2 text-[10px] font-semibold leading-tight text-[#f3efe4]/90">
+                        {w.project}
                       </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* PEEK INSIDE DRAWER CARD (shows hovered/knocked window details) */}
-            <div
-              key={activeWin.id}
-              className="animate-fade-up mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/15 bg-[#090c08]/95 p-3.5"
-            >
-              <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
-                  <span className="text-[#facc15] font-bold">{activeWin.floor}</span>
-                  <span className="text-zinc-500">·</span>
-                  <span className="text-[#8ce619] font-bold">@{activeWin.handle}</span>
-                  <span className="inline-flex items-center gap-1 rounded bg-white/10 px-1.5 py-0.5 text-[9px] text-[#f3efe4]">
-                    <Coffee className="h-2.5 w-2.5 text-[#facc15]" />
-                    {activeWin.mood}
-                  </span>
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="truncate font-mono text-[8px] text-[#facc15]">
+                          {w.mood}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={(e) => handleKnock(w, e)}
+                          className={`rounded px-1.5 py-0.5 font-mono text-[8px] font-black transition ${
+                            knocked
+                              ? 'bg-[#8ce619] text-[#141711]'
+                              : 'bg-black/55 text-white hover:bg-[#facc15] hover:text-[#141711]'
+                          }`}
+                        >
+                          {knocked ? 'Knocked' : 'Knock'}
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex h-full items-end justify-between font-mono text-[8px] text-zinc-700">
+                      <span>{w.floor.split('·')[0]}</span>
+                      <span>zzZ</span>
+                    </div>
+                  )}
                 </div>
-                <p className="text-xs font-bold text-white">{activeWin.project}</p>
-                {knockedIds.includes(activeWin.id) && (
-                  <p className="text-[11px] font-semibold text-[#8ce619]">
-                    {activeWin.knockReply}
-                  </p>
-                )}
-              </div>
+              );
+            })}
+          </div>
 
-              <button
-                type="button"
-                onClick={(e) =>
-                  knockedIds.includes(activeWin.id)
-                    ? setAuthModalOpen(true)
-                    : handleKnock(activeWin, e)
-                }
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-[#141711] px-3.5 py-2 text-xs font-black transition ${
-                  knockedIds.includes(activeWin.id)
-                    ? 'vibe-accent-grad'
-                    : 'bg-[#facc15] text-[#141711] hover:bg-[#8ce619]'
-                }`}
-              >
-                {knockedIds.includes(activeWin.id) ? (
-                  <>
-                    <Check className="h-3.5 w-3.5" /> Enter Window
-                  </>
-                ) : (
-                  <>
-                    <BellRing className="h-3.5 w-3.5" /> Knock
-                  </>
-                )}
-              </button>
+          {/* OPEN PEEK INSIDE LINE BELOW WINDOWS (NO CARD BORDER) */}
+          <div
+            key={activeWin.id}
+            className="animate-fade-up flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-3.5"
+          >
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+                <span className="text-[#facc15] font-bold">{activeWin.floor}</span>
+                <span className="text-zinc-500">·</span>
+                <span className="text-[#8ce619] font-bold">@{activeWin.handle}</span>
+                <span className="inline-flex items-center gap-1 text-[9px] text-[#cfd6c8]">
+                  <Coffee className="h-2.5 w-2.5 text-[#facc15]" />
+                  {activeWin.mood}
+                </span>
+              </div>
+              <p className="text-xs font-bold text-white">{activeWin.project}</p>
+              {knockedIds.includes(activeWin.id) && (
+                <p className="text-[11px] font-semibold text-[#8ce619]">
+                  {activeWin.knockReply}
+                </p>
+              )}
             </div>
+
+            <button
+              type="button"
+              onClick={(e) =>
+                knockedIds.includes(activeWin.id)
+                  ? setAuthModalOpen(true)
+                  : handleKnock(activeWin, e)
+              }
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-black transition ${
+                knockedIds.includes(activeWin.id)
+                  ? 'bg-[#8ce619] text-[#141711]'
+                  : 'bg-[#facc15] text-[#141711] hover:bg-[#8ce619]'
+              }`}
+            >
+              {knockedIds.includes(activeWin.id) ? (
+                <>
+                  <Check className="h-3.5 w-3.5" /> Enter Window
+                </>
+              ) : (
+                <>
+                  <BellRing className="h-3.5 w-3.5" /> Knock
+                </>
+              )}
+            </button>
           </div>
         </div>
       </div>

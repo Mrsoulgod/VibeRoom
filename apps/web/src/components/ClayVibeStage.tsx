@@ -121,9 +121,9 @@ export function ClayVibeStage({ progress }: ClayVibeStageProps) {
           </p>
         </div>
 
-        {/* SINGLE REFINED STAGGERED GALLERY STRIP (No double rows, no harsh white comic frames) */}
+        {/* SINGLE UNBOXED GALLERY STRIP (Borderless Photos + Open Canvas Type) */}
         <div
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 pb-4"
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5 pb-4"
           style={{
             transform: `translate3d(${subtleShift}px, 0, 0)`,
             transition: 'transform 160ms ease-out',
@@ -137,16 +137,12 @@ export function ClayVibeStage({ progress }: ClayVibeStageProps) {
                 key={item.id}
                 onMouseEnter={() => setActiveId(item.id)}
                 onClick={() => setActiveId(item.id)}
-                className={`group cursor-pointer rounded-xl border bg-[#111410] transition-all duration-300 hover:rotate-0 hover:-translate-y-1 ${
-                  item.offsetClass
-                } ${
-                  isActive
-                    ? 'border-[#facc15]/55 shadow-[0_18px_40px_rgba(0,0,0,0.65)]'
-                    : 'border-white/10 opacity-85 hover:border-white/25 hover:opacity-100'
+                className={`group cursor-pointer space-y-3 transition-all duration-300 hover:-translate-y-1 ${
+                  isActive ? 'opacity-100' : 'opacity-75 hover:opacity-100'
                 }`}
               >
-                {/* Matte 4:3 Photograph */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[11px] bg-[#070907]">
+                {/* Borderless Matte 4:3 Photograph */}
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#070907]">
                   <img
                     src={item.imageUrl}
                     alt={item.imageAlt}
@@ -155,10 +151,10 @@ export function ClayVibeStage({ progress }: ClayVibeStageProps) {
                       isActive ? 'scale-[1.03] brightness-100' : 'brightness-90 group-hover:brightness-100'
                     }`}
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111410] via-transparent to-black/25" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20" />
 
                   <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between font-mono text-[9px]">
-                    <span className="rounded-full bg-black/65 px-2 py-0.5 text-[#f3efe4]/90 backdrop-blur-sm">
+                    <span className="rounded-full bg-black/60 px-2 py-0.5 text-[#f3efe4]/90 backdrop-blur-sm">
                       {item.timestamp}
                     </span>
                     <button
@@ -176,9 +172,9 @@ export function ClayVibeStage({ progress }: ClayVibeStageProps) {
                   </div>
                 </div>
 
-                {/* Quiet Editorial Caption */}
-                <div className="p-3.5 space-y-1.5">
-                  <div className="font-mono text-[9px] uppercase tracking-wider text-[#8ce619]/85">
+                {/* Open Typography Directly on Canvas (No Surrounding Box) */}
+                <div className="space-y-1">
+                  <div className="font-mono text-[9px] uppercase tracking-wider text-[#8ce619]/90">
                     {item.sceneTag}
                   </div>
                   <p className="text-[12px] leading-snug text-[#dcd7ca]">
@@ -190,11 +186,11 @@ export function ClayVibeStage({ progress }: ClayVibeStageProps) {
           })}
         </div>
 
-        {/* WHISPER-QUIET NARROW FOOTNOTE BAR (Replaces clunky yellow sticky slab) */}
-        <div className="mx-auto max-w-2xl">
+        {/* OPEN HAIRLINE FOOTNOTE (NO BOUNDARY BOX) */}
+        <div className="mx-auto max-w-2xl border-t border-white/10 pt-5">
           <div
             key={activeMoment.id}
-            className="animate-fade-up flex flex-col justify-between gap-3 rounded-2xl border border-white/10 bg-[#121510]/90 px-5 py-4 sm:flex-row sm:items-center"
+            className="animate-fade-up flex flex-col justify-between gap-3 sm:flex-row sm:items-center"
           >
             <div className="space-y-0.5">
               <div className="font-mono text-[10px] uppercase tracking-wider text-[#facc15]">
