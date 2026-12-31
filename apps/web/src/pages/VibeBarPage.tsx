@@ -684,8 +684,8 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
   return (
     <main className="vibe-cork-surface min-h-[calc(100vh-3rem)] px-4 py-7 sm:px-8">
       <div className="mx-auto max-w-6xl space-y-7">
-        {/* FLAGSHIP VIBE BAR BANNER (OPEN ALABASTER SURFACE, NO STICKY CAGES) */}
-        <section className="rounded-3xl bg-[#f7f4ec] p-6 sm:p-8 text-[#141711] space-y-6">
+        {/* FLAGSHIP VIBE BAR BANNER + 1M SHARD TELEMETRY */}
+        <section className="vibe-paper-note vibe-tape-strip animate-pop-in vibe-zine-cut p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-start justify-between gap-5">
             <div className="space-y-2.5 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase">
@@ -796,8 +796,8 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
         </section>
 
         {/* CHECK-IN SLIP & LIVE MULTI-APP WINDOW */}
-        <div className="grid gap-10 lg:grid-cols-12">
-          <section className="lg:col-span-5 space-y-4">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <section className="lg:col-span-5 rounded-2xl border-2 border-white/15 bg-[#121610] p-6 space-y-4 vibe-stamp-shadow">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-lg font-black text-white">Put Your App in The Window</h2>
               <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#8ce619]">
@@ -1020,7 +1020,7 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
                     </p>
                   </div>
                 ) : (
-                  filteredCheckins.map((c) => {
+                  filteredCheckins.map((c, idx) => {
                     const isSelf = c.username === myHandle;
                     const handles = [myHandle, c.username].sort().join('-');
                     const displayAppName = c.app_name || c.building_summary;
@@ -1028,11 +1028,13 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
                     return (
                       <article
                         key={c.id}
-                        className="flex flex-col justify-between border-b border-white/10 pb-6 space-y-3 transition"
+                        className={`vibe-tilt-card ${
+                          idx % 2 === 0 ? 'tilt-n05 vibe-zine-cut' : 'tilt-p05 vibe-zine-cut-alt'
+                        } flex flex-col justify-between overflow-hidden border-2 border-white/15 bg-[#121610] vibe-stamp-shadow hover:border-[#8ce619]/60`}
                       >
                       <div>
-                        {/* 1. BORDERLESS THUMBNAIL */}
-                        <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#070a06]">
+                        {/* 1. THUMBNAIL */}
+                        <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-[#070a06]">
                           {c.thumbnail_url ? (
                             <img
                               src={c.thumbnail_url}
@@ -1065,8 +1067,8 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
                           </span>
                         </div>
 
-                        {/* 2. APP NAME + WHO IT'S FOR + CORE FEATURES (OPEN CANVAS TYPE) */}
-                        <div className="pt-3 space-y-2">
+                        {/* 2. APP NAME + WHO IT'S FOR + CORE FEATURES */}
+                        <div className="p-4 space-y-2.5">
                           <div className="flex items-start justify-between gap-2">
                             <div>
                               <h3 className="font-display text-base font-black text-white leading-tight">
@@ -1082,24 +1084,36 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
                           </div>
 
                           {c.highlight_feature && (
-                            <div className="font-mono text-[10px] font-bold text-[#8ce619]">
+                            <div className="inline-flex items-center gap-1 rounded-md border border-[#8ce619]/40 bg-[#8ce619]/10 px-2 py-0.5 font-mono text-[9px] font-bold text-[#8ce619]">
                               KEY FEATURE · {c.highlight_feature}
                             </div>
                           )}
 
                           {c.target_audience && (
-                            <p className="text-[11px] text-[#e5dec7]">
+                            <div className="rounded-lg border border-[#facc15]/30 bg-[#facc15]/10 px-2.5 py-1.5 text-[11px] text-[#fde68a]">
                               <span className="font-mono text-[9px] font-black uppercase text-[#facc15]">
                                 Who it&apos;s for:{' '}
                               </span>
                               {c.target_audience}
-                            </p>
+                            </div>
                           )}
 
                           {features.length > 0 && (
-                            <p className="text-[11px] text-[#b4beac]">
-                              {features.join(' · ')}
-                            </p>
+                            <div className="space-y-1">
+                              <div className="font-mono text-[9px] font-bold uppercase text-[#9da694]">
+                                Core Features
+                              </div>
+                              <div className="flex flex-wrap gap-1.5">
+                                {features.map((feat) => (
+                                  <span
+                                    key={feat}
+                                    className="rounded-md border border-white/10 bg-[#0b0d0a] px-2 py-0.5 text-[10px] font-medium text-[#f3efe4]"
+                                  >
+                                    • {feat}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
                           )}
 
                           <p className="text-[11px] text-[#c6cebf]">
@@ -1110,7 +1124,7 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
                       </div>
 
                       {/* 3. DEPLOYED LINK / WHATSAPP LINK / CRITIQUE OR HELP ACTIONS */}
-                      <div className="pt-2 space-y-2">
+                      <div className="border-t border-white/10 bg-[#0d100b] p-3 space-y-2">
                         <div className="flex flex-wrap gap-2">
                           {c.deployed_url && (
                             <a

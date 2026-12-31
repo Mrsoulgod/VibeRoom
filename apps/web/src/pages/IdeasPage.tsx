@@ -220,8 +220,8 @@ export function IdeasPage({ onAwardXp }: IdeasPageProps) {
   return (
     <main className="vibe-kraft-board min-h-[calc(100vh-3rem)] px-4 py-7 sm:px-8">
       <div className="mx-auto max-w-6xl space-y-7">
-        {/* TOP HEADER (UNBOXED OPEN CREAM CANVAS) */}
-        <section className="rounded-3xl bg-[#f7f4ec] p-6 sm:p-7 text-[#141711] space-y-4">
+        {/* TOP HEADER */}
+        <section className="vibe-paper-note vibe-tape-strip vibe-tilt-card tilt-n05 vibe-zine-cut p-6 sm:p-7 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 rounded bg-[#141711] px-2.5 py-1 font-mono text-[10px] font-black text-[#8ce619]">
@@ -351,7 +351,7 @@ export function IdeasPage({ onAwardXp }: IdeasPageProps) {
             </div>
 
             {/* Filters */}
-            <div className="space-y-2 border-y border-white/10 py-3">
+            <div className="space-y-2 rounded-xl border border-white/10 bg-[#121610] p-3">
               <div className="flex flex-wrap gap-1.5">
                 {['ALL', 'nominated', 'under_consideration', 'proposed', 'building', 'shipped'].map((st) => (
                   <button
@@ -408,7 +408,7 @@ export function IdeasPage({ onAwardXp }: IdeasPageProps) {
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-white/10 border-y border-white/10">
+              <div className="space-y-4">
                 {filteredProposals.map((item) => {
                   const hasUpvoted = item.upvotes_by.includes(myHandle);
                   const hasNominated = item.nominated_by.includes(myHandle);
@@ -418,7 +418,7 @@ export function IdeasPage({ onAwardXp }: IdeasPageProps) {
                   return (
                     <article
                       key={item.id}
-                      className="py-6 space-y-3.5 transition"
+                      className="rounded-2xl border border-white/15 bg-[#121610] p-5 space-y-3.5 transition hover:border-[#8ce619]/45"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="space-y-1">

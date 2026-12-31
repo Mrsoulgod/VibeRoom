@@ -588,11 +588,11 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
           </div>
         </section>
 
-        {/* 30-SECOND APP DISCOVERY STRIP (UNBOXED HAIRLINE GRID) */}
-        <section className="grid grid-cols-2 divide-y sm:grid-cols-4 sm:divide-y-0 sm:divide-x divide-white/10 border-y border-white/10 py-3">
+        {/* 30-SECOND APP DISCOVERY BAR */}
+        <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           <Link
             to="/vibe-bar"
-            className="px-3 py-2 transition hover:bg-white/[0.02]"
+            className="vibe-tilt-card tilt-n1 vibe-zine-cut border border-[#facc15]/40 bg-gradient-to-br from-[#161b12] to-[#0f130d] p-3 hover:border-[#facc15]"
           >
             <div className="font-mono text-[9px] font-black text-[#facc15]">VIBE BAR WINDOW</div>
             <div className="mt-0.5 truncate text-xs font-black text-white">Submit Your App</div>
@@ -600,7 +600,7 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
           </Link>
           <Link
             to="/dashboard"
-            className="px-3 py-2 transition hover:bg-white/[0.02]"
+            className="vibe-tilt-card tilt-p05 vibe-zine-cut-alt border border-white/12 bg-[#121610] p-3 hover:border-[#8ce619]"
           >
             <div className="font-mono text-[9px] font-bold text-[#8ce619]">SHOWCASE BOARD</div>
             <div className="mt-0.5 truncate text-xs font-black text-white">Visibility &amp; Karma</div>
@@ -610,7 +610,7 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
           </Link>
           <Link
             to="/arcade"
-            className="px-3 py-2 transition hover:bg-white/[0.02]"
+            className="vibe-tilt-card tilt-n05 vibe-zine-cut border border-white/12 bg-[#121610] p-3 hover:border-[#facc15]"
           >
             <div className="font-mono text-[9px] font-bold text-[#ff6242]">PLAYABLE GAMES</div>
             <div className="mt-0.5 truncate text-xs font-black text-white">Playable.sh Arcade</div>
@@ -618,7 +618,7 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
           </Link>
           <Link
             to="/ideas"
-            className="px-3 py-2 transition hover:bg-white/[0.02]"
+            className="vibe-tilt-card tilt-p1 vibe-zine-cut-alt border border-[#8ce619]/35 bg-[#121610] p-3 hover:border-[#8ce619]"
           >
             <div className="font-mono text-[9px] font-bold text-[#8ce619]">IDEATE &amp; NOMINATE</div>
             <div className="mt-0.5 truncate text-xs font-black text-white">Propose Platform Idea</div>
@@ -626,8 +626,8 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
           </Link>
         </section>
 
-        {/* INTERACTIVE PLATFORM CAPABILITIES EXPLORER (UNBOXED OPEN FLOW) */}
-        <section className="border-b border-white/10 pb-6 space-y-4">
+        {/* INTERACTIVE PLATFORM CAPABILITIES EXPLORER */}
+        <section className="overflow-hidden rounded-2xl border border-white/12 bg-[#10140f] p-4 sm:p-5 space-y-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 font-mono text-[10px] font-black uppercase tracking-wider text-[#8ce619]">
               <Cpu className="h-3.5 w-3.5" />
@@ -636,7 +636,7 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
             <span className="font-mono text-[10px] text-zinc-500">Click any tool to inspect</span>
           </div>
 
-          <div className="flex gap-3 overflow-x-auto border-b border-white/10 pb-2">
+          <div className="flex gap-1.5 overflow-x-auto pb-1">
             {PLATFORM_CAPABILITIES.map((cap) => {
               const Icon = cap.icon;
               const active = cap.id === activeCapability.id;
@@ -645,10 +645,10 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
                   key={cap.id}
                   type="button"
                   onClick={() => setActiveCapId(cap.id)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 pb-1 text-[11px] font-bold transition ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[11px] font-bold transition ${
                     active
-                      ? 'border-b-2 border-[#8ce619] text-white'
-                      : 'text-zinc-500 hover:text-white'
+                      ? 'border-[#8ce619] bg-[#8ce619]/15 text-white'
+                      : 'border-white/10 bg-[#0b0d0a] text-zinc-400 hover:text-white'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" style={{ color: cap.accent }} />
@@ -660,23 +660,23 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
 
           <div
             key={activeCapability.id}
-            className="animate-fade-up flex flex-col justify-between gap-4 pt-1 sm:flex-row sm:items-center"
+            className="animate-fade-up flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-[#0a0d09] p-4 sm:flex-row sm:items-center"
           >
             <div className="space-y-1">
               <span
-                className="inline-block font-mono text-[9px] font-black uppercase tracking-wider"
-                style={{ color: activeCapability.accent }}
+                className="inline-block rounded px-1.5 py-0.5 font-mono text-[9px] font-black text-[#141711]"
+                style={{ backgroundColor: activeCapability.accent }}
               >
                 {activeCapability.badge}
               </span>
-              <h3 className="font-display text-lg font-black text-white">
+              <h3 className="font-display text-base font-black text-white">
                 {activeCapability.title}
               </h3>
               <p className="text-xs leading-relaxed text-[#b4beac]">{activeCapability.desc}</p>
             </div>
             <Link
               to={activeCapability.to}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#8ce619] px-4 py-2 font-mono text-[11px] font-black text-[#141711] transition hover:bg-[#facc15]"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#8ce619]/50 bg-[#8ce619]/15 px-3.5 py-2 font-mono text-[11px] font-bold text-[#8ce619] transition hover:bg-[#8ce619] hover:text-[#141711]"
             >
               {activeCapability.cta}
               <ArrowRight className="h-3.5 w-3.5" />
@@ -684,8 +684,8 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
           </div>
         </section>
 
-        {/* POSTED APPLICATIONS DIRECTORY (OPEN HAIRLINE ROWS, NO BOUNDARY BOXES) */}
-        <section className="space-y-4">
+        {/* POSTED APPLICATIONS DIRECTORY WITH CATEGORY FILTERS */}
+        <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="flex items-center gap-2 font-display text-base font-black text-white">
@@ -707,10 +707,10 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
                 key={cat}
                 type="button"
                 onClick={() => setAppFilter(cat)}
-                className={`shrink-0 rounded-full px-3 py-1 font-mono text-[10px] font-bold transition ${
+                className={`shrink-0 rounded-lg border px-2.5 py-1 font-mono text-[10px] font-bold transition ${
                   appFilter === cat
-                    ? 'bg-[#facc15] text-[#141711]'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'border-[#facc15] bg-[#facc15] text-[#141711]'
+                    : 'border-white/10 bg-[#121610] text-zinc-400 hover:text-white'
                 }`}
               >
                 {cat}
@@ -718,15 +718,17 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
             ))}
           </div>
 
-          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 border-t border-white/10 pt-5">
-            {filteredApps.slice(0, 4).map((app) => (
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            {filteredApps.slice(0, 4).map((app, idx) => (
               <article
                 key={app.id}
-                className="group flex flex-col justify-between border-b border-white/10 pb-5 space-y-2.5"
+                className={`group vibe-tilt-card ${
+                  idx % 2 === 0 ? 'tilt-n05 vibe-zine-cut' : 'tilt-p05 vibe-zine-cut-alt'
+                } flex flex-col justify-between overflow-hidden border border-white/12 bg-gradient-to-b from-[#131811] to-[#0e120d] p-4 space-y-3 hover:border-[#8ce619]/60 vibe-stamp-shadow`}
               >
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 font-mono text-[9px]">
-                    <span className="font-black uppercase text-[#facc15]">
+                    <span className="rounded bg-[#facc15] px-2 py-0.5 font-black text-[#141711]">
                       {app.project_type}
                     </span>
                     <span className="text-[#9da694]">{app.built_with}</span>
@@ -737,7 +739,7 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
                       {app.app_name || app.building_summary}
                     </h3>
                     {app.highlight_feature && (
-                      <div className="mt-0.5 inline-flex items-center gap-1 font-mono text-[10px] font-bold text-[#8ce619]">
+                      <div className="mt-1 inline-flex items-center gap-1 font-mono text-[10px] font-bold text-[#8ce619]">
                         <Zap className="h-3 w-3 shrink-0" />
                         {app.highlight_feature}
                       </div>
@@ -745,20 +747,27 @@ export function CommunityPage({ onAwardXp }: CommunityPageProps) {
                   </div>
 
                   {app.core_features && app.core_features.length > 0 && (
-                    <p className="text-[11px] text-[#c6cebf]">
-                      {app.core_features.slice(0, 3).join(' · ')}
-                    </p>
+                    <div className="flex flex-wrap gap-1">
+                      {app.core_features.slice(0, 3).map((feat) => (
+                        <span
+                          key={feat}
+                          className="rounded border border-white/10 bg-[#080b07] px-1.5 py-0.5 text-[10px] text-[#d4dcd0]"
+                        >
+                          {feat}
+                        </span>
+                      ))}
+                    </div>
                   )}
 
                   {app.target_audience && (
-                    <p className="text-[11px] text-[#9da694]">
+                    <div className="rounded-lg border border-white/10 bg-[#090c08] px-2.5 py-1.5 text-[11px] text-[#c6cebf]">
                       <span className="font-mono text-[9px] font-bold uppercase text-[#facc15]">For: </span>
                       {app.target_audience}
-                    </p>
+                    </div>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-1 font-mono text-[10px]">
+                <div className="flex items-center justify-between border-t border-white/10 pt-2.5 font-mono text-[10px]">
                   {app.deployed_url ? (
                     <a
                       href={app.deployed_url}

@@ -72,9 +72,14 @@ export function Footer() {
           {/* Club Spaces */}
           <div className="space-y-3">
             <h3 className="font-mono text-[11px] font-bold uppercase tracking-wider text-white">
-              Inside The Building
+              Inside VibeRoom
             </h3>
             <ul className="space-y-2.5">
+              <li>
+                <a href="/#scrolly-features" className="hover:text-[#8ce619]">
+                  System Blueprint &amp; Features
+                </a>
+              </li>
               <li>
                 <a href="/#vibe-hour" className="hover:text-[#8ce619]">
                   Tonight&apos;s Vibe Hour (1–2 PM ET)
@@ -83,11 +88,6 @@ export function Footer() {
               <li>
                 <a href="/#just-shipped" className="hover:text-[#8ce619]">
                   Just Shipped Launches
-                </a>
-              </li>
-              <li>
-                <a href="/#stuck-now" className="hover:text-[#8ce619]">
-                  Stuck Right Now Board
                 </a>
               </li>
               <li>

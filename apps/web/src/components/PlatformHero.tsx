@@ -159,11 +159,11 @@ export function PlatformHero() {
           </div>
 
           <nav className="hidden items-center gap-6 text-xs font-semibold text-neutral-700 md:flex">
+            <a href="#scrolly-features" className="transition hover:text-[#141711]">
+              Blueprint
+            </a>
             <a href="#vibe-hour" className="transition hover:text-[#141711]">
               Vibe Hour
-            </a>
-            <a href="#lit-building" className="transition hover:text-[#141711]">
-              Peek Inside
             </a>
             <a href="#just-shipped" className="transition hover:text-[#141711]">
               Just Shipped
