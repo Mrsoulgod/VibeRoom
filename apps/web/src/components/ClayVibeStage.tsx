@@ -244,24 +244,28 @@ export function ClayVibeStage({ progress }: ClayVibeStageProps) {
         <div className="vibe-film-perfs mt-2 opacity-45" />
       </div>
 
-      {/* OFFSET SMALLER CONTRAST NOTE (Asymmetric Right Tuck) */}
-      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 flex justify-end">
+      {/* ALIGNED CURE BAR UNDER MEME FILMSTRIP */}
+      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
         <div
           key={selectedMeme.id}
-          className="vibe-paper-note vibe-tape-strip animate-fade-up vibe-zine-cut max-w-lg flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center"
+          className="vibe-paper-note vibe-tape-strip animate-fade-up vibe-zine-cut flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center"
         >
-          <div className="space-y-1">
+          <div className="space-y-0.5">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-black uppercase text-neutral-700">
-              <span>@{selectedMeme.handle}</span>
-              <span>·</span>
+              <span className="rounded bg-[#141711] px-2 py-0.5 text-[#8ce619]">
+                @{selectedMeme.handle} → VIBEROOM FIX
+              </span>
               <span className="inline-flex items-center gap-1">
-                <Repeat2 className="h-3 w-3" /> Tap any frame
+                <Repeat2 className="h-3 w-3" /> Hover strip to pause · Tap any meme
               </span>
             </div>
             <p className="text-xs font-bold leading-relaxed text-[#141711]">
               {selectedMeme.viberoomCure}
             </p>
           </div>
+          <span className="shrink-0 rounded-lg border-2 border-[#141711] bg-[#facc15] px-3 py-1 font-mono text-[10px] font-black text-[#141711]">
+            24h Human Feedback
+          </span>
         </div>
       </div>
     </div>
