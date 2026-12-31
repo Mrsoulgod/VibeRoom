@@ -840,7 +840,18 @@ export function VibeBarPage({ onAwardXp }: VibeBarPageProps) {
                     onChange={(e) => setBuiltWith(e.target.value)}
                     className="mt-1 w-full rounded-lg border border-white/15 bg-[#0b0d0a] px-2.5 py-2 text-xs text-white"
                   >
-                    {['Claude Code', 'Antigravity', 'Cursor', 'Lovable', 'Bolt.new', 'Windsurf'].map((t) => (
+                    {[
+                      'Claude Code',
+                      'Antigravity',
+                      'Cursor',
+                      'OpenAI Codex',
+                      'Windsurf',
+                      'Lovable',
+                      'Bolt.new',
+                      'v0 by Vercel',
+                      'Replit Agent',
+                      'Devin',
+                    ].map((t) => (
                       <option key={t} value={t}>{t}</option>
                     ))}
                   </select>
