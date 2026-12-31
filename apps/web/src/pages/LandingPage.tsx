@@ -231,11 +231,11 @@ export function LandingPage() {
               <div className="rounded-[calc(1.5rem-2px)] bg-[#10130e]">
                 <div className="flex items-center justify-between border-b border-white/10 px-5 py-2.5 font-mono text-[10px]">
                   <span className="text-[#8ce619]">
-                    INTERACTIVE VIBE BAR PREVIEW · {Math.round(heroProgress * 100)}%
+                    BUILDER REALITY MEME REEL · {Math.round(heroProgress * 100)}%
                   </span>
                   <div className="flex items-center gap-3">
                     <span className="hidden text-[#facc15] sm:inline">
-                      Scroll to preview app selection → live 1v1 critique table
+                      Hover strips to pause · tap any meme or scroll
                     </span>
                     <div className="h-1.5 w-24 overflow-hidden rounded-full bg-white/10">
                       <div

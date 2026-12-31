@@ -365,6 +365,52 @@
   pointer-events: none;
 }
 
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-strip-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 42s linear infinite;
+}
+
+.animate-strip-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 46s linear infinite;
+}
+
+.strip-wrap:hover .animate-strip-left,
+.strip-wrap:hover .animate-strip-right {
+  animation-play-state: paused;
+}
+
+.vibe-film-perfs {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(243, 238, 220, 0.28) 0px,
+    rgba(243, 238, 220, 0.28) 12px,
+    transparent 12px,
+    transparent 24px
+  );
+  height: 7px;
+}
+
 .vibe-rolling-frame {
   position: relative;
   border-radius: 1.5rem;
