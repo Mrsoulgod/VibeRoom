@@ -151,13 +151,13 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
       <div className="space-y-4 p-3.5">
         <div className="flex items-center justify-between px-1 pt-0.5">
           <Link to="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-2.5">
-            <span className="vibe-accent-grad flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-[#141711] vibe-stamp-shadow">
+            <span className="vibe-accent-grad flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow">
               <Radio className="h-4 w-4" />
             </span>
             {!collapsed && (
               <div>
-                <span className="font-display text-base font-black tracking-tight text-white">VibeRoom</span>
-                <span className="ml-1.5 rounded bg-[#facc15] px-1 py-0.5 font-mono text-[8px] font-black text-[#141711]">
+                <span className="font-display text-base font-semibold tracking-tight text-white">VibeRoom</span>
+                <span className="ml-1.5 rounded-full bg-[#facc15] px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#050806]">
                   CLUB
                 </span>
               </div>
@@ -228,15 +228,15 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
                 key={item.to}
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
-                className={`group flex items-center gap-3 px-2.5 py-2 transition ${
+                className={`group flex items-center gap-3 rounded-xl px-2.5 py-2 transition ${
                   active
-                    ? 'vibe-zine-cut tilt-n05 border-2 border-[#141711] bg-[#8ce619] text-[#141711] vibe-stamp-shadow'
-                    : 'rounded-xl border border-transparent text-[#c6cebf] hover:border-white/15 hover:bg-[#171b14] hover:text-white'
+                    ? 'bg-gradient-to-r from-[#bbf7d0] to-[#4ade80] text-[#051109] shadow-sm'
+                    : 'border border-transparent text-[#b8d4c1] hover:border-emerald-300/15 hover:bg-[#0d1811] hover:text-white'
                 }`}
               >
                 <Icon
                   className={`h-4 w-4 shrink-0 transition ${
-                    active ? 'text-[#141711]' : 'text-[#8ce619] group-hover:text-[#facc15]'
+                    active ? 'text-[#051109]' : 'text-[#4ade80] group-hover:text-[#facc15]'
                   }`}
                 />
                 {!collapsed && (
@@ -357,9 +357,9 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#0b0d0a] text-[#f3efe4]">
+    <div className="flex min-h-screen bg-[#050806] text-[#f2fbf5]">
       <aside
-        className={`hidden shrink-0 border-r-2 border-[#f3eedc]/12 transition-all duration-200 lg:block ${
+        className={`hidden shrink-0 border-r border-emerald-200/10 transition-all duration-200 lg:block ${
           collapsed ? 'w-16' : 'w-64'
         }`}
       >
@@ -368,13 +368,13 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="w-68 border-r-2 border-[#f3eedc]/15">{sidebarContent}</div>
-          <div className="flex-1 bg-black/70 backdrop-blur-xs" onClick={() => setMobileOpen(false)} />
+          <div className="w-68 border-r border-emerald-200/12">{sidebarContent}</div>
+          <div className="flex-1 bg-black/75 backdrop-blur-xs" onClick={() => setMobileOpen(false)} />
         </div>
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-12 items-center justify-between border-b-2 border-[#f3eedc]/10 bg-[#0d100c]/95 px-4 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 flex h-12 items-center justify-between border-b border-emerald-200/10 bg-[#060b08]/90 px-4 backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"

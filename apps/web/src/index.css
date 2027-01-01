@@ -9,35 +9,63 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --vibe-bg: #0b0d0a;
-    --vibe-sidebar: #10130e;
-    --vibe-surface: #151913;
-    --vibe-surface-hover: #1d231a;
-    --vibe-paper: #f3eedc;
-    --vibe-ink: #121510;
-    --vibe-border: rgba(243, 238, 220, 0.14);
-    --vibe-text: #f3efe4;
-    --vibe-muted: #9da694;
-    --vibe-lime: #8ce619;
+    --vibe-bg: #050806;
+    --vibe-sidebar: #080d0a;
+    --vibe-surface: #0c1510;
+    --vibe-surface-hover: #122118;
+    --vibe-paper: #eefaf2;
+    --vibe-ink: #051109;
+    --vibe-border: rgba(134, 239, 172, 0.14);
+    --vibe-text: #f2fbf5;
+    --vibe-muted: #8fae9a;
+    --vibe-lime: #4ade80;
+    --vibe-mint: #bbf7d0;
     --vibe-yellow: #facc15;
     --vibe-coral: #ff6242;
+    --ease-move: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body {
     position: relative;
-    background-color: #060807;
+    background-color: #050806;
+    /* Andreas.vision-inspired atmospheric depth in black -> emerald -> subtle mint dither */
+    background-image:
+      radial-gradient(ellipse 80% 50% at 22% -5%, rgba(34, 197, 94, 0.16), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 85% 8%, rgba(134, 239, 172, 0.1), transparent 62%),
+      radial-gradient(ellipse 40% 30% at 50% 0%, rgba(250, 204, 21, 0.045), transparent 60%),
+      radial-gradient(circle, rgba(187, 247, 208, 0.045) 1px, transparent 1px);
+    background-size: auto, auto, auto, 24px 24px;
     color: var(--vibe-text);
-    font-family: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-feature-settings: "liga", "kern";
+  }
+
+  /* Subtle analog dither grain overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   .font-display {
-    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-    letter-spacing: -0.03em;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    letter-spacing: -0.038em;
+    font-weight: 500;
+  }
+
+  .font-serif-italic {
+    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.015em;
   }
 
   code, pre, kbd, .font-mono {
-    font-family: "Cascadia Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
   ::-webkit-scrollbar {
@@ -215,77 +243,142 @@
   animation: beamSlide 3.2s linear infinite;
 }
 
-/* Clean Production Surface Utilities (Zero Whiteboard / Sticky-Note Artifacts) */
+/* Andreas.vision-inspired Black -> Emerald -> Light-Mint -> Crisp White + Pinch of Yellow */
 .vibe-paper-note {
-  background-color: #f4f5f2;
-  color: #111411;
-  border: 1px solid rgba(17, 20, 17, 0.14);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+  background: linear-gradient(155deg, #f5fcf7 0%, #dcfce7 100%);
+  color: #05140b;
+  border: 1px solid rgba(22, 163, 74, 0.24);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .vibe-kraft-board {
-  background-color: #080a08;
+  background-color: #060b08;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(34, 197, 94, 0.1), transparent 65%),
+    radial-gradient(circle, rgba(134, 239, 172, 0.04) 1px, transparent 1px);
+  background-size: auto, 24px 24px;
 }
 
 .vibe-cork-surface {
-  background-color: #060807;
+  background-color: #08100b;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 80% 10%, rgba(74, 222, 128, 0.08), transparent 65%),
+    radial-gradient(rgba(134, 239, 172, 0.075) 1px, transparent 1px);
+  background-size: auto, 22px 22px;
 }
 
 .vibe-tape-strip {
   position: relative;
 }
+.vibe-tape-strip::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 66px;
+  height: 14px;
+  border-radius: 3px;
+  background: rgba(250, 204, 21, 0.78);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
 
 .vibe-crt-scanlines {
-  display: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(187, 247, 208, 0.025) 0px,
+    rgba(187, 247, 208, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
 }
 
 .vibe-stamp-shadow {
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(134, 239, 172, 0.14);
 }
 
 .vibe-stamp-lime {
-  box-shadow: 0 10px 28px rgba(140, 230, 25, 0.14);
+  box-shadow:
+    0 14px 36px rgba(34, 197, 94, 0.18),
+    inset 0 0 0 1px rgba(74, 222, 128, 0.35);
 }
 
 .vibe-stamp-yellow {
-  box-shadow: 0 10px 28px rgba(250, 204, 21, 0.14);
+  box-shadow:
+    0 14px 36px rgba(250, 204, 21, 0.14),
+    inset 0 0 0 1px rgba(250, 204, 21, 0.35);
 }
 
 .vibe-stamp-coral {
-  box-shadow: 0 10px 28px rgba(255, 98, 66, 0.14);
+  box-shadow:
+    0 14px 36px rgba(255, 98, 66, 0.18),
+    inset 0 0 0 1px rgba(255, 98, 66, 0.35);
 }
 
 .vibe-stamp-paper {
-  box-shadow: 0 10px 28px rgba(243, 238, 220, 0.12);
+  box-shadow:
+    0 14px 36px rgba(238, 250, 242, 0.12),
+    inset 0 0 0 1px rgba(238, 250, 242, 0.25);
 }
 
+/* Human-made subtle tilts & zine index-card imperfections */
 .vibe-tilt-card {
   transition:
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 200ms ease,
-    background-color 200ms ease;
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+  will-change: transform;
 }
 
-.tilt-n1,
-.tilt-p1,
-.tilt-n2,
-.tilt-p2,
-.tilt-n05,
+.tilt-n1 {
+  transform: rotate(-0.9deg);
+}
+.tilt-p1 {
+  transform: rotate(0.8deg);
+}
+.tilt-n2 {
+  transform: rotate(-1.45deg);
+}
+.tilt-p2 {
+  transform: rotate(1.25deg);
+}
+.tilt-n05 {
+  transform: rotate(-0.42deg);
+}
 .tilt-p05 {
-  transform: none;
+  transform: rotate(0.45deg);
 }
 
 .vibe-tilt-card:hover {
-  transform: translateY(-2px);
+  transform: rotate(0deg) translateY(-3px);
 }
 
-.vibe-zine-cut,
+.vibe-zine-cut {
+  border-radius: 16px 4px 18px 6px;
+}
+
 .vibe-zine-cut-alt {
-  border-radius: 12px;
+  border-radius: 6px 18px 4px 16px;
 }
 
 .vibe-pin-dot {
   position: relative;
+}
+.vibe-pin-dot::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #fef08a 0%, #eab308 65%, #713f12 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
 }
 
 @keyframes marqueeLeft {
@@ -334,34 +427,6 @@
   height: 7px;
 }
 
-.vibe-caution-strip {
-  height: 10px;
-  background-image: repeating-linear-gradient(
-    -55deg,
-    rgba(250, 204, 21, 0.72) 0px,
-    rgba(250, 204, 21, 0.72) 8px,
-    rgba(11, 13, 10, 0.96) 8px,
-    rgba(11, 13, 10, 0.96) 16px
-  );
-}
-
-.font-editorial {
-  font-family: Georgia, "Times New Roman", Cambria, serif;
-}
-
-@keyframes windowFlicker {
-  0%, 100% {
-    opacity: 0.92;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.animate-window-glow {
-  animation: windowFlicker 4.5s ease-in-out infinite;
-}
-
 .vibe-rolling-frame {
   position: relative;
   border-radius: 1.5rem;
@@ -379,33 +444,42 @@
 }
 
 .vibe-surface-grad {
-  background: linear-gradient(160deg, rgba(22, 26, 20, 0.97) 0%, rgba(12, 15, 11, 0.98) 100%);
+  background: linear-gradient(160deg, rgba(12, 23, 16, 0.96) 0%, rgba(5, 10, 7, 0.98) 100%);
 }
 
 .vibe-accent-grad {
-  background: linear-gradient(135deg, #a7f832 0%, #8ce619 55%, #65c80d 100%);
-  color: #0b0e08;
+  background: linear-gradient(135deg, #bbf7d0 0%, #4ade80 55%, #22c55e 100%);
+  color: #041208;
 }
 
 .vibe-yellow-grad {
-  background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #eab308 100%);
-  color: #110e04;
+  background: linear-gradient(135deg, #fef08a 0%, #facc15 65%, #eab308 100%);
+  color: #09110a;
 }
 
 .vibe-story-ring {
-  background: linear-gradient(135deg, #facc15 0%, #a3e635 50%, #8ce619 100%);
+  background: linear-gradient(135deg, #facc15 0%, #4ade80 55%, #86efac 100%);
 }
 
 .vibe-lime-glow {
-  box-shadow: 0 10px 28px rgba(140, 230, 25, 0.22);
+  box-shadow: 0 12px 32px rgba(74, 222, 128, 0.22);
 }
 
 .vibe-grid-bg {
+  background-color: #050906;
   background-image:
-    linear-gradient(to right, rgba(243, 238, 220, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(243, 238, 220, 0.05) 1px, transparent 1px),
-    radial-gradient(rgba(140, 230, 25, 0.12) 1px, transparent 1px);
-  background-size: 48px 48px, 48px 48px, 16px 16px;
+    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(34, 197, 94, 0.11), transparent 70%),
+    linear-gradient(to right, rgba(134, 239, 172, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(134, 239, 172, 0.04) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+}
+
+.vibe-studio-pill {
+  background: rgba(9, 18, 12, 0.78);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(134, 239, 172, 0.18);
 }
 
 .vox-halftone {
