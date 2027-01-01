@@ -15,28 +15,28 @@ export const CODER_VEHICLES: CoderVehicleMeta[] = [
     id: 'camper',
     name: "VibeCamper '66",
     tagline: 'Pop-top laptop rig + rooftop Wi-Fi dish',
-    badge: 'SAGE CAMPER',
-    bodyColor: '#98C78A',
-    roofColor: '#F4F2E6',
-    stripeColor: '#F7D432',
+    badge: 'LIGHT GREEN BUS',
+    bodyColor: '#95DF75',
+    roofColor: '#EFF6EA',
+    stripeColor: '#FAE03C',
   },
   {
     id: 'sprinter',
-    name: 'Studio Sprinter',
-    tagline: 'Solar array + dual-monitor mobile desk',
-    badge: 'CELADON RIG',
-    bodyColor: '#B8DAB0',
-    roofColor: '#225E3B',
-    stripeColor: '#F7D432',
+    name: 'Clinic Shuttle Bus',
+    tagline: 'Medical field rig + dual-monitor cabin',
+    badge: 'FIELD SHUTTLE',
+    bodyColor: '#B8F09F',
+    roofColor: '#0A0D0B',
+    stripeColor: '#FAE03C',
   },
   {
     id: 'roadster',
     name: 'Weekend Shipster',
-    tagline: 'Open-top speedster with glowing deck',
-    badge: 'PISTACHIO GT',
-    bodyColor: '#C5E49D',
-    roofColor: '#F7D432',
-    stripeColor: '#172B1F',
+    tagline: 'Open-top speedster with glowing terminal',
+    badge: 'SPRINT GT',
+    bodyColor: '#A9EA8A',
+    roofColor: '#FAE03C',
+    stripeColor: '#0A0D0B',
   },
 ];
 
@@ -48,8 +48,7 @@ interface CoderVanSpriteProps {
 }
 
 /**
- * Crisp retro-editorial SVG Coder Van / Rig rendered inside hero splines,
- * the driving progress ruler, and all 5 Web-Coder Roadside Story dioramas.
+ * Light-Green, Black & Yellow Coder Camper Bus / Rig Sprite.
  */
 export function CoderVanSprite({
   vehicleId = 'camper',
@@ -65,110 +64,92 @@ export function CoderVanSprite({
       className={`${className} ${driving ? 'animate-van-bob' : ''}`}
       aria-hidden="true"
     >
-      {/* Ground shadow */}
-      <ellipse cx="90" cy="84" rx="68" ry="6" fill="rgba(17, 29, 21, 0.35)" />
+      <ellipse cx="90" cy="84" rx="68" ry="6" fill="rgba(10, 13, 11, 0.4)" />
 
-      {/* Warm headlight beam cone */}
       {headlights && (
-        <polygon
-          points="154,56 180,45 180,76 154,67"
-          fill="url(#vanBeam)"
-          opacity="0.72"
-        />
+        <polygon points="154,56 180,44 180,76 154,67" fill="url(#vanBeamV2)" opacity="0.78" />
       )}
       <defs>
-        <linearGradient id="vanBeam" x1="0%" y1="50%" x2="100%" y2="50%">
-          <stop offset="0%" stopColor="#F7D432" stopOpacity="0.85" />
-          <stop offset="100%" stopColor="#F7D432" stopOpacity="0" />
+        <linearGradient id="vanBeamV2" x1="0%" y1="50%" x2="100%" y2="50%">
+          <stop offset="0%" stopColor="#FAE03C" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#FAE03C" stopOpacity="0" />
         </linearGradient>
       </defs>
 
       {vehicleId === 'roadster' ? (
         <g>
-          {/* Open-top Speedster Silhouette */}
           <path
             d="M22,64 L26,46 Q34,42 54,44 L76,44 L96,28 L120,44 L152,48 Q162,52 162,64 L162,72 L22,72 Z"
             fill={v.bodyColor}
-            stroke="#172B1F"
+            stroke="#0A0D0B"
             strokeWidth="2.8"
             strokeLinejoin="round"
           />
           <path d="M24,57 L160,57" stroke={v.roofColor} strokeWidth="5" />
-          {/* Glowing laptop cockpit screen */}
-          <rect x="78" y="34" width="16" height="10" rx="2" fill="#172B1F" />
-          <rect x="80" y="36" width="12" height="6" rx="1" fill="#A9D996" />
-          {/* Windshield */}
-          <polygon points="104,44 114,31 122,44" fill="#E8F5E3" stroke="#172B1F" strokeWidth="2.2" />
-          {/* Rear surf/tripod fin */}
-          <rect x="34" y="37" width="28" height="6" rx="3" fill={v.roofColor} stroke="#172B1F" strokeWidth="2" />
+          <rect x="78" y="34" width="16" height="10" rx="2" fill="#0A0D0B" />
+          <rect x="80" y="36" width="12" height="6" rx="1" fill="#95DF75" />
+          <polygon points="104,44 114,31 122,44" fill="#EFF6EA" stroke="#0A0D0B" strokeWidth="2.2" />
+          <rect x="34" y="37" width="28" height="6" rx="3" fill={v.roofColor} stroke="#0A0D0B" strokeWidth="2" />
         </g>
       ) : (
         <g>
-          {/* Pop-top camper / rooftop rig luggage */}
           {vehicleId === 'camper' ? (
             <g>
-              {/* Pop-up canvas sleeper / roof rack */}
               <polygon
                 points="42,24 102,13 108,24"
                 fill={v.stripeColor}
-                stroke="#172B1F"
+                stroke="#0A0D0B"
                 strokeWidth="2.4"
                 strokeLinejoin="round"
               />
-              {/* Surfboard + Wi-Fi satellite dish */}
-              <rect x="52" y="9" width="44" height="5" rx="2.5" fill="#F4F2E6" stroke="#172B1F" strokeWidth="1.8" />
-              <circle cx="118" cy="18" r="5" fill="#172B1F" />
-              <path d="M113,12 Q118,7 123,12" fill="none" stroke="#F7D432" strokeWidth="1.8" />
+              <rect x="52" y="9" width="44" height="5" rx="2.5" fill="#EFF6EA" stroke="#0A0D0B" strokeWidth="1.8" />
+              <circle cx="118" cy="18" r="5" fill="#0A0D0B" />
+              <path d="M113,12 Q118,7 123,12" fill="none" stroke="#FAE03C" strokeWidth="1.8" />
             </g>
           ) : (
             <g>
-              {/* Solar + Starlink flat panel rack */}
-              <rect x="44" y="16" width="66" height="6" rx="2" fill="#172B1F" />
-              <line x1="56" y1="16" x2="56" y2="22" stroke="#F7D432" strokeWidth="1.5" />
-              <line x1="76" y1="16" x2="76" y2="22" stroke="#F7D432" strokeWidth="1.5" />
-              <line x1="96" y1="16" x2="96" y2="22" stroke="#F7D432" strokeWidth="1.5" />
+              {/* Medical + Coding Shuttle Bus Roof Cross & Solar Array */}
+              <rect x="44" y="15" width="68" height="7" rx="2.5" fill="#0A0D0B" />
+              <rect x="73" y="10" width="10" height="4" rx="1" fill="#95DF75" stroke="#0A0D0B" strokeWidth="1.4" />
+              <line x1="56" y1="15" x2="56" y2="22" stroke="#FAE03C" strokeWidth="1.5" />
+              <line x1="98" y1="15" x2="98" y2="22" stroke="#FAE03C" strokeWidth="1.5" />
             </g>
           )}
 
-          {/* Classic Two-Tone Upper Cabin */}
           <path
             d="M32,46 L36,26 Q38,22 46,22 L124,22 Q138,22 146,35 L154,47 L32,47 Z"
             fill={v.roofColor}
-            stroke="#172B1F"
+            stroke="#0A0D0B"
             strokeWidth="2.8"
             strokeLinejoin="round"
           />
 
-          {/* Side Windows + Glowing Terminal Code Lines */}
-          <rect x="44" y="29" width="24" height="14" rx="3" fill="#172B1F" />
-          <rect x="47" y="32" width="12" height="2.2" rx="1" fill="#A9D996" />
-          <rect x="47" y="36" width="16" height="2.2" rx="1" fill="#F7D432" />
+          <rect x="44" y="29" width="24" height="14" rx="3" fill="#0A0D0B" />
+          <rect x="47" y="32" width="12" height="2.2" rx="1" fill="#95DF75" />
+          <rect x="47" y="36" width="16" height="2.2" rx="1" fill="#FAE03C" />
 
-          <rect x="74" y="29" width="26" height="14" rx="3" fill="#172B1F" />
-          <rect x="77" y="32" width="16" height="2.2" rx="1" fill="#F4F2E6" />
-          <rect x="77" y="36" width="10" height="2.2" rx="1" fill="#A9D996" />
+          <rect x="74" y="29" width="26" height="14" rx="3" fill="#0A0D0B" />
+          <rect x="77" y="32" width="16" height="2.2" rx="1" fill="#EFF6EA" />
+          <rect x="77" y="36" width="10" height="2.2" rx="1" fill="#95DF75" />
 
           <path
             d="M107,29 L134,29 L144,43 L107,43 Z"
-            fill="#E5F3DF"
-            stroke="#172B1F"
+            fill="#E7F6E0"
+            stroke="#0A0D0B"
             strokeWidth="2.2"
             strokeLinejoin="round"
           />
 
-          {/* Lower Coachwork Body */}
           <path
             d="M28,47 L154,47 Q160,49 160,58 L160,71 Q160,74 155,74 L28,74 Q24,74 24,69 L24,52 Q24,47 28,47 Z"
             fill={v.bodyColor}
-            stroke="#172B1F"
+            stroke="#0A0D0B"
             strokeWidth="2.8"
           />
 
-          {/* Iconic Route 66 V-Stripe */}
           <path d="M25,53 L128,53 L146,47 L156,47 L156,56 L132,60 L25,60 Z" fill={v.stripeColor} />
 
-          {/* Tiny "VIBE-66" Badge on side door */}
-          <rect x="82" y="61" width="32" height="9" rx="2" fill="#172B1F" />
+          <rect x="82" y="61" width="32" height="9" rx="2" fill="#0A0D0B" />
           <text
             x="98"
             y="68"
@@ -176,27 +157,25 @@ export function CoderVanSprite({
             fontSize="6"
             fontWeight="900"
             fontFamily="monospace"
-            fill="#F7D432"
+            fill="#FAE03C"
           >
-            CODE 66
+            VIBE 66
           </text>
         </g>
       )}
 
-      {/* Bumpers & Headlight */}
-      <rect x="19" y="68" width="10" height="6" rx="2" fill="#F4F2E6" stroke="#172B1F" strokeWidth="2" />
-      <rect x="154" y="68" width="10" height="6" rx="2" fill="#F4F2E6" stroke="#172B1F" strokeWidth="2" />
-      <circle cx="157" cy="57" r="4.5" fill="#F7D432" stroke="#172B1F" strokeWidth="2" />
+      <rect x="19" y="68" width="10" height="6" rx="2" fill="#EFF6EA" stroke="#0A0D0B" strokeWidth="2" />
+      <rect x="154" y="68" width="10" height="6" rx="2" fill="#EFF6EA" stroke="#0A0D0B" strokeWidth="2" />
+      <circle cx="157" cy="57" r="4.5" fill="#FAE03C" stroke="#0A0D0B" strokeWidth="2" />
 
-      {/* Rotating Chrome + Pine Wheels */}
       {[52, 130].map((wx) => (
         <g key={wx} transform={`translate(${wx}, 75)`}>
-          <circle r="13" fill="#172B1F" />
-          <circle r="8.5" fill="#F4F2E6" stroke="#172B1F" strokeWidth="1.8" />
+          <circle r="13" fill="#0A0D0B" />
+          <circle r="8.5" fill="#EFF6EA" stroke="#0A0D0B" strokeWidth="1.8" />
           <g className={driving ? 'animate-wheel-spin' : ''}>
-            <line x1="-6" y1="0" x2="6" y2="0" stroke="#172B1F" strokeWidth="2" />
-            <line x1="0" y1="-6" x2="0" y2="6" stroke="#172B1F" strokeWidth="2" />
-            <circle r="3" fill="#F7D432" stroke="#172B1F" strokeWidth="1.5" />
+            <line x1="-6" y1="0" x2="6" y2="0" stroke="#0A0D0B" strokeWidth="2" />
+            <line x1="0" y1="-6" x2="0" y2="6" stroke="#0A0D0B" strokeWidth="2" />
+            <circle r="3" fill="#FAE03C" stroke="#0A0D0B" strokeWidth="1.5" />
           </g>
         </g>
       ))}
@@ -204,144 +183,164 @@ export function CoderVanSprite({
   );
 }
 
+export type DioramaSceneKind = 'triage' | 'hipaa' | 'ecg' | 'dose' | 'rehab' | 'pier';
+
 interface RoadsideStoryDioramaProps {
-  kind: 'canyon' | 'checkpoint' | 'diner' | 'arcade' | 'pier';
+  kind: DioramaSceneKind;
   mile: string;
+  builderHandle: string;
+  appName: string;
   vehicleId: CoderVehicleId;
 }
 
 /**
- * 5 bespoke editorial Route 66 Web-Coder Dioramas where the user's chosen Coder Van
- * arrives at every milestone along the 2,448-mile highway.
+ * 6 Medical + Coding Roadside SVG Worlds masked inside organic bubbly containers.
+ * Every stop shows the chosen Light-Green & Yellow Bus pulling up to a builder's real station.
  */
 export function RoadsideStoryDiorama({
   kind,
   mile,
+  builderHandle,
+  appName,
   vehicleId,
 }: RoadsideStoryDioramaProps) {
   const skyBg =
-    kind === 'canyon'
-      ? '#7FA873'
-      : kind === 'checkpoint'
-        ? '#224732'
-        : kind === 'diner'
-          ? '#16281E'
-          : kind === 'arcade'
-            ? '#132219'
-            : '#8AB87B';
+    kind === 'triage' || kind === 'dose'
+      ? '#121D15'
+      : kind === 'hipaa' || kind === 'rehab'
+        ? '#0A0D0B'
+        : '#183020';
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border-2 border-[#172B1F] bg-[#111D15] shadow-[4px_4px_0px_#172B1F]">
-      <svg viewBox="0 0 560 300" className="block h-60 w-full sm:h-72" aria-hidden="true">
-        <rect width="560" height="300" fill={skyBg} />
+    <div className="relative overflow-hidden bg-[#0A0D0B]">
+      <svg viewBox="0 0 560 315" className="block h-64 w-full sm:h-80" aria-hidden="true">
+        <rect width="560" height="315" fill={skyBg} />
 
-        {/* Embossed topographic waves */}
+        {/* Ambient topographic waves */}
         <path
-          d="M-10,48 Q120,16 260,52 T570,40"
+          d="M-10,50 Q120,14 270,56 T570,44"
           fill="none"
-          stroke="rgba(244,242,230,0.16)"
+          stroke="rgba(149,223,117,0.16)"
           strokeWidth="1.4"
         />
         <path
-          d="M-10,88 Q155,48 300,92 T570,78"
+          d="M-10,94 Q155,52 310,98 T570,84"
           fill="none"
-          stroke="rgba(244,242,230,0.12)"
+          stroke="rgba(250,224,60,0.13)"
           strokeWidth="1.2"
         />
 
-        {/* Sun / Moon disc */}
-        <circle cx="448" cy="72" r="42" fill="#F7D432" opacity="0.92" />
-        <circle cx="448" cy="72" r="64" fill="#F7D432" opacity="0.16" />
+        {/* Radiant yellow sun / highway beacon */}
+        <circle cx="458" cy="70" r="38" fill="#FAE03C" opacity="0.92" />
+        <circle cx="458" cy="70" r="64" fill="#95DF75" opacity="0.16" />
 
-        {/* Scene-specific Web Coder Architecture */}
-        {kind === 'canyon' && (
+        {kind === 'triage' && (
           <g>
-            {/* Desert sage mesas */}
-            <path d="M0,192 L78,130 L152,165 L240,118 L345,162 L440,126 L560,175 L560,300 L0,300 Z" fill="#2A4D38" />
-            <path d="M0,218 Q185,186 365,214 T560,202 L560,300 L0,300 Z" fill="#172B1F" />
-            {/* Roadside Laptop Billboard: 0 ACTIVE USERS */}
-            <g transform="translate(345, 110)">
-              <rect x="65" y="72" width="10" height="44" fill="#172B1F" />
-              <rect width="144" height="76" rx="8" fill="#F4F2E6" stroke="#172B1F" strokeWidth="3" />
-              <rect x="10" y="12" width="124" height="36" rx="4" fill="#172B1F" />
-              <text x="20" y="29" fontSize="9" fontFamily="monospace" fontWeight="900" fill="#A9D996">
-                DEPLOYED IN 4H
+            {/* Maya's Rural Clinic Medical Triage AI Terminal */}
+            <path d="M0,200 L90,136 L190,174 L285,128 L390,170 L560,146 L560,315 L0,315 Z" fill="#17281C" />
+            <g transform="translate(290, 96)">
+              <rect x="108" y="88" width="12" height="52" fill="#0A0D0B" />
+              <rect width="234" height="106" rx="14" fill="#EFF6EA" stroke="#0A0D0B" strokeWidth="3.5" />
+              <rect x="12" y="12" width="210" height="60" rx="8" fill="#0A0D0B" />
+              {/* Medical cross + Triage readout */}
+              <rect x="24" y="24" width="26" height="26" rx="6" fill="#95DF75" />
+              <path d="M37,29 V45 M29,37 H45" stroke="#0A0D0B" strokeWidth="3.5" strokeLinecap="round" />
+              <text x="60" y="34" fontSize="10" fontFamily="monospace" fontWeight="900" fill="#95DF75">
+                TRIAGELENS AI · CLINIC
               </text>
-              <text x="20" y="42" fontSize="10" fontFamily="monospace" fontWeight="900" fill="#F7D432">
-                LIVE USERS: 0
+              <text x="60" y="50" fontSize="9.5" fontFamily="monospace" fontWeight="700" fill="#FAE03C">
+                WAIT TIME: -42% · 0 TESTERS
               </text>
-              <polyline points="14,62 56,62 84,62 128,62" fill="none" stroke="#8AB87B" strokeWidth="3" />
+              <text x="20" y="91" fontSize="9" fontFamily="monospace" fontWeight="900" fill="#0A0D0B">
+                {builderHandle} · DEPLOYED LIVE
+              </text>
             </g>
           </g>
         )}
 
-        {kind === 'checkpoint' && (
+        {kind === 'hipaa' && (
           <g>
-            <path d="M0,212 L560,212 L560,300 L0,300 Z" fill="#172B1F" />
-            {/* Customs / .env Scanner Arch */}
-            <rect x="332" y="96" width="18" height="122" rx="4" fill="#F4F2E6" stroke="#172B1F" strokeWidth="3" />
-            <rect x="488" y="96" width="18" height="122" rx="4" fill="#F4F2E6" stroke="#172B1F" strokeWidth="3" />
-            <rect x="316" y="72" width="206" height="34" rx="8" fill="#F7D432" stroke="#172B1F" strokeWidth="3" />
-            <text x="419" y="93" textAnchor="middle" fontSize="11" fontWeight="900" fontFamily="monospace" fill="#172B1F">
-              .ENV GUARD GATE · OK
+            {/* Devon's Tele-Physio Tracker + .ENV Redaction Scanner Arch */}
+            <rect x="330" y="92" width="18" height="132" rx="4" fill="#EFF6EA" stroke="#0A0D0B" strokeWidth="3" />
+            <rect x="492" y="92" width="18" height="132" rx="4" fill="#EFF6EA" stroke="#0A0D0B" strokeWidth="3" />
+            <rect x="314" y="64" width="212" height="36" rx="10" fill="#FAE03C" stroke="#0A0D0B" strokeWidth="3" />
+            <text x="420" y="86" textAnchor="middle" fontSize="10.5" fontWeight="900" fontFamily="monospace" fill="#0A0D0B">
+              PHI &amp; .ENV SCRUBBER ARCH
             </text>
-            {/* Laser scrub lines */}
-            <line x1="350" y1="126" x2="488" y2="126" stroke="#A9D996" strokeWidth="2.5" strokeDasharray="6 4" />
-            <line x1="350" y1="146" x2="488" y2="146" stroke="#F7D432" strokeWidth="2.5" strokeDasharray="6 4" />
-            {/* Redacted pill floating above */}
-            <g transform="translate(352, 162)">
-              <rect width="132" height="30" rx="6" fill="#111D15" stroke="#A9D996" strokeWidth="2" />
-              <text x="66" y="19" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fontWeight="900" fill="#F7D432">
-                sk_live_[REDACTED]
-              </text>
-            </g>
+            <line x1="348" y1="126" x2="492" y2="126" stroke="#95DF75" strokeWidth="2.5" strokeDasharray="6 4" />
+            <line x1="348" y1="148" x2="492" y2="148" stroke="#FAE03C" strokeWidth="2.5" strokeDasharray="6 4" />
+            <rect x="358" y="164" width="124" height="30" rx="8" fill="#17281C" stroke="#95DF75" strokeWidth="2" />
+            <text x="420" y="183" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fontWeight="900" fill="#FAE03C">
+              PATIENT_KEY_[CLEAN]
+            </text>
           </g>
         )}
 
-        {kind === 'diner' && (
+        {kind === 'ecg' && (
           <g>
-            <path d="M0,210 L560,210 L560,300 L0,300 Z" fill="#1F3629" />
-            {/* Retro Sage & Yellow Roadside Vibe Bar Diner */}
+            {/* Dr. Elena's 12-Lead ECG Sandbox inside the Glowing Daily Vibe Diner */}
             <g transform="translate(268, 92)">
-              <rect width="248" height="118" rx="10" fill="#F4F2E6" stroke="#172B1F" strokeWidth="3" />
-              <rect x="-8" y="-16" width="264" height="24" rx="6" fill="#F7D432" stroke="#172B1F" strokeWidth="3" />
-              <text x="124" y="-1" textAnchor="middle" fontSize="11" fontWeight="900" fontFamily="monospace" fill="#172B1F">
-                THE DAILY VIBE DINER · 1–2 PM ET
+              <rect width="252" height="122" rx="14" fill="#EFF6EA" stroke="#0A0D0B" strokeWidth="3.5" />
+              <rect x="-8" y="-16" width="268" height="26" rx="8" fill="#95DF75" stroke="#0A0D0B" strokeWidth="3" />
+              <text x="126" y="1" textAnchor="middle" fontSize="10.5" fontWeight="900" fontFamily="monospace" fill="#0A0D0B">
+                PULSEBEAT ECG · DAILY VIBE BAR
               </text>
-              {/* Two glowing app review booths inside */}
-              <rect x="18" y="24" width="98" height="72" rx="6" fill="#172B1F" />
-              <rect x="26" y="34" width="82" height="28" rx="3" fill="#8AB87B" />
-              <circle cx="44" cy="78" r="8" fill="#F7D432" />
-              <circle cx="90" cy="78" r="8" fill="#B8DAB0" />
-
-              <rect x="132" y="24" width="98" height="72" rx="6" fill="#172B1F" />
-              <rect x="140" y="34" width="82" height="28" rx="3" fill="#A9D996" />
-              <text x="181" y="51" textAnchor="middle" fontSize="8" fontFamily="monospace" fontWeight="900" fill="#172B1F">
-                LIVE SCREEN SHARE
+              {/* ECG Monitor Canvas */}
+              <rect x="16" y="24" width="220" height="58" rx="8" fill="#0A0D0B" />
+              <polyline
+                points="24,54 58,54 70,32 82,72 94,40 106,54 148,54 160,28 172,74 184,42 198,54 226,54"
+                fill="none"
+                stroke="#95DF75"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="38" cy="100" r="8" fill="#FAE03C" />
+              <circle cx="66" cy="100" r="8" fill="#95DF75" />
+              <text x="86" y="103" fontSize="9" fontFamily="monospace" fontWeight="900" fill="#0A0D0B">
+                20m LIVE 1V1 SCREEN SHARE
               </text>
-              <circle cx="158" cy="78" r="8" fill="#F4F2E6" />
-              <circle cx="204" cy="78" r="8" fill="#F7D432" />
             </g>
           </g>
         )}
 
-        {kind === 'arcade' && (
+        {kind === 'dose' && (
           <g>
-            <path d="M0,210 L560,210 L560,300 L0,300 Z" fill="#172B1F" />
-            {/* Drive-In Cinema / Playable.sh Screen */}
-            <g transform="translate(274, 70)">
-              <rect x="108" y="106" width="22" height="40" fill="#2A4D38" />
-              <rect width="238" height="122" rx="12" fill="#F4F2E6" stroke="#172B1F" strokeWidth="3.5" />
-              <rect x="12" y="12" width="214" height="84" rx="6" fill="#172B1F" />
-              <text x="119" y="42" textAnchor="middle" fontSize="14" fontWeight="900" fontFamily="sans-serif" fill="#F7D432">
+            {/* Tariq's DoseClock Med Scheduler + Spotlight Billboard */}
+            <g transform="translate(284, 88)">
+              <rect x="104" y="110" width="14" height="36" fill="#0A0D0B" />
+              <rect width="232" height="122" rx="14" fill="#EFF6EA" stroke="#0A0D0B" strokeWidth="3.5" />
+              <rect x="14" y="16" width="204" height="44" rx="8" fill="#95DF75" stroke="#0A0D0B" strokeWidth="2.2" />
+              <text x="116" y="34" textAnchor="middle" fontSize="11" fontFamily="monospace" fontWeight="900" fill="#0A0D0B">
+                DOSECLOCK · 6 RX SYNCED
+              </text>
+              <text x="116" y="50" textAnchor="middle" fontSize="8.5" fontFamily="monospace" fontWeight="900" fill="#0A0D0B">
+                0 CONFLICTS · 18 REVIEWS
+              </text>
+              <rect x="14" y="72" width="204" height="34" rx="8" fill="#0A0D0B" />
+              <text x="116" y="93" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fontWeight="900" fill="#FAE03C">
+                REVIEW 2 APPS -&gt; PIN TO TOP
+              </text>
+            </g>
+          </g>
+        )}
+
+        {kind === 'rehab' && (
+          <g>
+            {/* Priya's NeuroTap Motor-Rehab Browser Games Drive-In */}
+            <g transform="translate(274, 72)">
+              <rect x="108" y="112" width="22" height="42" fill="#1E3022" />
+              <rect width="238" height="124" rx="14" fill="#EFF6EA" stroke="#0A0D0B" strokeWidth="3.5" />
+              <rect x="12" y="12" width="214" height="86" rx="8" fill="#0A0D0B" />
+              <text x="119" y="42" textAnchor="middle" fontSize="13.5" fontWeight="900" fontFamily="sans-serif" fill="#FAE03C">
+                NEUROTAP REHAB ARCADE
+              </text>
+              <text x="119" y="61" textAnchor="middle" fontSize="9" fontFamily="monospace" fill="#95DF75">
+                + 46 LIVE PLAYABLE.SH BUILDS
+              </text>
+              <rect x="66" y="72" width="106" height="16" rx="8" fill="#95DF75" />
+              <text x="119" y="83" textAnchor="middle" fontSize="8" fontWeight="900" fontFamily="monospace" fill="#0A0D0B">
                 PLAY IN 30 SECONDS
-              </text>
-              <text x="119" y="62" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fill="#A9D996">
-                46 LIVE BROWSER &amp; AI BUILDS
-              </text>
-              <rect x="74" y="72" width="90" height="16" rx="8" fill="#8AB87B" />
-              <text x="119" y="83" textAnchor="middle" fontSize="8" fontWeight="900" fontFamily="monospace" fill="#172B1F">
-                1-TAP REACTION
               </text>
             </g>
           </g>
@@ -349,47 +348,44 @@ export function RoadsideStoryDiorama({
 
         {kind === 'pier' && (
           <g>
-            {/* Ocean horizon waves in botanical celadon */}
-            <path d="M0,206 Q140,188 280,206 T560,200 L560,300 L0,300 Z" fill="#225E3B" />
-            <path d="M0,226 Q140,210 280,228 T560,220 L560,300 L0,300 Z" fill="#172B1F" />
-            {/* Wooden pier pilings + Route 66 End-of-Trail Arch */}
-            <g transform="translate(298, 92)">
-              <rect x="12" y="24" width="14" height="110" fill="#3B2F23" />
-              <rect x="192" y="24" width="14" height="110" fill="#3B2F23" />
-              <path d="M4,46 Q109,0 214,46 L214,72 Q109,26 4,72 Z" fill="#F7D432" stroke="#172B1F" strokeWidth="3" />
-              <text x="109" y="45" textAnchor="middle" fontSize="11" fontWeight="900" fontFamily="monospace" fill="#172B1F">
-                SHIP PIER · 100% YOUR IP
+            <path d="M0,214 Q140,192 280,214 T560,206 L560,315 L0,315 Z" fill="#1F4D2A" />
+            <g transform="translate(284, 86)">
+              <rect x="16" y="34" width="14" height="114" fill="#0A0D0B" />
+              <rect x="206" y="34" width="14" height="114" fill="#0A0D0B" />
+              <path d="M4,50 Q118,2 232,50 L232,76 Q118,28 4,76 Z" fill="#FAE03C" stroke="#0A0D0B" strokeWidth="3" />
+              <text x="118" y="48" textAnchor="middle" fontSize="10.5" fontWeight="900" fontFamily="monospace" fill="#0A0D0B">
+                SHIP PIER · 100% BUILDER IP
               </text>
             </g>
           </g>
         )}
 
-        {/* Highway asphalt ribbon at foreground */}
-        <rect x="0" y="220" width="560" height="80" fill="#172B1F" />
-        <line x1="0" y1="222" x2="560" y2="222" stroke="#A9D996" strokeWidth="2.5" opacity="0.6" />
+        {/* Asphalt Highway Foreground */}
+        <rect x="0" y="232" width="560" height="83" fill="#0A0D0B" />
+        <line x1="0" y1="234" x2="560" y2="234" stroke="#95DF75" strokeWidth="2.5" opacity="0.65" />
         <line
           x1="0"
-          y1="262"
+          y1="274"
           x2="560"
-          y2="262"
-          stroke="#F7D432"
+          y2="274"
+          stroke="#FAE03C"
           strokeWidth="4"
           strokeDasharray="20 14"
         />
 
-        {/* Stop milepost sign upper left */}
-        <g transform="translate(24, 24)">
-          <rect width="142" height="44" rx="8" fill="#F4F2E6" stroke="#172B1F" strokeWidth="2.5" />
-          <text x="14" y="19" fontSize="10" fontWeight="900" fontFamily="monospace" fill="#225E3B">
-            {mile}
+        {/* Route Shield Milepost Tag */}
+        <g transform="translate(22, 22)">
+          <rect width="166" height="46" rx="10" fill="#EFF6EA" stroke="#0A0D0B" strokeWidth="2.5" />
+          <text x="14" y="19" fontSize="9.5" fontWeight="900" fontFamily="monospace" fill="#1B4D28">
+            {mile} · {builderHandle}
           </text>
-          <text x="14" y="34" fontSize="11" fontWeight="900" fontFamily="sans-serif" fill="#172B1F">
-            {kind.toUpperCase()} STOP
+          <text x="14" y="35" fontSize="11" fontWeight="900" fontFamily="sans-serif" fill="#0A0D0B">
+            {appName.toUpperCase()}
           </text>
         </g>
 
-        {/* User's Chosen Coder Van cruising right along the foreground road */}
-        <g transform="translate(56, 178) scale(1.06)">
+        {/* Moving Light-Green & Yellow Bus Parked at This Builder's Station */}
+        <g transform="translate(46, 188) scale(1.08)">
           <CoderVanSpriteSvgContent vehicleId={vehicleId} />
         </g>
       </svg>
@@ -397,52 +393,51 @@ export function RoadsideStoryDiorama({
   );
 }
 
-/** Inline pure-SVG fragment helper so the van renders directly inside the diorama <svg> */
 function CoderVanSpriteSvgContent({ vehicleId }: { vehicleId: CoderVehicleId }) {
   const v = CODER_VEHICLES.find((x) => x.id === vehicleId) ?? CODER_VEHICLES[0]!;
   return (
     <g>
-      <polygon points="154,56 205,40 205,78 154,67" fill="#F7D432" opacity="0.22" />
+      <polygon points="154,56 205,40 205,78 154,67" fill="#FAE03C" opacity="0.25" />
       {vehicleId === 'roadster' ? (
         <g>
           <path
             d="M22,64 L26,46 Q34,42 54,44 L76,44 L96,28 L120,44 L152,48 Q162,52 162,64 L162,72 L22,72 Z"
             fill={v.bodyColor}
-            stroke="#172B1F"
+            stroke="#0A0D0B"
             strokeWidth="2.8"
           />
           <path d="M24,57 L160,57" stroke={v.roofColor} strokeWidth="5" />
-          <rect x="78" y="34" width="16" height="10" rx="2" fill="#172B1F" />
-          <rect x="80" y="36" width="12" height="6" rx="1" fill="#A9D996" />
+          <rect x="78" y="34" width="16" height="10" rx="2" fill="#0A0D0B" />
+          <rect x="80" y="36" width="12" height="6" rx="1" fill="#95DF75" />
         </g>
       ) : (
         <g>
           {vehicleId === 'camper' && (
-            <polygon points="42,24 102,13 108,24" fill={v.stripeColor} stroke="#172B1F" strokeWidth="2.4" />
+            <polygon points="42,24 102,13 108,24" fill={v.stripeColor} stroke="#0A0D0B" strokeWidth="2.4" />
           )}
           <path
             d="M32,46 L36,26 Q38,22 46,22 L124,22 Q138,22 146,35 L154,47 L32,47 Z"
             fill={v.roofColor}
-            stroke="#172B1F"
+            stroke="#0A0D0B"
             strokeWidth="2.8"
           />
-          <rect x="44" y="29" width="24" height="14" rx="3" fill="#172B1F" />
-          <rect x="74" y="29" width="26" height="14" rx="3" fill="#172B1F" />
-          <path d="M107,29 L134,29 L144,43 L107,43 Z" fill="#E5F3DF" stroke="#172B1F" strokeWidth="2.2" />
+          <rect x="44" y="29" width="24" height="14" rx="3" fill="#0A0D0B" />
+          <rect x="74" y="29" width="26" height="14" rx="3" fill="#0A0D0B" />
+          <path d="M107,29 L134,29 L144,43 L107,43 Z" fill="#EFF6EA" stroke="#0A0D0B" strokeWidth="2.2" />
           <path
             d="M28,47 L154,47 Q160,49 160,58 L160,71 Q160,74 155,74 L28,74 Q24,74 24,69 L24,52 Q24,47 28,47 Z"
             fill={v.bodyColor}
-            stroke="#172B1F"
+            stroke="#0A0D0B"
             strokeWidth="2.8"
           />
           <path d="M25,53 L128,53 L146,47 L156,47 L156,56 L132,60 L25,60 Z" fill={v.stripeColor} />
         </g>
       )}
-      <circle cx="157" cy="57" r="4.5" fill="#F7D432" stroke="#172B1F" strokeWidth="2" />
-      <circle cx="52" cy="75" r="12" fill="#172B1F" />
-      <circle cx="52" cy="75" r="7.5" fill="#F4F2E6" />
-      <circle cx="130" cy="75" r="12" fill="#172B1F" />
-      <circle cx="130" cy="75" r="7.5" fill="#F4F2E6" />
+      <circle cx="157" cy="57" r="4.5" fill="#FAE03C" stroke="#0A0D0B" strokeWidth="2" />
+      <circle cx="52" cy="75" r="12" fill="#0A0D0B" />
+      <circle cx="52" cy="75" r="7.5" fill="#EFF6EA" />
+      <circle cx="130" cy="75" r="12" fill="#0A0D0B" />
+      <circle cx="130" cy="75" r="7.5" fill="#EFF6EA" />
     </g>
   );
 }
