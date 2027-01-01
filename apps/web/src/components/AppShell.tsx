@@ -357,9 +357,9 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#14110E] text-[#F4EBCC]">
+    <div className="flex min-h-screen bg-[#1B1511] text-[#EFEAD8]">
       <aside
-        className={`hidden shrink-0 border-r border-[#F4EBCC]/12 transition-all duration-200 lg:block ${
+        className={`hidden shrink-0 border-r border-[#EFEAD8]/15 transition-all duration-200 lg:block ${
           collapsed ? 'w-16' : 'w-64'
         }`}
       >
@@ -368,33 +368,33 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="w-68 border-r border-[#F4EBCC]/15">{sidebarContent}</div>
+          <div className="w-68 border-r border-[#EFEAD8]/20">{sidebarContent}</div>
           <div className="flex-1 bg-black/75 backdrop-blur-xs" onClick={() => setMobileOpen(false)} />
         </div>
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-12 items-center justify-between border-b border-[#F4EBCC]/12 bg-[#18130F]/90 px-4 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 flex h-12 items-center justify-between border-b-2 border-[#382F26]/25 bg-[#EFEAD8] px-4 text-[#382F26] sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation"
-              className="rounded-lg p-1.5 text-zinc-300 hover:bg-white/10 hover:text-white lg:hidden"
+              className="rounded-lg p-1.5 text-[#382F26] hover:bg-[#382F26]/10 lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
-            <span className="flex items-center gap-2 font-mono text-[11px] text-[#c6cebf]">
-              <span className="animate-soft-pulse inline-block h-2 w-2 rounded-full bg-[#8ce619]" />
-              <span>
-                {realBuilderCount} real builder{realBuilderCount === 1 ? '' : 's'}
+            <span className="flex items-center gap-2 font-mono text-[11px] text-[#382F26]">
+              <span className="animate-soft-pulse inline-block h-2 w-2 rounded-full bg-[#D4671A]" />
+              <span className="font-bold">
+                {realBuilderCount} builder{realBuilderCount === 1 ? '' : 's'}
               </span>
-              <span className="hidden text-zinc-600 sm:inline">·</span>
-              <span className="hidden text-[#8ce619] sm:inline">
-                {dbStatus.connected ? `SQLite DB v${dbStatus.version}` : 'Local Sync'}
+              <span className="hidden opacity-40 sm:inline">·</span>
+              <span className="hidden font-semibold text-[#236B43] sm:inline">
+                {dbStatus.connected ? `DB v${dbStatus.version}` : 'Local Sync'}
               </span>
-              <span className="hidden text-zinc-600 md:inline">·</span>
-              <span className="hidden text-[#facc15] md:inline">
+              <span className="hidden opacity-40 md:inline">·</span>
+              <span className="hidden font-bold text-[#D4671A] md:inline">
                 Vibe Bar: {barSchedule.localStartFormatted}–{barSchedule.localEndFormatted}
               </span>
             </span>
@@ -404,10 +404,10 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
             <button
               type="button"
               onClick={() => setPocketOpen(true)}
-              className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#141712] px-2.5 py-1 text-[11px] font-semibold text-[#f3efe4] hover:border-[#8ce619]"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#382F26]/30 bg-white/80 px-2.5 py-1 text-[11px] font-bold text-[#382F26] hover:border-[#D4671A]"
               title="Companion Pocket App: save ideas & see who is live"
             >
-              <Smartphone className="h-3 w-3 text-[#8ce619]" />
+              <Smartphone className="h-3 w-3 text-[#D4671A]" />
               <span className="hidden sm:inline">Companion</span>
             </button>
 
@@ -415,24 +415,24 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
               <button
                 type="button"
                 onClick={markNotifsRead}
-                className="relative rounded-lg border border-white/15 bg-[#141712] p-1.5 text-zinc-300 hover:border-[#facc15] hover:text-white"
+                className="relative rounded-lg border border-[#382F26]/30 bg-white/80 p-1.5 text-[#382F26] hover:border-[#D4671A]"
                 title="Human-only notifications"
                 aria-label="Notifications"
               >
                 <Bell className="h-3.5 w-3.5" />
                 {unreadNotifs > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#facc15] px-1 text-[9px] font-black text-[#141711]">
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D4671A] px-1 text-[9px] font-black text-[#FFF7E4]">
                     {unreadNotifs}
                   </span>
                 )}
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 rounded-2xl border-2 border-[#f3eedc]/20 bg-[#121610] p-3 text-xs shadow-2xl z-50 vibe-stamp-shadow">
-                  <div className="mb-2 flex items-center justify-between border-b border-white/10 pb-1.5 font-mono text-[10px] font-bold text-[#8ce619]">
+                <div className="absolute right-0 mt-2 w-80 rounded-2xl border-2 border-[#382F26] bg-[#EFEAD8] p-3 text-xs text-[#382F26] shadow-2xl z-50 vibe-stamp-shadow">
+                  <div className="mb-2 flex items-center justify-between border-b border-[#382F26]/15 pb-1.5 font-mono text-[10px] font-black text-[#D4671A]">
                     <span>REAL-PEOPLE NOTIFICATIONS</span>
                     <button type="button" onClick={() => setNotifOpen(false)}>
-                      <X className="h-3.5 w-3.5 text-zinc-400" />
+                      <X className="h-3.5 w-3.5 text-[#382F26]" />
                     </button>
                   </div>
                   <div className="max-h-64 space-y-2 overflow-y-auto">
@@ -441,14 +441,14 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
                         key={n.id}
                         to={n.link}
                         onClick={() => setNotifOpen(false)}
-                        className="block rounded-lg border border-white/10 bg-[#0b0d0a] p-2 hover:border-[#8ce619]"
+                        className="block rounded-lg border border-[#382F26]/20 bg-white p-2 hover:border-[#D4671A]"
                       >
-                        <strong className="text-[#facc15]">@{n.actor}</strong>{' '}
-                        <span className="text-[#f3efe4]">{n.text}</span>
+                        <strong className="text-[#D4671A]">@{n.actor}</strong>{' '}
+                        <span className="text-[#382F26]">{n.text}</span>
                       </Link>
                     ))}
                     {myNotifs.length === 0 && (
-                      <p className="py-4 text-center text-zinc-500">
+                      <p className="py-4 text-center text-[#594B3E]">
                         Quiet for now — notifications fire only from real user actions.
                       </p>
                     )}
@@ -460,15 +460,15 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
             {profile && (
               <Link
                 to="/profile"
-                className="hidden items-center gap-1.5 rounded-lg border border-white/15 bg-[#141712] px-3 py-1 text-[11px] font-semibold text-white hover:border-[#8ce619] sm:inline-flex"
+                className="hidden items-center gap-1.5 rounded-lg border border-[#382F26]/30 bg-white/80 px-3 py-1 text-[11px] font-bold text-[#382F26] hover:border-[#D4671A] sm:inline-flex"
               >
-                <Layers className="h-3 w-3 text-[#8ce619]" />
+                <Layers className="h-3 w-3 text-[#D4671A]" />
                 @{profile.username}
               </Link>
             )}
             <Link
               to="/vibe-bar"
-              className="vibe-yellow-grad inline-flex items-center gap-1.5 rounded-lg border-2 border-[#141711] px-3.5 py-1 text-[11px] font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
+              className="vibe-yellow-grad inline-flex items-center gap-1.5 rounded-lg border-2 border-[#382F26] px-3.5 py-1 text-[11px] font-black transition hover:-translate-y-0.5"
             >
               <Video className="h-3 w-3" />
               The Vibe Bar

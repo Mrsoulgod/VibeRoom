@@ -6,7 +6,7 @@ export function Footer() {
   const { setAuthModalOpen } = useAuth();
 
   return (
-    <footer className="border-t border-[#F4EBCC]/15 bg-[#14110E] text-xs text-[#B8AD92]">
+    <footer className="vibe-kraft-board border-t border-[#EFEAD8]/15 text-xs text-[#C2B89F]">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}

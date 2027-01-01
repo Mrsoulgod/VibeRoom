@@ -9,52 +9,52 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --vibe-bg: #14110E;
-    --vibe-sidebar: #1B1612;
-    --vibe-surface: #211B16;
-    --vibe-surface-hover: #2A221B;
-    --vibe-paper: #F4EBCC;
-    --vibe-ink: #14110E;
-    --vibe-border: rgba(244, 235, 204, 0.16);
-    --vibe-text: #F4EBCC;
-    --vibe-muted: #B8AD92;
-    --vibe-lime: #FDDB32;
-    --vibe-mint: #F4EBCC;
-    --vibe-yellow: #FDDB32;
-    --vibe-coral: #D94E34;
+    --vibe-bg: #1B1511;
+    --vibe-sidebar: #221B15;
+    --vibe-surface: #2B221B;
+    --vibe-surface-hover: #352A21;
+    --vibe-paper: #EFEAD8;
+    --vibe-orange: #D4671A;
+    --vibe-ink: #382F26;
+    --vibe-border: rgba(239, 234, 216, 0.16);
+    --vibe-text: #EFEAD8;
+    --vibe-muted: #C2B89F;
+    --vibe-lime: #FCD72A;
+    --vibe-mint: #EFEAD8;
+    --vibe-yellow: #FCD72A;
+    --vibe-coral: #D4671A;
     --vibe-shield-green: #236B43;
     --ease-move: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body {
     position: relative;
-    background-color: #14110E;
-    /* Expedia Route 66 sun-baked asphalt & desert contour horizon */
+    background-color: #1B1511;
+    /* Embossed topographic contours + archival desert paper texture across every surface */
     background-image:
-      radial-gradient(ellipse 80% 45% at 22% 0%, rgba(253, 219, 50, 0.11), transparent 65%),
-      radial-gradient(ellipse 65% 40% at 85% 12%, rgba(217, 78, 52, 0.11), transparent 62%),
-      radial-gradient(ellipse 50% 35% at 50% 100%, rgba(35, 107, 67, 0.12), transparent 65%),
-      radial-gradient(circle, rgba(244, 235, 204, 0.045) 1px, transparent 1px);
-    background-size: auto, auto, auto, 24px 24px;
+      radial-gradient(ellipse 80% 45% at 22% 0%, rgba(212, 103, 26, 0.14), transparent 65%),
+      radial-gradient(ellipse 65% 40% at 85% 12%, rgba(252, 215, 42, 0.08), transparent 62%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='rgba(239,234,216,0.055)' stroke-width='1.1'%3E%3Cpath d='M-20 70 Q70 15 165 68 T380 55'/%3E%3Cpath d='M-20 120 Q85 58 180 112 T380 105'/%3E%3Cpath d='M-20 175 Q95 110 195 165 T380 160'/%3E%3Cpath d='M-20 235 Q105 170 205 225 T380 218'/%3E%3Cpath d='M-20 295 Q110 235 215 288 T380 280'/%3E%3Cellipse cx='245' cy='150' rx='78' ry='46' transform='rotate(-16 245 150)'/%3E%3Cellipse cx='245' cy='150' rx='48' ry='26' transform='rotate(-16 245 150)'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, auto, 360px 360px;
     color: var(--vibe-text);
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     font-feature-settings: "liga", "kern";
   }
 
-  /* Vintage 35mm Americana film grain overlay */
+  /* Tactile Route 66 letterpress paper grain overlay across entire platform */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 9999;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.052;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   .font-display {
     font-family: "Archivo Black", "Impact", "Inter", system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     font-weight: 400;
   }
 
@@ -62,7 +62,7 @@
     font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
     font-style: italic;
     font-weight: 400;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
   }
 
   code, pre, kbd, .font-mono {
@@ -244,30 +244,46 @@
   animation: beamSlide 3.2s linear infinite;
 }
 
-/* Expedia Route 66 Centennial Surfaces (Sun-Baked Sand Cream, Asphalt Espresso, Route Gold & Terracotta) */
+/* Route 66 Archival Bone Paper, Burnt Orange & Embossed Topographic Textures */
 .vibe-paper-note {
-  background: linear-gradient(155deg, #F8F1DA 0%, #EFE2B8 100%);
-  color: #14110E;
-  border: 2px solid #14110E;
+  background-color: #EFEAD8;
+  color: #382F26;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='rgba(56,47,38,0.065)' stroke-width='1'%3E%3Cpath d='M-20 80 Q60 20 140 70 T340 60'/%3E%3Cpath d='M-20 140 Q75 75 160 130 T340 120'/%3E%3Cpath d='M-20 205 Q95 140 180 190 T340 185'/%3E%3Cellipse cx='220' cy='150' rx='66' ry='36' transform='rotate(-14 220 150)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 320px 320px;
+  border: 2px solid #382F26;
   box-shadow:
-    5px 5px 0px #FDDB32,
-    0 18px 40px rgba(0, 0, 0, 0.35);
+    4px 4px 0px #FCD72A,
+    0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.vibe-route-orange {
+  background-color: #D4671A;
+  color: #FFF7E4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cg fill='none' stroke='rgba(255,244,220,0.11)' stroke-width='1.15'%3E%3Cpath d='M-20 65 Q80 15 170 60 T400 50'/%3E%3Cpath d='M-20 135 Q95 70 185 120 T400 110'/%3E%3Cpath d='M-20 205 Q105 145 200 195 T400 190'/%3E%3Cpath d='M-20 275 Q115 215 215 268 T400 262'/%3E%3Cellipse cx='240' cy='175' rx='84' ry='48' transform='rotate(-18 240 175)'/%3E%3Cellipse cx='240' cy='175' rx='50' ry='28' transform='rotate(-18 240 175)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 380px 380px;
+}
+
+.vibe-route-cream {
+  background-color: #EFEAD8;
+  color: #382F26;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cg fill='none' stroke='rgba(56,47,38,0.065)' stroke-width='1.1'%3E%3Cpath d='M-20 75 Q80 20 170 70 T400 55'/%3E%3Cpath d='M-20 145 Q95 80 185 130 T400 120'/%3E%3Cpath d='M-20 215 Q105 155 200 205 T400 198'/%3E%3Cpath d='M-20 285 Q115 225 215 278 T400 270'/%3E%3Cellipse cx='190' cy='160' rx='88' ry='46' transform='rotate(12 190 160)'/%3E%3Cellipse cx='190' cy='160' rx='54' ry='26' transform='rotate(12 190 160)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 380px 380px;
 }
 
 .vibe-kraft-board {
-  background-color: #18130F;
+  background-color: #1B1511;
   background-image:
-    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(253, 219, 50, 0.08), transparent 65%),
-    radial-gradient(circle, rgba(244, 235, 204, 0.045) 1px, transparent 1px);
-  background-size: auto, 22px 22px;
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(212, 103, 26, 0.13), transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'%3E%3Cg fill='none' stroke='rgba(239,234,216,0.055)' stroke-width='1.1'%3E%3Cpath d='M-20 80 Q60 20 140 70 T360 60'/%3E%3Cpath d='M-20 160 Q75 95 160 150 T360 140'/%3E%3Cpath d='M-20 240 Q95 180 180 230 T360 225'/%3E%3Cellipse cx='220' cy='150' rx='72' ry='40' transform='rotate(-14 220 150)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, 340px 340px;
 }
 
 .vibe-cork-surface {
-  background-color: #1D1712;
+  background-color: #211914;
   background-image:
-    radial-gradient(ellipse 60% 50% at 80% 10%, rgba(217, 78, 52, 0.09), transparent 65%),
-    radial-gradient(rgba(253, 219, 50, 0.075) 1px, transparent 1px);
-  background-size: auto, 20px 20px;
+    radial-gradient(ellipse 60% 50% at 80% 10%, rgba(212, 103, 26, 0.14), transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'%3E%3Cg fill='none' stroke='rgba(252,215,42,0.065)' stroke-width='1.1'%3E%3Cpath d='M-20 90 Q70 30 160 80 T360 70'/%3E%3Cpath d='M-20 180 Q95 120 180 170 T360 165'/%3E%3Cellipse cx='120' cy='210' rx='64' ry='34' transform='rotate(10 120 210)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, 340px 340px;
 }
 
 .vibe-topo-lines {

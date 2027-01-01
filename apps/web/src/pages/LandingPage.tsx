@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowDown,
   ArrowRight,
   Award,
   Check,
   Clock,
   Compass,
+  Flag,
   KeyRound,
+  Map as MapIcon,
   MapPin,
   RefreshCw,
+  ShieldCheck,
   Terminal,
   ThumbsUp,
   X,
@@ -17,14 +19,14 @@ import { scrubSecrets } from '@viberoom/shared';
 import { useAuth } from '../contexts/AuthContext.js';
 import { Footer } from '../components/Footer.js';
 import { Route66TerrainMap, type RouteStop } from '../components/Route66TerrainMap.js';
+import { RouteCoastlineTransition } from '../components/RouteCoastlineTransition.js';
 import { getVibeBarSchedule } from '../lib/vibeBarTime.js';
 
 interface ChapterDetail extends RouteStop {
   headline: string;
   editorialCopy: string;
   factChip: string;
-  videoUrl: string;
-  cardTone: 'cream' | 'asphalt' | 'terracotta' | 'shield';
+  illustrationKind: 'canyon' | 'checkpoint' | 'diner' | 'arcade' | 'pier';
   drawerKind: 'desk' | 'scrub' | 'vibebar' | 'arcade' | 'pier';
 }
 
@@ -32,96 +34,91 @@ const ROUTE_STOPS: ChapterDetail[] = [
   {
     id: 'stop-desk',
     mile: 'MILE 000',
-    shield: 'ST 01',
+    shield: '01',
     region: 'SOLO ORIGIN',
     title: 'Localhost Canyon',
-    subtitle: 'Where 3 AM builds wait for user #1',
+    subtitle: 'Leaving 0-user weekend launches behind',
     souvenirName: 'Night Owl Keytag',
-    souvenirTag: 'UNLOCKED AT MILE 000',
+    souvenirTag: 'STOP 01 KEEPSAKE',
     xRatio: 0.42,
     zRatio: 0.08,
-    headline: 'Building with AI got effortless. Getting anyone to care did not.',
+    headline: 'Building with AI got fast. Getting anyone to care did not.',
     editorialCopy:
-      'Every weekend thousands of builders ship SaaS tools, AI utilities, and games in Claude Code, Cursor, or Antigravity — only to watch traffic flatline at zero. Your road trip begins by leaving isolated localhost behind.',
-    factChip: 'STOP 01 · PROBLEM',
-    videoUrl: '/videos/stark-build.mp4',
-    cardTone: 'cream',
+      'Every weekend makers ship SaaS apps, dev utilities, and games in Claude Code, Cursor, or Antigravity — then stare at an empty traffic counter. Your drive starts by putting your live URL on the open road.',
+    factChip: 'START · LOCALHOST',
+    illustrationKind: 'canyon',
     drawerKind: 'desk',
   },
   {
     id: 'stop-scrub',
     mile: 'MILE 420',
-    shield: 'ST 02',
-    region: 'MOJAVE CHECKPOINT',
-    title: 'Secret Guard Pass',
-    subtitle: '.env & API keys redacted pre-share',
+    shield: '02',
+    region: 'MOJAVE PASS',
+    title: 'Secret Guard Checkpoint',
+    subtitle: '.env & API keys scrubbed pre-share',
     souvenirName: 'Zero-Leak Charm',
-    souvenirTag: 'SECURITY CHECKPOINT',
+    souvenirTag: 'STOP 02 KEEPSAKE',
     xRatio: 0.62,
     zRatio: 0.3,
-    headline: 'Share your live build without ever leaking a key.',
+    headline: 'Show your live build without ever leaking an API key.',
     editorialCopy:
-      'Before prompts, DOM captures, or chat lines leave your browser, VibeRoom’s regex and entropy scrubber redacts API keys and database URLs cleanly — plus every screen share starts with a key-hide check.',
-    factChip: 'STOP 02 · SCRUBBING',
-    videoUrl: '/videos/hud-glasses-code.mp4',
-    cardTone: 'asphalt',
+      'Prompts, DOM captures, and chat lines pass through deterministic regex + entropy redaction before peers see them — and every screen-share table starts with a pre-flight key check.',
+    factChip: 'CHECKPOINT · SCRUBBER',
+    illustrationKind: 'checkpoint',
     drawerKind: 'scrub',
   },
   {
     id: 'stop-vibebar',
     mile: 'MILE 1180',
-    shield: 'ST 03',
-    region: 'DESERT DINER',
+    shield: '03',
+    region: 'ROADSIDE DINER',
     title: 'The Daily Vibe Bar',
     subtitle: '1–2 PM ET global hour · 1v1 pairs',
     souvenirName: 'Neon Bar Coaster',
-    souvenirTag: 'DAILY 1H WINDOW',
+    souvenirTag: 'STOP 03 KEEPSAKE',
     xRatio: 0.36,
     zRatio: 0.54,
     headline: 'One packed daily hour where builders pull up together.',
     editorialCopy:
-      'Instead of round-the-clock silence, everyone meets in one synchronized window (auto-tuned to your country timezone). Browse apps by thumbnail, deployed link, features, and target users, then pair in 20-minute tables.',
-    factChip: 'STOP 03 · VIBE BAR',
-    videoUrl: '/videos/arc-sync.mp4',
-    cardTone: 'cream',
+      'Open daily 1:00–2:00 PM US Eastern (converted automatically to your country clock). Inspect apps by thumbnail, deployed link, features, and target users — then swap 20-minute screen-share feedback.',
+    factChip: 'DINER · DAILY 1H',
+    illustrationKind: 'diner',
     drawerKind: 'vibebar',
   },
   {
     id: 'stop-arcade',
     mile: 'MILE 1890',
-    shield: 'ST 04',
-    region: 'ROADSIDE ARCADE',
+    shield: '04',
+    region: 'NEON ARCADE',
     title: 'Playable.sh Station',
     subtitle: '46 live browser & AI games',
     souvenirName: 'Arcade Token #66',
-    souvenirTag: '46 PLAYABLE GAMES',
+    souvenirTag: 'STOP 04 KEEPSAKE',
     xRatio: 0.65,
     zRatio: 0.76,
     headline: 'Try an app or game in 30 seconds. React in one tap.',
     editorialCopy:
-      'Explore 46 curated browser & AI-made games right inside VibeRoom Arcade — from Capybara Food Delivery and fly.pieter.com to classics like 2048 and Diablo — or post your own build with remix credit.',
-    factChip: 'STOP 04 · ARCADE',
-    videoUrl: '/videos/live-ship-code.mp4',
-    cardTone: 'terracotta',
+      'Play 46 curated browser & AI-built games right inside VibeRoom Arcade — from Capybara Food Delivery and fly.pieter.com to 2048 and Diablo — or post your own interactive build with remix credit.',
+    factChip: 'STATION · 46 GAMES',
+    illustrationKind: 'arcade',
     drawerKind: 'arcade',
   },
   {
     id: 'stop-pier',
     mile: 'MILE 2448',
     shield: 'END',
-    region: 'PACIFIC PIER',
-    title: 'Santa Monica Ship Pier',
-    subtitle: 'Squads of 5, Hackathons & 100% IP',
-    souvenirName: 'Golden Pier Emblem',
-    souvenirTag: 'DESTINATION REACHED',
+    region: 'SANTA MONICA PIER',
+    title: 'Ship Pier Finale',
+    subtitle: 'Squads of 5 · Hackathons · 100% IP',
+    souvenirName: 'Golden Pier Tag',
+    souvenirTag: 'FINAL MILE KEEPSAKE',
     xRatio: 0.48,
     zRatio: 0.94,
-    headline: 'Leave with real users, honest friends, and full ownership.',
+    headline: 'Finish with real users, builders you trust, and 100% ownership.',
     editorialCopy:
-      'Give two blunt reviews to boost your own Spotlight rank, join a 5-builder squad with a shared weekly streak, enter free themed hackathons, and keep 100% of every product you build.',
-    factChip: 'STOP 05 · SHIP & GROW',
-    videoUrl: '/videos/stark-build.mp4',
-    cardTone: 'shield',
+      'Review two builds to unlock Spotlight promotion, team up inside 5-person squads with shared streaks, enter free weekly hackathons, and keep full ownership of every line you ship.',
+    factChip: 'FINISH · SHIP PIER',
+    illustrationKind: 'pier',
     drawerKind: 'pier',
   },
 ];
@@ -159,17 +156,87 @@ const ROADMAP_POLL = [
   { id: 'r-3', label: 'Squad Weekly Demo Day Stream Room', votes: 33 },
 ];
 
+/** Pure tactile SVG postcard artwork matching Route 66 letterpress illustrations (zero stock/AI photos) */
+function RoadsidePostcardArt({
+  kind,
+  mile,
+}: {
+  kind: ChapterDetail['illustrationKind'];
+  mile: string;
+}) {
+  return (
+    <div className="relative overflow-hidden rounded-xl border-2 border-[#382F26] bg-[#1B1511]">
+      <svg viewBox="0 0 560 280" className="block h-56 w-full sm:h-64" aria-hidden="true">
+        {/* Sun-baked desert horizon layers */}
+        <rect width="560" height="280" fill={kind === 'diner' ? '#236B43' : kind === 'pier' ? '#2B221B' : '#D4671A'} />
+        <circle cx="430" cy="86" r="54" fill="#FCD72A" opacity="0.92" />
+        <circle cx="430" cy="86" r="78" fill="#FCD72A" opacity="0.16" />
+        {/* Mesa / Mountain silhouette */}
+        <path
+          d="M0,195 L95,135 L175,168 L265,118 L360,162 L455,126 L560,175 L560,280 L0,280 Z"
+          fill="#382F26"
+        />
+        <path
+          d="M0,218 Q180,190 360,218 T560,206 L560,280 L0,280 Z"
+          fill="#1B1511"
+        />
+        {/* Highway ribbon converging toward the horizon */}
+        <path d="M210,280 L282,195 L306,195 L395,280 Z" fill="#2A221B" />
+        <path
+          d="M294,196 L302,280"
+          stroke="#FCD72A"
+          strokeWidth="3.5"
+          strokeDasharray="10 10"
+        />
+        {/* Topographic embossed contour rings */}
+        <path
+          d="M-10,55 Q120,15 240,62 T570,48"
+          fill="none"
+          stroke="rgba(239,234,216,0.18)"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M-10,95 Q150,55 270,98 T570,88"
+          fill="none"
+          stroke="rgba(239,234,216,0.12)"
+          strokeWidth="1.2"
+        />
+
+        {/* Roadside landmark badge inside scene */}
+        <g transform="translate(34, 34)">
+          <rect width="128" height="44" rx="8" fill="#EFEAD8" stroke="#382F26" strokeWidth="2.5" />
+          <text x="14" y="20" fontSize="10" fontWeight="900" fontFamily="monospace" fill="#D4671A">
+            {mile}
+          </text>
+          <text x="14" y="35" fontSize="12" fontWeight="900" fontFamily="sans-serif" fill="#382F26">
+            {kind.toUpperCase()} STOP
+          </text>
+        </g>
+
+        {/* Postcard stamp accent */}
+        <g transform="translate(454, 198)">
+          <rect width="78" height="54" rx="6" fill="#EFEAD8" stroke="#382F26" strokeWidth="2" />
+          <text x="39" y="24" textAnchor="middle" fontSize="10" fontWeight="900" fontFamily="monospace" fill="#382F26">
+            RT 66
+          </text>
+          <text x="39" y="40" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="monospace" fill="#D4671A">
+            VERIFIED
+          </text>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 export function LandingPage() {
   const { setAuthModalOpen } = useAuth();
-  const heroRef = useRef<HTMLElement | null>(null);
   const stopRefs = useRef<Record<string, HTMLElement | null>>({});
 
-  // Topographic Route Loader Intro (0 -> 100 MI)
+  // Topographic Route Loader Intro (0 -> 100%)
   const [loaderPct, setLoaderPct] = useState(0);
   const [loaderDone, setLoaderDone] = useState(false);
 
-  // Scroll + Route Navigation State
-  const [heroProgress, setHeroProgress] = useState(0);
+  // Active Stop + Souvenir Collection + Pull-Out Drawer
   const [activeStopId, setActiveStopId] = useState<string>(ROUTE_STOPS[0]!.id);
   const [visitedIds, setVisitedIds] = useState<string[]>([ROUTE_STOPS[0]!.id]);
   const [drawerStop, setDrawerStop] = useState<ChapterDetail | null>(null);
@@ -182,38 +249,33 @@ export function LandingPage() {
   }, []);
   const barSchedule = getVibeBarSchedule(now);
 
-  // Interactive Drawer Labs State
+  // Interactive Drawer Toys
   const [sampleIdx, setSampleIdx] = useState(0);
   const [secretInput, setSecretInput] = useState(DIRTY_SECRET_SAMPLES[0]!);
   const scrubbed = scrubSecrets(secretInput);
   const [pollVotes, setPollVotes] = useState(ROADMAP_POLL);
   const [votedIds, setVotedIds] = useState<string[]>([]);
 
-  // Fast Topographic Map Loader Count-Up
   useEffect(() => {
     let pct = 0;
-    const step = window.setInterval(() => {
-      pct = Math.min(100, pct + 8);
+    const timer = window.setInterval(() => {
+      pct = Math.min(100, pct + 10);
       setLoaderPct(pct);
       if (pct >= 100) {
-        window.clearInterval(step);
-        window.setTimeout(() => setLoaderDone(true), 220);
+        window.clearInterval(timer);
+        window.setTimeout(() => setLoaderDone(true), 200);
       }
-    }, 35);
-    return () => window.clearInterval(step);
+    }, 32);
+    return () => window.clearInterval(timer);
   }, []);
 
-  // Scroll Tracking for Hero Curtain & Active Milepost Stop
+  // Track which Roadside Story stop is currently centered in viewport
   useEffect(() => {
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        if (heroRef.current) {
-          const rect = heroRef.current.getBoundingClientRect();
-          setHeroProgress(Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height))));
-        }
-        const mid = window.innerHeight * 0.45;
+        const mid = window.innerHeight * 0.48;
         for (const stop of ROUTE_STOPS) {
           const el = stopRefs.current[stop.id];
           if (!el) continue;
@@ -241,8 +303,7 @@ export function LandingPage() {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
     if (openDrawer) {
-      const found = ROUTE_STOPS.find((s) => s.id === stopId) ?? null;
-      setDrawerStop(found);
+      setDrawerStop(ROUTE_STOPS.find((s) => s.id === stopId) ?? null);
     }
   };
 
@@ -257,20 +318,20 @@ export function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#14110E] text-[#F4EBCC]">
+    <div className="min-h-screen bg-[#EFEAD8] text-[#382F26]">
       {/* =====================================================================
-          TOPOGRAPHIC ROUTE LOADER CURTAIN (0 -> 100 MI)
+          TOPOGRAPHIC ROUTE LOADER CURTAIN (EXPEDIA ROUTE 66 COUNT-UP)
          ===================================================================== */}
       {!loaderDone && (
         <div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#14110E] vibe-topo-lines px-6 transition-transform duration-700 ease-out"
+          className="vibe-route-orange fixed inset-0 z-50 flex flex-col items-center justify-center px-6 transition-transform duration-700 ease-out"
           style={{
             transform: loaderPct >= 100 ? 'translateY(-100%)' : 'translateY(0)',
           }}
         >
           <div className="w-full max-w-md space-y-5 text-center">
-            <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#FDDB32]/40 bg-[#1D1712] px-3.5 py-1 font-mono text-[10px] font-bold text-[#FDDB32]">
-              <Compass className="h-3.5 w-3.5 animate-spin" style={{ animationDuration: '4s' }} />
+            <div className="mx-auto inline-flex items-center gap-2 rounded-full border-2 border-[#382F26] bg-[#EFEAD8] px-4 py-1 font-mono text-[10px] font-black text-[#382F26]">
+              <Compass className="h-3.5 w-3.5 animate-spin text-[#D4671A]" style={{ animationDuration: '4s' }} />
               MAPPING THE BUILDER&apos;S ROUTE
             </div>
 
@@ -278,31 +339,31 @@ export function LandingPage() {
               <path
                 d="M 12 62 C 85 15, 130 72, 195 32 S 290 60, 348 18"
                 fill="none"
-                stroke="rgba(244,235,204,0.16)"
+                stroke="rgba(239,234,216,0.28)"
                 strokeWidth="4"
                 strokeLinecap="round"
               />
               <path
                 d="M 12 62 C 85 15, 130 72, 195 32 S 290 60, 348 18"
                 fill="none"
-                stroke="#FDDB32"
-                strokeWidth="4"
+                stroke="#FCD72A"
+                strokeWidth="4.5"
                 strokeLinecap="round"
                 strokeDasharray="420"
                 strokeDashoffset={420 - (420 * loaderPct) / 100}
               />
             </svg>
 
-            <div className="flex items-center justify-between font-mono text-xs text-[#F4EBCC]">
-              <span>MILE 000 · LOCALHOST</span>
-              <span className="text-lg font-black text-[#FDDB32]">{loaderPct}%</span>
-              <span>MILE 2448 · SHIP PIER</span>
+            <div className="flex items-center justify-between font-mono text-xs font-black text-[#FFF7E4]">
+              <span>LOCALHOST</span>
+              <span className="text-xl text-[#FCD72A]">{loaderPct}%</span>
+              <span>SHIP PIER</span>
             </div>
 
             <button
               type="button"
               onClick={() => setLoaderDone(true)}
-              className="font-mono text-[10px] text-[#B8AD92] underline hover:text-[#FDDB32]"
+              className="font-mono text-[11px] font-bold text-[#EFEAD8] underline"
             >
               Skip intro →
             </button>
@@ -311,221 +372,297 @@ export function LandingPage() {
       )}
 
       {/* =====================================================================
-          TOP HIGHWAY HEADER BAR
+          EXACT ROUTE 66 SEGMENTED BONE-CREAM HEADER + FLUSH YELLOW KEYCHAIN BAR
          ===================================================================== */}
-      <header className="sticky top-0 z-40 border-b border-[#F4EBCC]/15 bg-[#14110E]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[#14110E] bg-[#FDDB32] font-display text-sm text-[#14110E] vibe-stamp-shadow">
-              66
+      <header className="sticky top-0 z-40 border-b-2 border-[#382F26]/20 bg-[#EFEAD8]/95 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-[1600px] items-stretch justify-between divide-x divide-[#382F26]/15">
+          {/* Left: Brand Partner Lockup */}
+          <div className="flex items-center gap-3 px-4 sm:px-6">
+            <span className="rounded bg-[#FCD72A] px-2 py-0.5 font-mono text-[10px] font-black text-[#382F26] border border-[#382F26]">
+              ↗ VibeRoom
             </span>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-display text-base tracking-tight text-[#F4EBCC]">
-                  VIBEROOM
-                </span>
-                <span className="hidden rounded bg-[#D94E34] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#F4EBCC] sm:inline">
-                  EXPERIENCE THE BUILD
-                </span>
-              </div>
-              <div className="hidden font-mono text-[9px] text-[#B8AD92] sm:block">
-                {activeStop.mile} · {activeStop.title.toUpperCase()}
-              </div>
-            </div>
+            <span className="hidden font-display text-xs tracking-tight text-[#382F26] underline decoration-[#FCD72A] decoration-4 underline-offset-4 sm:inline">
+              Builder Club
+            </span>
           </div>
 
-          <nav className="hidden items-center gap-5 font-mono text-[11px] font-semibold text-[#B8AD92] md:flex">
-            <a href="#route-map" className="hover:text-[#FDDB32]">
-              3D Route Map
-            </a>
-            <a href="#chapters" className="hover:text-[#FDDB32]">
-              5 Road Stops
-            </a>
-            <a href="#souvenirs" className="hover:text-[#FDDB32]">
-              Keychains ({visitedIds.length}/5)
-            </a>
-          </nav>
+          {/* Center: "24h Real [66] Real Stories" Emblem */}
+          <div className="hidden flex-1 items-center justify-center gap-2 px-4 md:flex">
+            <span className="font-display text-sm text-[#382F26]">24h</span>
+            <span className="font-serif-italic text-xl text-[#382F26]">Real</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#382F26] bg-white font-display text-xs text-[#382F26]">
+              66
+            </span>
+            <span className="font-display text-sm text-[#382F26]">Apps</span>
+            <span className="font-serif-italic text-xl text-[#382F26]">Stories</span>
+          </div>
 
-          <div className="flex items-center gap-2">
+          {/* Right Compartments + Flush Highway Yellow Keychain Block */}
+          <div className="flex items-stretch divide-x divide-[#382F26]/15">
+            <a
+              href="#roadside-stories"
+              className="hidden items-center gap-1.5 px-4 font-mono text-[10px] font-bold uppercase text-[#382F26] hover:bg-[#382F26]/5 sm:inline-flex"
+            >
+              <MapPin className="h-3.5 w-3.5 text-[#D4671A]" />
+              STOPS
+            </a>
+            <a
+              href="#explore-3d"
+              className="hidden items-center gap-1.5 px-4 font-mono text-[10px] font-bold uppercase text-[#382F26] hover:bg-[#382F26]/5 sm:inline-flex"
+            >
+              <MapIcon className="h-3.5 w-3.5 text-[#D4671A]" />
+              3D MAP
+            </a>
             <button
               type="button"
               onClick={() => setAuthModalOpen(true)}
-              className="rounded-lg border border-[#F4EBCC]/25 bg-[#211B16] px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#F4EBCC] hover:border-[#FDDB32]"
+              className="px-4 font-mono text-[10px] font-black uppercase text-[#382F26] hover:bg-[#382F26]/5"
             >
-              Sign In
+              SIGN IN
             </button>
-            <button
-              type="button"
-              onClick={() => setAuthModalOpen(true)}
-              className="vibe-yellow-grad rounded-lg border-2 border-[#14110E] px-4 py-1.5 font-mono text-[11px] font-black vibe-stamp-shadow transition hover:-translate-y-0.5"
+            <a
+              href="#keychains"
+              className="flex items-center gap-3 bg-[#FCD72A] px-4 font-mono text-[10px] font-black uppercase leading-tight text-[#382F26] transition hover:bg-[#fde361] sm:px-5"
             >
-              Join Free
-            </button>
+              <span className="hidden sm:inline">
+                COLLECT ALL
+                <br />
+                KEY CHAINS
+              </span>
+              <span className="text-lg font-black">
+                {visitedIds.length}/{ROUTE_STOPS.length}
+              </span>
+            </a>
           </div>
         </div>
       </header>
 
       {/* =====================================================================
-          HERO HORIZON SECTION (SUN-BAKED CALIFORNIA HIGHWAY STORYTELLING)
+          BAND 1: BURNT CALIFORNIA ORANGE ROAD BAND (EXACT MATCH TO SCREENSHOT TOP)
          ===================================================================== */}
-      <section
-        ref={heroRef}
-        className="relative flex min-h-[calc(100vh-3.5rem)] flex-col justify-between overflow-hidden border-b border-[#F4EBCC]/15"
-      >
-        {/* Warm Desert Highway Horizon Curtain — Slides & Fades on Scroll */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-          style={{
-            opacity: Math.max(0.15, 1 - heroProgress * 1.1),
-            transform: `translate3d(0, ${Math.round(-heroProgress * 46)}px, 0) scale(${(1 + heroProgress * 0.06).toFixed(3)})`,
-          }}
-        >
-          <img
-            src="/hero/late-night-builder.jpg"
-            alt=""
-            className="h-full w-full object-cover object-center opacity-45 sepia-[.35]"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(20,17,14,0.72) 0%, rgba(33,24,16,0.58) 48%, #14110E 100%)',
-            }}
-          />
-          <div className="vibe-topo-lines absolute inset-0 opacity-75" />
-        </div>
-
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12">
-          <div className="lg:col-span-7 space-y-6">
-            {/* Authentic Route 66 State Marker Badge */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#14110E] bg-[#F4EBCC] px-3.5 py-1.5 font-mono text-[11px] font-black text-[#14110E] vibe-stamp-yellow">
-              <span className="rounded bg-[#D94E34] px-1.5 py-0.5 text-[9px] text-[#F4EBCC]">
-                ROUTE VB · 01
-              </span>
-              <span>THE GOLDEN STATE OF SHIPPED APPS</span>
-            </div>
-
-            <h1 className="font-display text-4xl uppercase leading-[0.95] tracking-tight text-[#F4EBCC] drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)] sm:text-6xl lg:text-7xl">
-              THE BUILDER&apos;S{' '}
-              <span className="block text-[#FDDB32]">CENTENNIAL</span>{' '}
-              <span className="font-serif-italic lowercase font-normal text-[#F4EBCC]">
-                road to real users.
-              </span>
-            </h1>
-
-            <p className="max-w-xl text-sm leading-relaxed text-[#E3D8BA] sm:text-base">
-              Leave lonely localhost behind. Cruise through <strong>five live stops</strong> — from our pre-share <strong>Secret Guard Pass</strong> and daily <strong>1–2 PM ET Vibe Bar</strong> to <strong>46 playable browser games</strong> — and collect honest feedback within 24 hours.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <button
-                type="button"
-                onClick={() => setAuthModalOpen(true)}
-                className="vibe-yellow-grad inline-flex items-center gap-2 rounded-xl border-2 border-[#14110E] px-6 py-3.5 font-mono text-xs font-black uppercase vibe-stamp-shadow transition hover:-translate-y-0.5"
-              >
-                Hit the Road (Free)
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <a
-                href="#route-map"
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-[#F4EBCC]/30 bg-[#1B1612]/90 px-5 py-3.5 font-mono text-xs font-bold text-[#F4EBCC] backdrop-blur-sm hover:border-[#FDDB32]"
-              >
-                Explore 3D Highway Map
-                <ArrowDown className="h-4 w-4 text-[#FDDB32]" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right Framed Vintage Road-Trip Cinema Reel */}
-          <div className="lg:col-span-5">
-            <div className="vibe-paper-note vibe-tape-strip overflow-hidden rounded-2xl p-3 space-y-3">
-              <div className="flex items-center justify-between font-mono text-[10px] font-black text-[#14110E]">
-                <span>POSTCARD · VIBEROOM FILM</span>
-                <span className="rounded bg-[#236B43] px-2 py-0.5 text-[#F4EBCC]">
-                  {barSchedule.localStartFormatted} LOCAL BAR
-                </span>
+      <section className="vibe-route-orange relative pt-10 pb-8 sm:pt-14 sm:pb-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-10">
+          {/* Route Milepost Header + Editorial Story Copy */}
+          <div className="grid gap-8 lg:grid-cols-12 items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-black uppercase tracking-wider text-[#FFF7E4]">
+                <Flag className="h-4 w-4 text-[#FCD72A]" />
+                <span>{activeStop.title}</span>
               </div>
-              <div className="relative overflow-hidden rounded-xl border-2 border-[#14110E] bg-black">
-                <video
-                  src="/videos/stark-build.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="h-56 w-full object-cover sm:h-64"
+
+              <div className="font-display text-4xl uppercase tracking-tight text-[#FFF7E4] sm:text-5xl">
+                2,448 MILES
+              </div>
+
+              <h1 className="font-display text-2xl uppercase leading-tight text-[#FFF7E4] sm:text-3xl">
+                FROM LONELY LOCALHOST TO{' '}
+                <span className="text-[#FCD72A]">REAL HUMAN FEEDBACK</span> TODAY.
+              </h1>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setAuthModalOpen(true)}
+                  className="inline-flex items-center gap-2 rounded-xl border-2 border-[#382F26] bg-[#FCD72A] px-6 py-3 font-mono text-xs font-black uppercase text-[#382F26] vibe-stamp-shadow transition hover:-translate-y-0.5"
+                >
+                  Enter VibeRoom Free
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <a
+                  href="#explore-3d"
+                  className="inline-flex items-center gap-2 rounded-xl border-2 border-[#FFF7E4]/40 bg-[#382F26]/25 px-5 py-3 font-mono text-xs font-bold uppercase text-[#FFF7E4] hover:bg-[#382F26]/45"
+                >
+                  Explore in 3D
+                </a>
+              </div>
+            </div>
+
+            {/* Center Curved Road Spline Visual + Stop Nodes (Just like Santa Monica loop in screenshot!) */}
+            <div className="lg:col-span-3 flex flex-col items-center justify-center py-2">
+              <svg viewBox="0 0 260 150" className="w-full max-w-[260px]" aria-hidden="true">
+                <path
+                  d="M28,118 C64,126 112,72 152,46 C188,24 222,42 192,76 C168,104 202,126 232,96"
+                  fill="none"
+                  stroke="#FCD72A"
+                  strokeWidth="3.5"
+                  strokeDasharray="6 6"
+                  strokeLinecap="round"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] text-[#F4EBCC]">
-                  <span>&ldquo;24h Human Feedback Target&rdquo;</span>
-                  <span className="rounded bg-[#FDDB32] px-1.5 py-0.5 font-black text-[#14110E]">
-                    LIVE REEL
-                  </span>
+                {ROUTE_STOPS.map((st, idx) => {
+                  const coords = [
+                    [28, 118],
+                    [82, 92],
+                    [152, 46],
+                    [192, 76],
+                    [228, 96],
+                  ][idx]!;
+                  const active = st.id === activeStopId;
+                  return (
+                    <g
+                      key={st.id}
+                      onClick={() => jumpToStop(st.id, true)}
+                      className="cursor-pointer"
+                    >
+                      <circle
+                        cx={coords[0]}
+                        cy={coords[1]}
+                        r={active ? 9 : 6}
+                        fill={active ? '#FCD72A' : '#EFEAD8'}
+                        stroke="#382F26"
+                        strokeWidth="2.5"
+                      />
+                    </g>
+                  );
+                })}
+              </svg>
+              <div className="text-center leading-tight">
+                <div className="font-serif-italic text-lg text-[#FCD72A]">End</div>
+                <div className="font-display text-sm uppercase tracking-wide text-[#FFF7E4]">
+                  SHIP PIER · 24H
                 </div>
               </div>
-              <div className="flex items-center justify-between font-mono text-[10px] font-bold text-[#473B2E]">
-                <span>5 Interactive Stops Below</span>
-                <span>0% Cash-Out · 100% Your IP</span>
-              </div>
             </div>
-          </div>
-        </div>
 
-        {/* Route Mileage Progress Bar along bottom of Hero */}
-        <div className="relative z-10 border-t border-[#F4EBCC]/15 bg-[#18130F]/95 px-4 py-3 sm:px-6">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 font-mono text-[11px]">
-            <div className="flex items-center gap-2 text-[#FDDB32]">
-              <Clock className="h-3.5 w-3.5" />
-              <span>
-                DAILY VIBE BAR ({barSchedule.usWindowFormatted}) →{' '}
-                <strong className="text-[#F4EBCC]">
-                  {barSchedule.localStartFormatted} – {barSchedule.localEndFormatted}
-                </strong>{' '}
-                ({barSchedule.isOpenNow ? 'OPEN NOW' : `OPENS IN ${barSchedule.countdownText}`})
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              {ROUTE_STOPS.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => jumpToStop(s.id)}
-                  className={`rounded-md border px-2 py-0.5 text-[10px] font-bold transition ${
-                    activeStopId === s.id
-                      ? 'border-[#14110E] bg-[#FDDB32] text-[#14110E]'
-                      : 'border-[#F4EBCC]/20 bg-[#211B16] text-[#B8AD92] hover:text-[#F4EBCC]'
-                  }`}
-                >
-                  {s.shield}
-                </button>
-              ))}
+            {/* Right Editorial Narrative Copy (Exact match to screenshot top-right prose!) */}
+            <div className="lg:col-span-4 space-y-3 text-xs leading-relaxed text-[#FFF7E4]/95 sm:text-sm">
+              <p>
+                Building with Claude Code, Cursor, or Antigravity makes shipping an app take a weekend — yet getting a single stranger to try it feels like crossing a desert.
+              </p>
+              <p>
+                Then VibeRoom opens The Daily Vibe Bar ({barSchedule.localStartFormatted}–{barSchedule.localEndFormatted} in your local timezone). You list your app&apos;s thumbnail, deployed link, core features, and target users, share your screen live for 20 minutes, play 46 browser games, and finish with real people cheering your next launch.
+              </p>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {ROUTE_STOPS.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => jumpToStop(s.id, true)}
+                    className={`rounded border px-2 py-0.5 font-mono text-[10px] font-black transition ${
+                      activeStopId === s.id
+                        ? 'border-[#382F26] bg-[#FCD72A] text-[#382F26]'
+                        : 'border-[#FFF7E4]/35 bg-black/15 text-[#FFF7E4] hover:border-[#FCD72A]'
+                    }`}
+                  >
+                    {s.shield} · {s.title.split(' ')[0]}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          INTERACTIVE 3D ROUTE MAP + COLLECTIBLE SOUVENIR KEYCHAINS
+          EXACT ORGANIC MAP-SHORELINE TRANSITION: BURNT ORANGE -> BONE CREAM
          ===================================================================== */}
-      <section id="route-map" className="vibe-kraft-board vibe-topo-lines border-b border-[#F4EBCC]/15 py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
+      <RouteCoastlineTransition topColor="#D4671A" bottomColor="#EFEAD8" />
+
+      {/* =====================================================================
+          BAND 2: BONE CREAM PAPER — "Must-See IN VIBEROOM / ROADSIDE STORIES"
+         ===================================================================== */}
+      <section id="roadside-stories" className="vibe-route-cream pb-16 pt-2">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-12">
+          {/* Exact Lockup from Screenshot: Brush Script "Must-See" + "IN VIBEROOM" + Oversized Charcoal Display */}
+          <div className="text-center space-y-1">
+            <div className="font-serif-italic text-3xl text-[#382F26] sm:text-4xl">
+              Must-See
+            </div>
+            <div className="font-mono text-xs font-black uppercase tracking-[0.22em] text-[#382F26]">
+              IN THE BUILDER&apos;S ROAD
+            </div>
+            <h2 className="font-display text-4xl uppercase tracking-tight text-[#3E352B] sm:text-6xl lg:text-7xl">
+              ROADSIDE STORIES
+            </h2>
+          </div>
+
+          {/* 5 Interactive Roadside Story Spreads (Custom Postcard Dioramas + Pull-Out Drawers) */}
+          <div className="space-y-10">
+            {ROUTE_STOPS.map((stop, idx) => {
+              const isEven = idx % 2 === 0;
+              const unlocked = visitedIds.includes(stop.id);
+              return (
+                <article
+                  key={stop.id}
+                  ref={(el) => {
+                    stopRefs.current[stop.id] = el;
+                  }}
+                  className="animate-route-curtain grid items-center gap-7 rounded-2xl border-2 border-[#382F26] bg-[#F7F2E2] p-5 shadow-[6px_6px_0px_#382F26] sm:p-7 lg:grid-cols-12"
+                >
+                  <div className={`${isEven ? 'lg:order-1' : 'lg:order-2'} lg:col-span-6`}>
+                    <RoadsidePostcardArt kind={stop.illustrationKind} mile={stop.mile} />
+                  </div>
+
+                  <div className={`${isEven ? 'lg:order-2' : 'lg:order-1'} lg:col-span-6 space-y-4`}>
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-black uppercase">
+                      <span className="rounded bg-[#D4671A] px-2.5 py-1 text-[#FFF7E4]">
+                        {stop.factChip}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded border border-[#382F26]/30 bg-white px-2 py-0.5 text-[#382F26]">
+                        {unlocked ? '✔ ' : ''}
+                        {stop.souvenirName}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-2xl uppercase leading-tight text-[#382F26] sm:text-3xl">
+                      {stop.headline}
+                    </h3>
+
+                    <p className="text-sm leading-relaxed text-[#4C4136]">{stop.editorialCopy}</p>
+
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveStopId(stop.id);
+                          setVisitedIds((p) => (p.includes(stop.id) ? p : [...p, stop.id]));
+                          setDrawerStop(stop);
+                        }}
+                        className="inline-flex items-center gap-2 rounded-xl border-2 border-[#382F26] bg-[#FCD72A] px-4 py-2.5 font-mono text-xs font-black uppercase text-[#382F26] shadow-[3px_3px_0px_#382F26] transition hover:-translate-y-0.5"
+                      >
+                        Open {stop.title} Drawer
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAuthModalOpen(true)}
+                        className="rounded-xl border-2 border-[#382F26] bg-white px-4 py-2.5 font-mono text-xs font-bold uppercase text-[#382F26] hover:bg-[#382F26] hover:text-[#EFEAD8]"
+                      >
+                        Join Club Free
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          ORGANIC MAP-SHORELINE TRANSITION #2: BONE CREAM -> CHARCOAL ASPHALT
+         ===================================================================== */}
+      <RouteCoastlineTransition topColor="#EFEAD8" bottomColor="#1B1511" flip />
+
+      {/* =====================================================================
+          BAND 3: EXPLORE IN 3D MAP + COLLECTIBLE KEYCHAINS + 3 HONEST RULES
+         ===================================================================== */}
+      <section id="explore-3d" className="vibe-kraft-board pb-14 pt-6 text-[#EFEAD8]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="inline-block rounded bg-[#D94E34] px-2.5 py-0.5 font-mono text-[10px] font-black text-[#F4EBCC]">
-                INTERACTIVE 3D MAP · DRAG &amp; EXPLORE
+              <span className="inline-block rounded bg-[#FCD72A] px-2.5 py-0.5 font-mono text-[10px] font-black text-[#382F26]">
+                INTERACTIVE 3D HIGHWAY · DRAG &amp; INSPECT
               </span>
-              <h2 className="mt-2 font-display text-3xl uppercase text-[#F4EBCC] sm:text-4xl">
-                Cruise the Highway. Unlock Every Stop.
+              <h2 className="mt-2 font-display text-3xl uppercase text-[#EFEAD8] sm:text-4xl">
+                Explore VibeRoom Road in 3D.
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => jumpToStop(activeStop.id, true)}
-              className="vibe-yellow-grad inline-flex items-center gap-2 rounded-xl border-2 border-[#14110E] px-4 py-2 font-mono text-xs font-black vibe-stamp-shadow"
-            >
-              <MapPin className="h-3.5 w-3.5" />
-              Open {activeStop.title} Drawer
-            </button>
+            <div className="flex items-center gap-2 font-mono text-xs text-[#FCD72A]">
+              <Clock className="h-4 w-4" />
+              <span>
+                Next Vibe Bar: {barSchedule.localStartFormatted} ({barSchedule.localZoneName})
+              </span>
+            </div>
           </div>
 
           <Route66TerrainMap
@@ -535,19 +672,17 @@ export function LandingPage() {
             onSelectStop={(id) => jumpToStop(id, true)}
           />
 
-          {/* COLLECTIBLE SOUVENIR KEYCHAINS BAR */}
-          <div id="souvenirs" className="rounded-2xl border-2 border-[#F4EBCC]/15 bg-[#18130F]/95 p-4 space-y-3">
+          {/* Collectible Keychains Keepsake Tray */}
+          <div id="keychains" className="rounded-2xl border-2 border-[#EFEAD8]/15 bg-[#221B15] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
-              <span className="inline-flex items-center gap-1.5 font-black text-[#FDDB32]">
+              <span className="inline-flex items-center gap-1.5 font-black text-[#FCD72A]">
                 <KeyRound className="h-3.5 w-3.5" />
-                COLLECTABLE BUILDER KEYCHAINS ({visitedIds.length} / {ROUTE_STOPS.length} UNLOCKED)
+                COLLECT ALL STATE KEY CHAINS ({visitedIds.length} / {ROUTE_STOPS.length} UNLOCKED)
               </span>
-              <span className="text-[#B8AD92]">
-                Scroll past stops or tap pins on the 3D map to collect all 5 souvenirs
-              </span>
+              <span className="text-[#C2B89F]">Tap any keychain to jump straight to its Stop Drawer</span>
             </div>
 
-            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {ROUTE_STOPS.map((stop) => {
                 const unlocked = visitedIds.includes(stop.id);
                 const selected = activeStopId === stop.id;
@@ -556,131 +691,80 @@ export function LandingPage() {
                     key={stop.id}
                     type="button"
                     onClick={() => jumpToStop(stop.id, true)}
-                    className={`flex items-center gap-2.5 rounded-xl border-2 p-2.5 text-left transition ${
+                    className={`flex items-center gap-3 rounded-xl border-2 p-3 text-left transition ${
                       selected
-                        ? 'border-[#FDDB32] bg-[#282018]'
+                        ? 'border-[#FCD72A] bg-[#2D241C]'
                         : unlocked
-                          ? 'border-[#236B43] bg-[#19281D]'
-                          : 'border-[#F4EBCC]/12 bg-[#14110E] opacity-65 hover:opacity-100'
+                          ? 'border-[#236B43] bg-[#18271D]'
+                          : 'border-[#EFEAD8]/12 bg-[#1B1511] opacity-70 hover:opacity-100'
                     }`}
                   >
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 font-mono text-[10px] font-black ${
                         unlocked
-                          ? 'border-[#14110E] bg-[#FDDB32] text-[#14110E]'
-                          : 'border-[#F4EBCC]/20 bg-[#211B16] text-[#B8AD92]'
+                          ? 'border-[#1B1511] bg-[#FCD72A] text-[#1B1511]'
+                          : 'border-[#EFEAD8]/25 bg-[#2B221B] text-[#C2B89F]'
                       }`}
                     >
                       {unlocked ? <Check className="h-4 w-4" /> : stop.shield}
                     </span>
                     <div className="min-w-0">
-                      <div className="truncate font-mono text-[9px] text-[#FDDB32]">
-                        {stop.mile}
-                      </div>
-                      <div className="truncate text-xs font-bold text-[#F4EBCC]">
-                        {stop.souvenirName}
-                      </div>
+                      <div className="truncate font-mono text-[9px] text-[#FCD72A]">{stop.mile}</div>
+                      <div className="truncate text-xs font-bold text-[#EFEAD8]">{stop.souvenirName}</div>
                     </div>
                   </button>
                 );
               })}
             </div>
           </div>
+
+          {/* 3 Safety & Ownership Cards */}
+          <div id="safety" className="grid gap-4 md:grid-cols-3 text-xs">
+            <div className="vibe-paper-note rounded-2xl p-5 space-y-1.5">
+              <div className="font-mono text-[10px] font-black uppercase text-[#D4671A]">
+                01 · FREE FOR BUILDERS
+              </div>
+              <p className="font-medium">
+                Join free, list your app in The Daily Vibe Bar, play 46+ browser games, and enter weekly hackathons without paywalls.
+              </p>
+            </div>
+            <div className="vibe-paper-note rounded-2xl p-5 space-y-1.5">
+              <div className="font-mono text-[10px] font-black uppercase text-[#236B43]">
+                02 · SANDBOXED &amp; SCRUBBED
+              </div>
+              <p className="font-medium">
+                Coins unlock profile spotlight only — zero purchases or cash-out. Keys redact before publish; embeds run sandboxed.
+              </p>
+            </div>
+            <div className="vibe-paper-note rounded-2xl p-5 space-y-1.5">
+              <div className="font-mono text-[10px] font-black uppercase text-[#382F26]">
+                03 · 18+ HUMANS &amp; 100% IP
+              </div>
+              <p className="font-medium">
+                Accepted-friend DMs only, block/report safety controls, and builders keep 100% ownership of every product shipped.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* =====================================================================
-          SCROLL-DRIVEN EDITORIAL CHAPTERS (CURTAIN REVEAL + PULL-OUT DRAWERS)
+          FLOATING BOTTOM-RIGHT "EXPLORE IN 3D" STADIUM PILL (EXACT SCREENSHOT MATCH)
          ===================================================================== */}
-      <section id="chapters" className="vibe-cork-surface border-b border-[#F4EBCC]/15 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-12">
-          {ROUTE_STOPS.map((stop, idx) => {
-            const isEven = idx % 2 === 0;
-            const toneStyle =
-              stop.cardTone === 'cream'
-                ? 'vibe-paper-note'
-                : stop.cardTone === 'terracotta'
-                  ? 'border-2 border-[#14110E] bg-[#D94E34] text-[#F4EBCC] vibe-stamp-yellow'
-                  : stop.cardTone === 'shield'
-                    ? 'border-2 border-[#14110E] bg-[#236B43] text-[#F4EBCC] vibe-stamp-yellow'
-                    : 'border-2 border-[#F4EBCC]/20 bg-[#18130F] text-[#F4EBCC] vibe-stamp-shadow';
-
-            return (
-              <article
-                key={stop.id}
-                ref={(el) => {
-                  stopRefs.current[stop.id] = el;
-                }}
-                className={`animate-route-curtain grid items-center gap-7 rounded-2xl p-6 sm:p-8 lg:grid-cols-12 ${toneStyle}`}
-              >
-                {/* Video / Motion Billboard Column */}
-                <div className={`${isEven ? 'lg:order-1' : 'lg:order-2'} lg:col-span-6`}>
-                  <div className="relative overflow-hidden rounded-xl border-2 border-[#14110E] bg-black shadow-xl">
-                    <video
-                      src={stop.videoUrl}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="h-60 w-full object-cover sm:h-72"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25" />
-                    <div className="absolute left-3 top-3 flex items-center gap-2 font-mono text-[10px] font-black">
-                      <span className="rounded bg-[#FDDB32] px-2 py-0.5 text-[#14110E]">
-                        {stop.mile}
-                      </span>
-                      <span className="rounded bg-[#14110E]/85 px-2 py-0.5 text-[#F4EBCC]">
-                        {stop.region}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Magazine Editorial Story Column */}
-                <div className={`${isEven ? 'lg:order-2' : 'lg:order-1'} lg:col-span-6 space-y-4`}>
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-black uppercase">
-                    <span className="rounded bg-[#14110E] px-2.5 py-1 text-[#FDDB32]">
-                      {stop.factChip}
-                    </span>
-                    <span>SOUVENIR: {stop.souvenirName}</span>
-                  </div>
-
-                  <h3 className="font-display text-2xl uppercase leading-tight sm:text-3xl">
-                    {stop.headline}
-                  </h3>
-
-                  <p className="text-sm leading-relaxed opacity-90">{stop.editorialCopy}</p>
-
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveStopId(stop.id);
-                        setVisitedIds((p) => (p.includes(stop.id) ? p : [...p, stop.id]));
-                        setDrawerStop(stop);
-                      }}
-                      className="inline-flex items-center gap-2 rounded-xl border-2 border-[#14110E] bg-[#FDDB32] px-4 py-2.5 font-mono text-xs font-black text-[#14110E] vibe-stamp-shadow transition hover:-translate-y-0.5"
-                    >
-                      Open Interactive Stop Drawer
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setAuthModalOpen(true)}
-                      className="rounded-xl border-2 border-current px-4 py-2.5 font-mono text-xs font-bold opacity-85 hover:opacity-100"
-                    >
-                      Enter Live Room
-                    </button>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+      <a
+        href="#explore-3d"
+        className="fixed bottom-4 right-4 z-40 hidden items-center gap-2 rounded-full border-2 border-[#382F26] bg-[#EFEAD8] p-1.5 pr-2 shadow-2xl transition hover:-translate-y-0.5 sm:inline-flex"
+      >
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D4671A] text-[#FFF7E4]">
+          <Compass className="h-4 w-4" />
+        </span>
+        <span className="rounded-full bg-[#FCD72A] px-3 py-1.5 font-mono text-[10px] font-black uppercase text-[#382F26]">
+          EXPLORE IN 3D
+        </span>
+      </a>
 
       {/* =====================================================================
-          PULL-OUT STOP DETAIL DRAWER (ROUTE 66 SIGNATURE INTERACTION)
+          PULL-OUT STOP DETAIL DRAWER
          ===================================================================== */}
       {drawerStop && (
         <div
@@ -688,37 +772,36 @@ export function LandingPage() {
           onClick={() => setDrawerStop(null)}
         >
           <aside
-            className="animate-fade-up flex h-full w-full max-w-lg flex-col justify-between overflow-y-auto border-l-2 border-[#FDDB32]/40 bg-[#14110E] p-6 text-[#F4EBCC] shadow-2xl"
+            className="animate-fade-up flex h-full w-full max-w-lg flex-col justify-between overflow-y-auto border-l-2 border-[#382F26] bg-[#EFEAD8] p-6 text-[#382F26] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="space-y-5">
-              <div className="flex items-start justify-between gap-3 border-b border-[#F4EBCC]/15 pb-4">
+              <div className="flex items-start justify-between gap-3 border-b-2 border-[#382F26]/15 pb-4">
                 <div>
-                  <div className="flex items-center gap-2 font-mono text-[10px] font-black text-[#FDDB32]">
+                  <div className="flex items-center gap-2 font-mono text-[10px] font-black text-[#D4671A]">
                     <span>{drawerStop.mile}</span>
                     <span>·</span>
                     <span>{drawerStop.region}</span>
                   </div>
-                  <h3 className="mt-1 font-display text-2xl uppercase text-[#F4EBCC]">
+                  <h3 className="mt-1 font-display text-2xl uppercase text-[#382F26]">
                     {drawerStop.title}
                   </h3>
-                  <p className="text-xs text-[#B8AD92]">{drawerStop.subtitle}</p>
+                  <p className="text-xs text-[#594B3E]">{drawerStop.subtitle}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setDrawerStop(null)}
-                  className="rounded-lg border border-[#F4EBCC]/20 p-1.5 text-[#B8AD92] hover:text-white"
+                  className="rounded-lg border border-[#382F26]/25 p-1.5 text-[#382F26] hover:bg-[#382F26]/10"
                   aria-label="Close stop drawer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              {/* Stop-Specific Interactive Toy Inside Drawer */}
               {drawerStop.drawerKind === 'scrub' && (
-                <div className="space-y-3 rounded-2xl border-2 border-[#F4EBCC]/20 bg-[#1B1612] p-4">
+                <div className="space-y-3 rounded-2xl border-2 border-[#382F26] bg-[#1B1511] p-4 text-[#EFEAD8]">
                   <div className="flex items-center justify-between font-mono text-[10px]">
-                    <span className="inline-flex items-center gap-1 font-bold text-[#FDDB32]">
+                    <span className="inline-flex items-center gap-1 font-bold text-[#FCD72A]">
                       <Terminal className="h-3.5 w-3.5" /> LIVE SECRET SCRUBBER
                     </span>
                     <button
@@ -728,7 +811,7 @@ export function LandingPage() {
                         setSampleIdx(next);
                         setSecretInput(DIRTY_SECRET_SAMPLES[next]!);
                       }}
-                      className="inline-flex items-center gap-1 text-[#FDDB32] hover:underline"
+                      className="inline-flex items-center gap-1 text-[#FCD72A] hover:underline"
                     >
                       <RefreshCw className="h-3 w-3" /> Cycle Sample Key
                     </button>
@@ -737,10 +820,10 @@ export function LandingPage() {
                     rows={3}
                     value={secretInput}
                     onChange={(e) => setSecretInput(e.target.value)}
-                    className="w-full rounded-xl border border-[#F4EBCC]/20 bg-[#14110E] p-2.5 font-mono text-[11px] text-[#F4EBCC]"
+                    className="w-full rounded-xl border border-[#EFEAD8]/20 bg-[#14110E] p-2.5 font-mono text-[11px] text-[#EFEAD8]"
                   />
-                  <div className="rounded-xl border border-[#236B43] bg-[#162319] p-3 font-mono text-[11px] text-[#F4EBCC]">
-                    <div className="text-[10px] font-bold text-[#FDDB32]">
+                  <div className="rounded-xl border border-[#236B43] bg-[#18271D] p-3 font-mono text-[11px]">
+                    <div className="text-[10px] font-bold text-[#FCD72A]">
                       {scrubbed.findings.length} secret(s) auto-redacted:
                     </div>
                     <div className="mt-1 break-all">{scrubbed.redactedText}</div>
@@ -750,13 +833,13 @@ export function LandingPage() {
 
               {drawerStop.drawerKind === 'arcade' && (
                 <div className="space-y-3">
-                  <div className="font-mono text-[10px] font-bold uppercase text-[#FDDB32]">
+                  <div className="font-mono text-[10px] font-bold uppercase text-[#D4671A]">
                     46 Playable.sh Games Waiting Inside
                   </div>
                   {ARCADE_GALLERY.map((g) => (
                     <div
                       key={g.title}
-                      className="flex items-center gap-3 rounded-xl border border-[#F4EBCC]/15 bg-[#1B1612] p-2.5"
+                      className="flex items-center gap-3 rounded-xl border-2 border-[#382F26] bg-white p-2.5"
                     >
                       <img
                         src={g.thumb}
@@ -764,10 +847,10 @@ export function LandingPage() {
                         className="h-14 w-24 shrink-0 rounded-lg object-cover"
                       />
                       <div className="min-w-0 flex-1">
-                        <div className="truncate text-sm font-black text-[#F4EBCC]">{g.title}</div>
-                        <div className="font-mono text-[10px] text-[#B8AD92]">{g.maker}</div>
+                        <div className="truncate text-sm font-black text-[#382F26]">{g.title}</div>
+                        <div className="font-mono text-[10px] text-[#594B3E]">{g.maker}</div>
                       </div>
-                      <span className="rounded bg-[#D94E34] px-2 py-0.5 font-mono text-[9px] font-bold text-[#F4EBCC]">
+                      <span className="rounded bg-[#D4671A] px-2 py-0.5 font-mono text-[9px] font-bold text-[#FFF7E4]">
                         {g.genre}
                       </span>
                     </div>
@@ -776,27 +859,27 @@ export function LandingPage() {
               )}
 
               {drawerStop.drawerKind === 'vibebar' && (
-                <div className="vibe-paper-note rounded-2xl p-4 space-y-3">
+                <div className="rounded-2xl border-2 border-[#382F26] bg-white p-4 space-y-3">
                   <div className="flex items-center justify-between font-mono text-[10px] font-black">
                     <span>SAMPLE LIVE BAR WINDOW CARD</span>
-                    <span className="rounded bg-[#236B43] px-2 py-0.5 text-[#F4EBCC]">
+                    <span className="rounded bg-[#236B43] px-2 py-0.5 text-[#EFEAD8]">
                       FINTECH SAAS
                     </span>
                   </div>
-                  <div className="text-lg font-black">LedgerPulse · Invoice OCR</div>
-                  <p className="text-xs">
+                  <div className="text-lg font-black text-[#382F26]">LedgerPulse · Invoice OCR</div>
+                  <p className="text-xs text-[#4C4136]">
                     <strong>Deployed:</strong> ledgerpulse.vercel.app ·{' '}
                     <strong>For:</strong> Solo founders &amp; boutique studios.
                   </p>
-                  <div className="rounded-lg bg-[#14110E] p-2.5 font-mono text-[11px] text-[#FDDB32]">
-                    Pair Table Match Ready · Next Bar: {barSchedule.localStartFormatted} ({barSchedule.localZoneName})
+                  <div className="rounded-lg bg-[#D4671A] p-2.5 font-mono text-[11px] font-bold text-[#FFF7E4]">
+                    Next Vibe Bar: {barSchedule.localStartFormatted} ({barSchedule.localZoneName})
                   </div>
                 </div>
               )}
 
               {(drawerStop.drawerKind === 'desk' || drawerStop.drawerKind === 'pier') && (
-                <div className="space-y-3 rounded-2xl border border-[#F4EBCC]/15 bg-[#1B1612] p-4">
-                  <div className="font-mono text-[10px] font-bold uppercase text-[#FDDB32]">
+                <div className="space-y-3 rounded-2xl border-2 border-[#382F26] bg-white p-4">
+                  <div className="font-mono text-[10px] font-bold uppercase text-[#D4671A]">
                     Vote What Ships Next Along the Route
                   </div>
                   {pollVotes.map((pv) => {
@@ -806,14 +889,14 @@ export function LandingPage() {
                         key={pv.id}
                         type="button"
                         onClick={() => toggleVote(pv.id)}
-                        className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left text-xs ${
+                        className={`flex w-full items-center justify-between gap-3 rounded-xl border-2 px-3 py-2 text-left text-xs ${
                           voted
-                            ? 'border-[#FDDB32] bg-[#282018] text-white'
-                            : 'border-[#F4EBCC]/12 bg-[#14110E] text-[#E3D8BA]'
+                            ? 'border-[#382F26] bg-[#FCD72A]/25 text-[#382F26]'
+                            : 'border-[#382F26]/20 bg-[#F7F2E2] text-[#382F26]'
                         }`}
                       >
-                        <span>{pv.label}</span>
-                        <span className="inline-flex items-center gap-1 rounded bg-[#FDDB32] px-2 py-0.5 font-mono text-[10px] font-black text-[#14110E]">
+                        <span className="font-bold">{pv.label}</span>
+                        <span className="inline-flex items-center gap-1 rounded bg-[#FCD72A] px-2 py-0.5 font-mono text-[10px] font-black text-[#382F26]">
                           <ThumbsUp className="h-3 w-3" /> {pv.votes}
                         </span>
                       </button>
@@ -822,28 +905,30 @@ export function LandingPage() {
                 </div>
               )}
 
-              <div className="rounded-xl border border-[#FDDB32]/30 bg-[#1B1612] p-3.5 flex items-center justify-between">
+              <div className="rounded-xl border-2 border-[#382F26] bg-[#FCD72A]/35 p-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <Award className="h-5 w-5 text-[#FDDB32]" />
+                  <Award className="h-5 w-5 text-[#D4671A]" />
                   <div>
-                    <div className="font-mono text-[10px] text-[#FDDB32]">SOUVENIR COLLECTED</div>
-                    <div className="text-xs font-bold">{drawerStop.souvenirName}</div>
+                    <div className="font-mono text-[10px] font-black text-[#D4671A]">
+                      KEYCHAIN COLLECTED
+                    </div>
+                    <div className="text-xs font-black text-[#382F26]">{drawerStop.souvenirName}</div>
                   </div>
                 </div>
-                <span className="rounded bg-[#236B43] px-2 py-0.5 font-mono text-[10px] font-bold text-[#F4EBCC]">
+                <span className="rounded bg-[#236B43] px-2 py-0.5 font-mono text-[10px] font-bold text-[#EFEAD8]">
                   UNLOCKED ✔
                 </span>
               </div>
             </div>
 
-            <div className="mt-6 flex gap-2.5 border-t border-[#F4EBCC]/15 pt-4">
+            <div className="mt-6 flex gap-2.5 border-t-2 border-[#382F26]/15 pt-4">
               <button
                 type="button"
                 onClick={() => {
                   setDrawerStop(null);
                   setAuthModalOpen(true);
                 }}
-                className="vibe-yellow-grad flex-1 rounded-xl border-2 border-[#14110E] py-3 font-mono text-xs font-black uppercase vibe-stamp-shadow"
+                className="flex-1 rounded-xl border-2 border-[#382F26] bg-[#FCD72A] py-3 font-mono text-xs font-black uppercase text-[#382F26] shadow-[4px_4px_0px_#382F26]"
               >
                 Enter VibeRoom Free →
               </button>
@@ -851,40 +936,6 @@ export function LandingPage() {
           </aside>
         </div>
       )}
-
-      {/* =====================================================================
-          RULES, SAFETY & FINAL CALL TO CRUISE
-         ===================================================================== */}
-      <section id="safety" className="vibe-kraft-board border-b border-[#F4EBCC]/15 py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
-          <div className="grid gap-4 md:grid-cols-3 text-xs">
-            <div className="vibe-paper-note rounded-2xl p-5 space-y-1.5">
-              <div className="font-mono text-[10px] font-black uppercase text-[#D94E34]">
-                01 · FREE FOR BUILDERS
-              </div>
-              <p className="font-medium">
-                Join free, list any app in the Daily Vibe Bar, play 46+ browser games, and enter weekly hackathons without paywalls.
-              </p>
-            </div>
-            <div className="vibe-paper-note rounded-2xl p-5 space-y-1.5">
-              <div className="font-mono text-[10px] font-black uppercase text-[#236B43]">
-                02 · SANDBOXED &amp; SCRUBBED
-              </div>
-              <p className="font-medium">
-                Coins unlock profile visibility only — zero purchases or cash-out. Keys &amp; tokens scrub before publish; apps run sandboxed.
-              </p>
-            </div>
-            <div className="vibe-paper-note rounded-2xl p-5 space-y-1.5">
-              <div className="font-mono text-[10px] font-black uppercase text-[#14110E]">
-                03 · 18+ HUMANS &amp; 100% IP
-              </div>
-              <p className="font-medium">
-                Accepted-friends DM only, instant block/report controls, and every maker keeps 100% ownership of their work.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <Footer />
     </div>

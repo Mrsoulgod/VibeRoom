@@ -94,11 +94,11 @@ export function Route66TerrainMap({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      // Warm California sun horizon glow
+      // California Route 66 sun-baked burnt-orange & desert canyon glow
       const sky = ctx.createRadialGradient(w * 0.5, h * 0.25, 20, w * 0.5, h * 0.45, w * 0.72);
-      sky.addColorStop(0, 'rgba(253, 219, 50, 0.22)');
-      sky.addColorStop(0.45, 'rgba(217, 78, 52, 0.12)');
-      sky.addColorStop(1, 'rgba(20, 17, 14, 0)');
+      sky.addColorStop(0, 'rgba(252, 215, 42, 0.26)');
+      sky.addColorStop(0.45, 'rgba(212, 103, 26, 0.22)');
+      sky.addColorStop(1, 'rgba(27, 21, 17, 0)');
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, w, h);
 
@@ -116,7 +116,7 @@ export function Route66TerrainMap({
           if (c === 0) ctx.moveTo(pt.sx, pt.sy);
           else ctx.lineTo(pt.sx, pt.sy);
         }
-        ctx.strokeStyle = `rgba(244, 235, 204, ${0.06 + (r / rows) * 0.13})`;
+        ctx.strokeStyle = `rgba(239, 234, 216, ${0.08 + (r / rows) * 0.16})`;
         ctx.stroke();
       }
 
@@ -130,7 +130,7 @@ export function Route66TerrainMap({
           if (r === 0) ctx.moveTo(pt.sx, pt.sy);
           else ctx.lineTo(pt.sx, pt.sy);
         }
-        ctx.strokeStyle = 'rgba(253, 219, 50, 0.08)';
+        ctx.strokeStyle = 'rgba(212, 103, 26, 0.18)';
         ctx.stroke();
       }
 
@@ -145,12 +145,12 @@ export function Route66TerrainMap({
         if (i === 0) ctx.moveTo(pt.sx, pt.sy);
         else ctx.lineTo(pt.sx, pt.sy);
       }
-      ctx.strokeStyle = 'rgba(217, 78, 52, 0.55)';
+      ctx.strokeStyle = 'rgba(212, 103, 26, 0.65)';
       ctx.lineWidth = 9;
       ctx.lineCap = 'round';
       ctx.stroke();
 
-      ctx.strokeStyle = '#FDDB32';
+      ctx.strokeStyle = '#FCD72A';
       ctx.lineWidth = 3.2;
       ctx.stroke();
 
