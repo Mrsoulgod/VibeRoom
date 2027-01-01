@@ -57,7 +57,7 @@ export function RouteCoastlineTransition({
         {/* Subtle topographic highlight ridge along the coastline */}
         <path
           fill="none"
-          stroke={bottomColor === '#EFEAD8' ? 'rgba(56,47,38,0.09)' : 'rgba(255,244,220,0.12)'}
+          stroke={bottomColor === '#F4F2E6' || bottomColor === '#EFEAD8' ? 'rgba(23,43,31,0.09)' : 'rgba(244,242,230,0.12)'}
           strokeWidth="1.5"
           d="M0,96 C140,126 270,84 420,130 C560,155 720,98 880,134 C1040,156 1220,104 1440,118"
         />

@@ -156,8 +156,8 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
             </span>
             {!collapsed && (
               <div>
-                <span className="font-display text-base tracking-tight text-[#F4EBCC]">VibeRoom</span>
-                <span className="ml-1.5 rounded bg-[#D94E34] px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#F4EBCC]">
+                <span className="font-display text-base tracking-tight text-[#F4F2E6]">VibeRoom</span>
+                <span className="ml-1.5 rounded bg-[#A9D996] px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#172B1F]">
                   RT 66
                 </span>
               </div>
@@ -230,13 +230,13 @@ export function AppShell({ children, onNewSession }: AppShellProps) {
                 onClick={() => setMobileOpen(false)}
                 className={`group flex items-center gap-3 rounded-xl px-2.5 py-2 transition ${
                   active
-                    ? 'border-2 border-[#14110E] bg-[#FDDB32] text-[#14110E] vibe-stamp-shadow'
-                    : 'border border-transparent text-[#D6CCB0] hover:border-[#F4EBCC]/15 hover:bg-[#241D17] hover:text-[#F4EBCC]'
+                    ? 'border-2 border-[#172B1F] bg-[#F7D432] text-[#172B1F] vibe-stamp-shadow'
+                    : 'border border-transparent text-[#D6E6D4] hover:border-[#A9D996]/20 hover:bg-[#1D3024] hover:text-[#F4F2E6]'
                 }`}
               >
                 <Icon
                   className={`h-4 w-4 shrink-0 transition ${
-                    active ? 'text-[#14110E]' : 'text-[#FDDB32] group-hover:text-[#D94E34]'
+                    active ? 'text-[#172B1F]' : 'text-[#A9D996] group-hover:text-[#F7D432]'
                   }`}
                 />
                 {!collapsed && (

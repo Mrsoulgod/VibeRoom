@@ -15,15 +15,15 @@ export function Footer() {
               <span className="vibe-accent-grad flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#14110E] vibe-stamp-shadow">
                 <Radio className="h-4 w-4" />
               </span>
-              <span className="font-display text-base tracking-tight text-[#F4EBCC]">
-                VibeRoom <span className="font-serif-italic text-[#FDDB32]">Route</span>
+              <span className="font-display text-base tracking-tight text-[#F4F2E6]">
+                VibeRoom <span className="font-serif-italic text-[#A9D996]">Route 66</span>
               </span>
             </Link>
             <p className="leading-relaxed">
-              By Gaurav Umesh Baghel &amp; builders worldwide. Showcase any AI-built app (SaaS, tools, fintech, consumer apps, or games), get honest human feedback in The Daily Vibe Bar, and grow together.
+              By Gaurav Umesh Baghel &amp; web builders worldwide. Showcase any AI-built app (SaaS, dev tools, fintech, consumer apps, or games), get honest human feedback in The Daily Vibe Bar, and grow together.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#FDDB32]/35 bg-[#1D1712] px-3 py-1 font-mono text-[10px] text-[#FDDB32]">
-              <span className="animate-soft-pulse h-2 w-2 rounded-full bg-[#236B43]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#A9D996]/35 bg-[#16251C] px-3 py-1 font-mono text-[10px] text-[#A9D996]">
+              <span className="animate-soft-pulse h-2 w-2 rounded-full bg-[#F7D432]" />
               Free for Builders · 18+ Only
             </div>
           </div>
