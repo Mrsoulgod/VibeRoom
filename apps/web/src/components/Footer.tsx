@@ -6,24 +6,24 @@ export function Footer() {
   const { setAuthModalOpen } = useAuth();
 
   return (
-    <footer className="border-t border-emerald-200/10 bg-[#050806] text-xs text-[#8fae9a]">
+    <footer className="border-t border-[#F4EBCC]/15 bg-[#14110E] text-xs text-[#B8AD92]">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-2.5">
-              <span className="vibe-accent-grad flex h-8 w-8 items-center justify-center rounded-xl shadow">
+              <span className="vibe-accent-grad flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#14110E] vibe-stamp-shadow">
                 <Radio className="h-4 w-4" />
               </span>
-              <span className="font-display text-base font-medium tracking-tight text-white">
-                VibeRoom <span className="font-serif-italic text-[#86efac]">club</span>
+              <span className="font-display text-base tracking-tight text-[#F4EBCC]">
+                VibeRoom <span className="font-serif-italic text-[#FDDB32]">Route</span>
               </span>
             </Link>
             <p className="leading-relaxed">
               By Gaurav Umesh Baghel &amp; builders worldwide. Showcase any AI-built app (SaaS, tools, fintech, consumer apps, or games), get honest human feedback in The Daily Vibe Bar, and grow together.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-[#0a140d] px-3 py-1 font-mono text-[10px] text-[#86efac]">
-              <span className="animate-soft-pulse h-2 w-2 rounded-full bg-[#4ade80]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#FDDB32]/35 bg-[#1D1712] px-3 py-1 font-mono text-[10px] text-[#FDDB32]">
+              <span className="animate-soft-pulse h-2 w-2 rounded-full bg-[#236B43]" />
               Free for Builders · 18+ Only
             </div>
           </div>

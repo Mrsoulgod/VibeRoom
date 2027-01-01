@@ -188,23 +188,23 @@ export function AuthModal() {
       aria-modal="true"
       aria-labelledby="auth-modal-title"
     >
-      <div className="vibe-kraft-board animate-fade-up relative w-full max-w-md rounded-2xl border border-emerald-200/20 p-6 vibe-stamp-lime">
+      <div className="vibe-kraft-board animate-fade-up relative w-full max-w-md rounded-2xl border-2 border-[#F4EBCC]/25 p-6 vibe-stamp-yellow">
         <button
           type="button"
           onClick={() => setAuthModalOpen(false)}
           aria-label="Close sign in dialog"
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-[#8fae9a] hover:bg-white/10 hover:text-white"
+          className="absolute right-4 top-4 rounded-lg p-1.5 text-[#B8AD92] hover:bg-white/10 hover:text-white"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="mb-5">
-          <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#facc15]/40 bg-[#facc15]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#facc15]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#facc15]" />
-            18+ BUILDER CLUB · FREE ENTRY
+          <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#FDDB32]/50 bg-[#FDDB32]/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#FDDB32]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#D94E34]" />
+            ROUTE 66 BUILDER PASS · 18+ FREE ENTRY
           </div>
-          <h2 id="auth-modal-title" className="font-display text-2xl font-medium text-white">
-            Sign in to <span className="font-serif-italic text-[#86efac]">VibeRoom</span>
+          <h2 id="auth-modal-title" className="font-display text-2xl text-[#F4EBCC]">
+            Sign in to <span className="font-serif-italic text-[#FDDB32]">VibeRoom</span>
           </h2>
           <p className="mt-1 text-xs text-[#9da694]">
             One-tap Google sign-in to enter The Daily Vibe Bar, showcase your app, comment on builds, and vote on ideas.
